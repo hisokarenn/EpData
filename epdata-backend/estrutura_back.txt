@@ -1,0 +1,60 @@
+epdata-backend/
+├── src/
+│   ├── config/          # Configurações gerais (CORS, banco de dados, variáveis de ambiente)
+│   ├── controllers/     # Controladores (Lidam com as requisições HTTP e respostas)
+│   ├── models/          # Modelos (Estruturas de dados e queries do SQLite)
+│   ├── routes/          # Rotas (Definição dos endpoints REST: GET, POST, etc.)
+│   ├── services/        # Serviços (Lógica de negócio isolada dos controladores)
+│   ├── patterns/        # Padrões de Projeto (Essencial para pontuar no Critério 1)
+│   │   ├── singleton/   # Gerenciador de conexão com o banco de dados
+│   │   ├── strategy/    # Algoritmos da calculadora estatística
+│   │   └── factory/     # Geração de gráficos e exportação
+│   ├── middlewares/     # Interceptadores (Upload de arquivos, validação de erros)
+│   ├── utils/           # Funções utilitárias (Manipulação de CSV/XLSX, normatização)
+│   └── app.js           # Inicialização do Express, middlewares globais e rotas
+├── server.js            # Ponto de entrada da aplicação (escuta da porta)
+├── .env                 # Variáveis de ambiente (chaves de API, senhas - NUNCA comitar)
+└── package.json         # Dependências do projeto (Express, Multer, SQLite, etc.)
+
+id banco
+3a74e9dc-914f-4f44-a432-11a33c65bf0c
+
+estrutura back 20/05
+
+epdata-backend/
+├── database/            # Pasta gerada automaticamente onde reside o arquivo epdata.sqlite
+│   └── epdata.sqlite
+├── src/
+│   ├── app.js           # Inicialização do Express, middlewares globais (CORS, Helmet) e rotas
+│   ├── controllers/     # Camada de Controle (Gerencia as requisições HTTP e respostas REST)
+│   │   └── dataset.controller.js
+│   ├── middlewares/     # Interceptadores de Segurança e Validação
+│   │   ├── error.middleware.js       # Tratamento centralizado de exceções (evita vazamento de SQL)
+│   │   └── validation.middleware.js  # Policiamento de regras e escopos de parâmetros (RN02)
+│   ├── models/          # Camada de Modelo (Única que conhece o SQLite e executa queries SQL)
+│   │   └── dataset.model.js
+│   ├── patterns/        # Padrões de Projeto (GoF) exigidos na documentação
+│   │   ├── factory/     # Orquestração de mídias e relatórios de saída (RF08, RF09)
+│   │   │   ├── concrete.creator.js
+│   │   │   ├── export.creator.js
+│   │   │   ├── export.product.js
+│   │   │   ├── histograma.product.js
+│   │   │   └── relatorio-pdf.product.js
+│   │   ├── singleton/   # Controle central de conexão única com o banco de dados
+│   │   │   └── database.singleton.js
+│   │   └── strategy/    # Engine dos algoritmos matemáticos da calculadora estatística
+│   │       ├── agrupados.strategy.js
+│   │       ├── estatistica.strategy.js
+│   │       └── nao-agrupados.strategy.js
+│   ├── routes/          # Definição dos endpoints REST (GET, POST, DELETE)
+│   │   ├── aprendizado.routes.js     # Rota para catálogo de estudos offline (RN05)
+│   │   └── dataset.routes.js         # Rotas de ingestão, histórico e cálculo de dados
+│   └── services/        # Regras de Negócio e higienização de dados
+│       ├── ai.service.js             # Integração segura com o Google Gemini (RF11, RN06)
+│       └── dataset.service.js        # Validação estrita de integridade via Streams (RF03, RN01, RN02)
+├── tmp/
+│   └── uploads/         # Pasta temporária onde o Multer descarrega os chunks dos arquivos de até 50MB
+├── .env                 # Variáveis de ambiente protegidas (Chaves de API, portas, URLs de CORS)
+├── package.json         # Dependências do ecossistema (Express, Multer, Sqlite, @google/genai, Helmet)
+├── server.js            # Ponto de entrada que inicializa o boot do banco de dados e abre a porta HTTP
+└── test-db.js           # Script utilitário local para inspecionar os registros das tabelas
