@@ -2,8 +2,6 @@ import EstatisticaStrategy from './estatistica.strategy.js';
 
 class AgrupadosStrategy extends EstatisticaStrategy {
   executar(dados) {
-    // Espera uma matriz onde cada linha é: [valor_ou_ponto_medio, frequencia_absoluta]
-    // Exemplo: [[10, 5], [20, 8], [30, 3]]
     if (!dados || dados.length === 0) {
       throw new Error("Dataset agrupado vazio. Impossível realizar os cálculos.");
     }
