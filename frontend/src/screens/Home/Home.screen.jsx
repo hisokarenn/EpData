@@ -1,0 +1,101 @@
+import React from 'react';
+import { Text, View, ScrollView, TouchableOpacity } from 'react-native';
+import { Feather, MaterialCommunityIcons } from '@expo/vector-icons'; // Biblioteca de ícones padrão do Expo
+import styles from './Home.styles.js';
+
+const HomeScreen = ({ navigation }) => {
+
+  return (
+    <View style={styles.container}>
+      {/* Top Bar / Header */}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>EpData</Text>
+        <TouchableOpacity activeOpacity={0.7}>
+          <Feather name="user" size={28} color="#4A9F43" />
+        </TouchableOpacity>
+      </View>
+
+      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        
+        {/* Card Informativo de Estado (Model Intermediário) */}
+        <View style={styles.alertCard}>
+          <Text style={styles.alertTitle}>Olá!</Text>
+          <Text style={styles.alertText}>Nenhum dataset carregado</Text>
+          <Text style={styles.alertText}>Importe o arquivo ou adicione os dados manualmente</Text>
+        </View>
+
+        {/* Seção Importar */}
+        <View style={styles.sectionContainer}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Importar</Text>
+            <View style={styles.sectionLine} />
+          </View>
+
+          <TouchableOpacity 
+            style={styles.buttonCsv} 
+            activeOpacity={0.8}
+            onPress={() => navigation.navigate('IngestaoCSV')}
+          >
+            <Text style={styles.buttonTextLight}>Adicionar arquivo csv ou xlsx</Text>
+            <Feather name="download" size={24} color="#ffffff" />
+          </TouchableOpacity>
+
+          <TouchableOpacity 
+            style={styles.buttonManual} 
+            activeOpacity={0.8}
+            onPress={() => navigation.navigate('IngestaoManual')}
+          >
+            <Text style={styles.buttonTextLight}>Adicionar dados manualmente</Text>
+            <Feather name="edit-3" size={24} color="#ffffff" />
+          </TouchableOpacity>
+        </View>
+
+        {/* Seção Cálculos */}
+        <View style={styles.sectionContainer}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Cálculos</Text>
+            <View style={styles.sectionLine} />
+          </View>
+
+          <TouchableOpacity 
+            style={styles.buttonCalculo} 
+            activeOpacity={0.8}
+            onPress={() => navigation.navigate('Calculadora')}
+          >
+            <Text style={styles.buttonTextDark}>Estatística descritiva</Text>
+            <Text style={styles.calculoIconText}>123</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Seção Aprender */}
+        <View style={styles.sectionContainer}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Aprender</Text>
+            <View style={styles.sectionLine} />
+          </View>
+
+          <TouchableOpacity 
+            style={styles.buttonAprenderOutline} 
+            activeOpacity={0.8}
+            onPress={() => navigation.navigate('AprendizadoAulas')}
+          >
+            <Text style={styles.buttonTextAprender}>Assistir aulas</Text>
+            <MaterialCommunityIcons name="presentation" size={24} color="#A06A28" />
+          </TouchableOpacity>
+
+          <TouchableOpacity 
+            style={styles.buttonAprenderGreenOutline} 
+            activeOpacity={0.8}
+            onPress={() => navigation.navigate('AprendizadoApostilas')}
+          >
+            <Text style={styles.buttonTextAprender}>Apostilas de estudos</Text>
+            <Feather name="book-open" size={24} color="#4A9F43" />
+          </TouchableOpacity>
+        </View>
+
+      </ScrollView>
+    </View>
+  );
+};
+
+export default HomeScreen;

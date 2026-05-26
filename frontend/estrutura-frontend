@@ -1,0 +1,34 @@
+epdata-frontend/
+├── assets/              # Arquivos estáticos (Ícones, Logos da UFAM/ICET, Fontes Customizadas)
+├── src/
+│   ├── api/             # Camada de Comunicação HTTP (Porta de entrada para o Back-end)
+│   │   ├── axios.instance.js  # Configuração central do Axios (BaseURL, Timeouts)
+│   │   └── endpoints/         # Funções isoladas que batem nas rotas do Express
+│   │       ├── aprendizado.api.js  # GET /api/aprendizado
+│   │       └── dataset.api.js      # POST /calcular, POST /manual, etc.
+│   ├── components/      # Componentes Visuais Reutilizáveis (UI)
+│   │   ├── Button.jsx   # Botões padrão com a identidade visual do app
+│   │   ├── Card.jsx     # Cards para renderizar os datasets do histórico
+│   │   ├── Header.jsx   # Barra superior padrão de navegação
+│   │   └── CustomTable.jsx # Tabela genérica para renderizar a Distribuição de Frequências
+│   ├── context/         # Gerenciamento de Estado Global (Autenticação ou Dataset Ativo)
+│   │   └── DatasetContext.jsx # Compartilha qual dataset está selecionado entre as telas
+│   ├── hooks/           # Custom Hooks (Abstração da lógica de negócio e chamadas de API)
+│   │   ├── useCachedFetch.js # Cuida do cache local para acesso Offline (RN05)
+│   │   └── useStatistics.js  # Dispara os cálculos das estratégias de forma limpa nas telas
+│   ├── routes/          # Configuração de Navegação do Aplicativo (React Navigation / Expo Router)
+│   │   └── app.routes.jsx    # Mapeamento das abas (Tabs) ou fluxo de pilhas (Stack)
+│   ├── screens/         # Camada de Visão (Telas principais do Protótipo do Figma)
+│   │   ├── Home/        # Tela inicial de boas-vindas e histórico de datasets
+│   │   ├── Ingestao/    # Tela de Upload de CSV ou Inserção Manual
+│   │   ├── Calculadora/ # Exibição das Medidas de Centralidade e Tabelas de Dispersão
+│   │   ├── Graficos/    # Renderização visual (Histograma, Boxplot, Ramos e Folhas)
+│   │   ├── Chatbot/     # Tela de conversação com o Assistente de IA (Gemini)
+│   │   └── Aprendizado/ # Central de apostilas teóricas e vídeos
+│   └── utils/           # Funções utilitárias e auxiliares matemáticas ou de formatação
+│       ├── formatters.js     # Máscaras de texto e arredondamento visual para 4 casas decimais
+│       └── storage.js        # Abstração do Async@storage para persistência Offline
+├── .env                 # Guarda a URL do back-end (EXPO_PUBLIC_API_URL=http://seu-ip:3000)
+├── app.json             # Configurações nativas do Expo (Nome, Versão, Permissões de Arquivos)
+├── App.js               # Ponto de entrada do aplicativo móvel
+└── package.json         # Dependências (Axios, React Navigation, Expo-FileSystem, Victory-Charts)
