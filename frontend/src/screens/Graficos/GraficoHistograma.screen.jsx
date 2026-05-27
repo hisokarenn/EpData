@@ -6,8 +6,6 @@ import styles from './GraficoHistograma.styles.js';
 
 const GraficoHistogramaScreen = ({ navigation }) => {
   const [selectedTab, setSelectedTab] = useState('HISTOGRAMA');
-
-  // DADOS ALINHADOS COM O SEU BACK: 'nao-agrupados.strategy.js' retorna tabelaFrequencias
   // Onde cada objeto possui: { classe: 1, intervalo: "[10.00 ⊢ 18.00)", fi: 142, fr: 0.0752, Fac: 142 }
   const dataHistogramaMock = [
     { label: 'K1', value: 142, frontColor: '#4A9F43' },

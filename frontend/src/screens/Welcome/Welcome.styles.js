@@ -1,61 +1,59 @@
 import { StyleSheet } from 'react-native';
-// Assumindo que o ficheiro metrics.js está na pasta utils
-import { scale, verticalScale, fontScale } from '../../utils/metrics'; 
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1, // Já é totalmente responsivo
+    flex: 1,
     backgroundColor: '#76B672', // Tom de verde oficial do EpData
   },
   greenSection: {
-    flex: 3, // Proporção garantida em qualquer ecrã
+    flex: 3,
     justifyContent: 'center',
     alignItems: 'center',
   },
   logo: {
-    width: scale(270),
-    height: verticalScale(270),
-    //marginBottom: verticalScale(10),
+    width: 270,
+    height: 270,
+    //marginBottom: 10,
   },
   title: {
     fontFamily: 'Poppins-Bold',
-    fontSize: fontScale(26), // Adapta-se às configurações de acessibilidade do telemóvel
+    fontSize: 26, // Reduzido proporcionalmente de 32 para 26 para acompanhar o padrão sutil do app
     color: '#ffffff',
-    marginTop: verticalScale(24),
-    letterSpacing: 0.5, // Valores muito pequenos de tipografia podem manter-se fixos
+    marginTop: 24,
+    letterSpacing: 0.5,
   },
   whiteSection: {
     flex: 2,
     backgroundColor: '#ffffff',
-    borderTopLeftRadius: scale(200), // Mantém a curvatura oval proporcional ao ecrã
-    borderTopRightRadius: scale(200),
+    borderTopLeftRadius: 200, // Efeito oval curvado do Figma
+    borderTopRightRadius: 200,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: scale(40),
+    paddingHorizontal: 40,
   },
   buttonComecar: {
-    width: '80%', // Percentagens já são fluidas
-    height: verticalScale(56),
+    width: '80%',
+    height: 56,
     borderWidth: 2,
     borderColor: '#76B672',
-    borderRadius: scale(28),
+    borderRadius: 28,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: verticalScale(20),
+    marginBottom: 20,
   },
   buttonText: {
     fontFamily: 'Poppins-Bold',
     color: '#76B672',
-    fontSize: fontScale(15), 
+    fontSize: 15, // Reduzido de 18 para 15 para alinhar com os botões internos
     letterSpacing: 0.5,
   },
   buttonSair: {
-    padding: scale(10), // Aumenta a área de toque em ecrãs maiores
+    padding: 10,
   },
   sairText: {
     fontFamily: 'Poppins-Bold',
     color: '#8B0000',
-    fontSize: fontScale(14), 
+    fontSize: 14, // Reduzido de 16 para 14 para manter a hierarquia secundária limpa
     letterSpacing: 0.5,
   }
 });

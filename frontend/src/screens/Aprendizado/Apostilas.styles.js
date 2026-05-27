@@ -30,11 +30,11 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 24,
     paddingTop: 20,
-    paddingBottom: 100, // Espaço seguro para não ser coberto pela barra inferior (Tab Bar)
+    paddingBottom: 100, 
   },
   infoCard: {
     width: '100%',
-    backgroundColor: '#D8F3DC', // Verde bem claro idêntico ao Card de Dataset Ativo
+    backgroundColor: '#D8F3DC',
     borderRadius: 16,
     padding: 20,
     flexDirection: 'row',

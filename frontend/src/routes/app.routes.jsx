@@ -1,11 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-// Importações principais
 import WelcomeScreen from '../screens/Welcome/Welcome.screen.jsx';
 import AppTabs from './app.tabs.jsx';
-
-// 1. IMPORTAR AS SUAS TELAS DO APRENDIZADO AQUI NO TOPO
 import AulasScreen from '../screens/Aprendizado/Aulas.screen.jsx';
 import ApostilasScreen from '../screens/Aprendizado/Apostilas.screen.jsx';
 import IngestaoCSVScreen from '../screens/Ingestao/IngestaoCSV.screen.jsx';
@@ -31,7 +27,6 @@ const AppRoutes = () => {
 
       <Stack.Screen name="Welcome" component={WelcomeScreen} />
       <Stack.Screen name="MainApp" component={AppTabs} />
-
       <Stack.Screen name="AprendizadoAulas" component={AulasScreen} />
       <Stack.Screen name="AprendizadoApostilas" component={ApostilasScreen} />
       <Stack.Screen name="ResultadoPopulacional" component={ResultadoPopulacionalScreen} />

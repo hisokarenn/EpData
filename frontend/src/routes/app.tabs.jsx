@@ -2,8 +2,6 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
-// Importação das telas principais que farão parte das abas
 import HomeScreen from '../screens/Home/Home.screen.jsx';
 import CalculadoraScreen from '../screens/Calculadora/Calculadora.screen.jsx';
 import ChatbotScreen from '../screens/Chatbot/Chatbot.screen.jsx';

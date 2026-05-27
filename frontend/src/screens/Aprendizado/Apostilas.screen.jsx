@@ -56,7 +56,7 @@ const ApostilasScreen = ({ navigation }) => {
                 <MaterialCommunityIcons 
                   name="file-pdf-box" 
                   size={32} 
-                  color={item.read ? "#4A9F43" : "#D11A2A"} // Verde se já leu, Vermelho PDF clássico se não
+                  color={item.read ? "#4A9F43" : "#D11A2A"}
                   style={styles.materialIcon}
                 />
                 <View style={styles.textContainer}>

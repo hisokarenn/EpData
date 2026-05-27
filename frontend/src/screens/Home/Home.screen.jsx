@@ -1,38 +1,69 @@
 import React from 'react';
-import { Text, View, ScrollView, TouchableOpacity } from 'react-native';
-import { Feather, MaterialCommunityIcons } from '@expo/vector-icons'; // Biblioteca de ícones padrão do Expo
+import { Text, View, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import styles from './Home.styles.js';
 
 const HomeScreen = ({ navigation }) => {
 
+  const handleOpenMenu = () => {
+    Alert.alert(
+      "Menu EpData",
+      "Escolha uma das opções abaixo:",
+      [
+        {
+          text: "Sobre Nós",
+          onPress: () => navigation.navigate('SobreNos')
+        },
+        {
+          text: "Sair",
+          onPress: () => {
+
+            navigation.reset({
+              index: 0,
+              routes: [{ name: 'Welcome' }],
+            });
+          },
+          style: "destructive"
+        },
+        {
+          text: "Cancelar",
+          style: "cancel"
+        }
+      ],
+      { cancelable: true }
+    );
+  };
+
   return (
     <View style={styles.container}>
-      {/* Top Bar / Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>EpData</Text>
-        <TouchableOpacity activeOpacity={0.7}>
-          <Feather name="user" size={28} color="#4A9F43" />
+
+        <TouchableOpacity
+          activeOpacity={0.6}
+          onPress={handleOpenMenu}
+          style={{ padding: 10, marginRight: -10, justifyContent: 'center', alignItems: 'center' }}
+        >
+          <Feather name="menu" size={28} color="#4A9F43" />
         </TouchableOpacity>
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        
-        {/* Card Informativo de Estado (Model Intermediário) */}
+
         <View style={styles.alertCard}>
           <Text style={styles.alertTitle}>Olá!</Text>
           <Text style={styles.alertText}>Nenhum dataset carregado</Text>
           <Text style={styles.alertText}>Importe o arquivo ou adicione os dados manualmente</Text>
         </View>
 
-        {/* Seção Importar */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Importar</Text>
             <View style={styles.sectionLine} />
           </View>
 
-          <TouchableOpacity 
-            style={styles.buttonCsv} 
+          <TouchableOpacity
+            style={styles.buttonCsv}
             activeOpacity={0.8}
             onPress={() => navigation.navigate('IngestaoCSV')}
           >
@@ -40,8 +71,8 @@ const HomeScreen = ({ navigation }) => {
             <Feather name="download" size={24} color="#ffffff" />
           </TouchableOpacity>
 
-          <TouchableOpacity 
-            style={styles.buttonManual} 
+          <TouchableOpacity
+            style={styles.buttonManual}
             activeOpacity={0.8}
             onPress={() => navigation.navigate('IngestaoManual')}
           >
@@ -50,15 +81,14 @@ const HomeScreen = ({ navigation }) => {
           </TouchableOpacity>
         </View>
 
-        {/* Seção Cálculos */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Cálculos</Text>
             <View style={styles.sectionLine} />
           </View>
 
-          <TouchableOpacity 
-            style={styles.buttonCalculo} 
+          <TouchableOpacity
+            style={styles.buttonCalculo}
             activeOpacity={0.8}
             onPress={() => navigation.navigate('Calculadora')}
           >
@@ -67,15 +97,14 @@ const HomeScreen = ({ navigation }) => {
           </TouchableOpacity>
         </View>
 
-        {/* Seção Aprender */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Aprender</Text>
             <View style={styles.sectionLine} />
           </View>
 
-          <TouchableOpacity 
-            style={styles.buttonAprenderOutline} 
+          <TouchableOpacity
+            style={styles.buttonAprenderOutline}
             activeOpacity={0.8}
             onPress={() => navigation.navigate('AprendizadoAulas')}
           >
@@ -83,8 +112,8 @@ const HomeScreen = ({ navigation }) => {
             <MaterialCommunityIcons name="presentation" size={24} color="#A06A28" />
           </TouchableOpacity>
 
-          <TouchableOpacity 
-            style={styles.buttonAprenderGreenOutline} 
+          <TouchableOpacity
+            style={styles.buttonAprenderGreenOutline}
             activeOpacity={0.8}
             onPress={() => navigation.navigate('AprendizadoApostilas')}
           >
