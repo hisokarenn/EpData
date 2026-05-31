@@ -1,34 +1,24 @@
 import React from 'react';
 import { Text, View, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useDatasetController } from '../../hooks/useDatasetController.js';
 import styles from './Home.styles.js';
 
 const HomeScreen = ({ navigation }) => {
+  const { datasetAtivo } = useDatasetController();
 
   const handleOpenMenu = () => {
     Alert.alert(
       "Menu EpData",
       "Escolha uma das opções abaixo:",
       [
-        {
-          text: "Sobre Nós",
-          onPress: () => navigation.navigate('SobreNos')
-        },
+        { text: "Sobre Nós", onPress: () => {} },
         {
           text: "Sair",
-          onPress: () => {
-
-            navigation.reset({
-              index: 0,
-              routes: [{ name: 'Welcome' }],
-            });
-          },
+          onPress: () => navigation.reset({ index: 0, routes: [{ name: 'Welcome' }] }),
           style: "destructive"
         },
-        {
-          text: "Cancelar",
-          style: "cancel"
-        }
+        { text: "Cancelar", style: "cancel" }
       ],
       { cancelable: true }
     );
@@ -36,24 +26,41 @@ const HomeScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
+      {/* FIX #9: ícone de menu à esquerda antes do nome */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>EpData</Text>
-
         <TouchableOpacity
           activeOpacity={0.6}
           onPress={handleOpenMenu}
-          style={{ padding: 10, marginRight: -10, justifyContent: 'center', alignItems: 'center' }}
+          style={{ padding: 10, marginLeft: -10, justifyContent: 'center', alignItems: 'center' }}
         >
           <Feather name="menu" size={28} color="#4A9F43" />
         </TouchableOpacity>
+        <Text style={styles.headerTitle}>EpData</Text>
+        <View style={{ width: 40 }} />
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
 
-        <View style={styles.alertCard}>
-          <Text style={styles.alertTitle}>Olá!</Text>
-          <Text style={styles.alertText}>Nenhum dataset carregado</Text>
-          <Text style={styles.alertText}>Importe o arquivo ou adicione os dados manualmente</Text>
+        {/* FIX #6: Card branco sem dataset, verde com dataset */}
+        <View style={[
+          styles.alertCard,
+          datasetAtivo && { backgroundColor: '#D8F3DC', borderColor: '#76B672' }
+        ]}>
+          {datasetAtivo ? (
+            <>
+              <Text style={[styles.alertTitle, { color: '#1B4332' }]}>Dataset ativo</Text>
+              <Text style={[styles.alertText, { fontFamily: 'Poppins-SemiBold', color: '#1B4332' }]}>
+                {datasetAtivo.nome}
+              </Text>
+              <Text style={[styles.alertText, { color: '#40916C' }]}>{datasetAtivo.linhas} elementos carregados</Text>
+            </>
+          ) : (
+            <>
+              <Text style={styles.alertTitle}>Olá!</Text>
+              <Text style={styles.alertText}>Nenhum dataset carregado</Text>
+              <Text style={styles.alertText}>Importe o arquivo ou adicione os dados manualmente</Text>
+            </>
+          )}
         </View>
 
         <View style={styles.sectionContainer}>

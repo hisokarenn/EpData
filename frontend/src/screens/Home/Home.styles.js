@@ -4,7 +4,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#ffffff',
-    paddingTop: StatusBar.currentHeight || 44, // Garante que não corte na barra de notificações
+    paddingTop: StatusBar.currentHeight || 44,
   },
   header: {
     flexDirection: 'row',
@@ -17,17 +17,19 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: 'Poppins-Bold',
-    fontSize: 18, // Reduzido de 22 para 18 (Padrão de Header unificado)
+    fontSize: 18,
     color: '#333333',
+    flex: 1,
+    textAlign: 'center',
   },
   scrollContent: {
     paddingHorizontal: 24,
     paddingTop: 24,
-    paddingBottom: 100, // Espaço extra para não sumir atrás da barra inferior (Tab Bar)
+    paddingBottom: 100,
   },
   alertCard: {
     borderWidth: 1,
-    borderColor: '#76B672',
+    borderColor: '#cccccc',
     borderRadius: 16,
     padding: 20,
     marginBottom: 28,
@@ -35,13 +37,13 @@ const styles = StyleSheet.create({
   },
   alertTitle: {
     fontFamily: 'Poppins-Bold',
-    fontSize: 15, // Reduzido de 18 para 15
+    fontSize: 15,
     color: '#333333',
     marginBottom: 6,
   },
   alertText: {
     fontFamily: 'Poppins-Regular',
-    fontSize: 13, // Reduzido de 14 para 13
+    fontSize: 13,
     color: '#666666',
     lineHeight: 18,
   },
@@ -55,7 +57,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: 'Poppins-Bold',
-    fontSize: 14, // Reduzido de 18 para 14
+    fontSize: 14,
     color: '#333333',
     marginRight: 12,
   },
@@ -65,7 +67,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#cccccc',
   },
   buttonCsv: {
-    backgroundColor: '#4A9F43', // Tom de verde escuro do botão
+    backgroundColor: '#4A9F43',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -75,7 +77,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   buttonManual: {
-    backgroundColor: '#76B672', // Tom de verde médio do botão
+    backgroundColor: '#76B672',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -86,10 +88,10 @@ const styles = StyleSheet.create({
   buttonTextLight: {
     fontFamily: 'Poppins-Bold',
     color: '#ffffff',
-    fontSize: 14, // Reduzido de 16 para 14
+    fontSize: 14,
   },
   buttonCalculo: {
-    backgroundColor: '#F7E3B5', // Tom amarelado/creme do Figma
+    backgroundColor: '#F7E3B5',
     borderWidth: 1,
     borderColor: '#E8C581',
     flexDirection: 'row',
@@ -101,17 +103,17 @@ const styles = StyleSheet.create({
   },
   buttonTextDark: {
     fontFamily: 'Poppins-Bold',
-    color: '#A06A28', // Tom marrom escuro do texto de cálculo
-    fontSize: 14, // Reduzido de 16 para 14
+    color: '#A06A28',
+    fontSize: 14,
   },
   calculoIconText: {
     fontFamily: 'Poppins-Bold',
     color: '#A06A28',
-    fontSize: 16, // Reduzido de 18 para 16
+    fontSize: 16,
   },
   buttonAprenderOutline: {
     borderWidth: 1,
-    borderColor: '#D4A373', // Tom bronze/marrom do outline
+    borderColor: '#D4A373',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -122,9 +124,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
   buttonTextAprender: {
-    fontFamily: 'Poppins-SemiBold', // Peso médio limpo sem interferência do sistema
+    fontFamily: 'Poppins-SemiBold',
     color: '#555555',
-    fontSize: 14, // Reduzido de 16 para 14
+    fontSize: 14,
   },
   buttonAprenderGreenOutline: {
     borderWidth: 1,

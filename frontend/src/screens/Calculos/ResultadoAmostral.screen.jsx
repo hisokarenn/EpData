@@ -1,25 +1,30 @@
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
-import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import styles from './ResultadoAmostral.styles.js'; // Compartilha o mesmo padrão estético corporativo
+import { Feather } from '@expo/vector-icons';
+import { useStatistics } from '../../hooks/useStatistics.js';
+import { formatDecimal } from '../../utils/formatters.js';
+import styles from './ResultadoAmostral.styles.js';
 
 const ResultadoAmostralScreen = ({ navigation, route }) => {
   // Captura se veio da árvore de Não Agrupados ou Agrupados
   const strategyType = route.params?.strategyType || 'NAO_AGRUPADOS';
   const isAgrupado = strategyType === 'AGRUPADOS';
 
-  // Tamanho do n amostral simulado (Com base no motor do seu Back)
-  const n = 1888;
+  // Consome os dados reais vindos do modelo através do seletor
+  const { totalElementos, medidas } = useStatistics();
 
-  // Resultados simulados mapeados diretamente das estruturas do seu Backend (dadosAmostrais)
-  const media = isAgrupado ? (46.1254).toFixed(4) : (45.3215).toFixed(4);
-  const mediana = isAgrupado ? (45.8821).toFixed(4) : (44.5000).toFixed(4);
-  const moda = isAgrupado ? "43.5000 (Moda de King)" : "42.0000 (Unimodal)";
+  const n = totalElementos;
+  const media = medidas?.media || 0;
+  const mediana = medidas?.mediana || 0;
   
-  // Fórmulas amostrais aplicam n - 1 conforme seu agrupados.strategy.js e nao-agrupados.strategy.js
-  const variancia = isAgrupado ? (129.0115).toFixed(4) : (124.7203).toFixed(4);
-  const desvioPadrao = isAgrupado ? (11.3583).toFixed(4) : (11.1678).toFixed(4);
-  const cv = isAgrupado ? (24.6249).toFixed(4) : (24.6412).toFixed(4); // s / X̄ * 100
+  // Trata a moda caso o backend traga um array de modas ou uma string formatada
+  const moda = Array.isArray(medidas?.moda) 
+    ? medidas.moda.map(m => formatDecimal(m)).join(', ') 
+    : medidas?.moda || "Amoldal";
+
+  const variancia = medidas?.variancia || 0;
+  const desvioPadrao = medidas?.desvioPadrao || 0;
+  const cv = medidas?.coeficienteVariacao || 0;
 
   return (
     <View style={styles.container}>
@@ -76,17 +81,19 @@ const ResultadoAmostralScreen = ({ navigation, route }) => {
           <View style={styles.resultGrid}>
             <View style={styles.resultCard}>
               <Text style={styles.resultLabel}>Média (X̄)</Text>
-              <Text style={styles.resultValue}>{media}</Text>
+              <Text style={styles.resultValue}>{formatDecimal(media)}</Text>
             </View>
             <View style={styles.resultCard}>
               <Text style={styles.resultLabel}>Mediana (Md)</Text>
-              <Text style={styles.resultValue}>{mediana}</Text>
+              <Text style={styles.resultValue}>{formatDecimal(mediana)}</Text>
             </View>
           </View>
 
           <View style={[styles.resultCardFull, { marginTop: 12 }]}>
             <Text style={styles.resultLabel}>Moda (Mo)</Text>
-            <Text style={styles.resultValue}>{moda}</Text>
+            <Text style={styles.resultValue}>
+              {typeof moda === 'number' ? formatDecimal(moda) : moda}
+            </Text>
           </View>
         </View>
 
@@ -109,17 +116,17 @@ const ResultadoAmostralScreen = ({ navigation, route }) => {
           <View style={styles.resultGrid}>
             <View style={styles.resultCardGreen}>
               <Text style={styles.resultLabelGreen}>Variância (s²)</Text>
-              <Text style={styles.resultValueGreen}>{variancia}</Text>
+              <Text style={styles.resultValueGreen}>{formatDecimal(variancia)}</Text>
             </View>
             <View style={styles.resultCardGreen}>
               <Text style={styles.resultLabelGreen}>Desvio Padrão (s)</Text>
-              <Text style={styles.resultValueGreen}>{desvioPadrao}</Text>
+              <Text style={styles.resultValueGreen}>{formatDecimal(desvioPadrao)}</Text>
             </View>
           </View>
 
           <View style={[styles.resultCardFullGreen, { marginTop: 12 }]}>
             <Text style={styles.resultLabelGreen}>Coeficiente de Variação Amostral (CV)</Text>
-            <Text style={styles.resultValueGreen}>{cv}%</Text>
+            <Text style={styles.resultValueGreen}>{formatDecimal(cv)}%</Text>
           </View>
         </View>
 

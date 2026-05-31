@@ -2,20 +2,18 @@ import ExportProduct from './export.product.js';
 
 class RelatorioPdfProduct extends ExportProduct {
   exportar(dadosCalculados) {
-    console.log(`[Factory Product] Compilando relatório analítico no formato PDF...`);
-    
-    const { resultados, formulas, tipoDados } = dadosCalculados;
+    const resultados = dadosCalculados?.resultados || dadosCalculados || {};
 
-    // Estrutura hierárquica simulando o payload pronto para um gerador como o 'pdfkit'
+    console.log('[Factory Product] Gerando estrutura do Relatório PDF...');
+
     return {
       mimeType: "application/pdf",
       extension: ".pdf",
-      data: `BUFFER_SIMULADO_PDF_EPDATA_REPORT`,
-      contentDocument: {
-        header: "Universidade Federal do Amazonas - Instituto de Ciências Exatas e Tecnologia",
-        title: `Relatório de Análise Estatística - Base: ${tipoDados}`,
-        summary: resultados,
-        educationalFormulas: formulas
+      data: `BASE64_SIMULADA_RELATORIO_PDF_DATASET_${dadosCalculados?.nomeDataset || 'EpData'}`,
+      metadata: {
+        title: "Relatório Estatístico EpData",
+        format: "PDF",
+        geradoEm: new Date().toISOString()
       }
     };
   }

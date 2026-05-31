@@ -1,42 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, Alert, ActivityIndicator, ScrollView } from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useDatasetController } from '../../hooks/useDatasetController.js';
 import styles from './IngestaoCSV.styles.js';
 
-const LIMITE_TAMANHO_MB = 50; 
-const CSV_KEY = '@epdata:csv_dataset';
-const MANUAL_KEY = '@epdata:manual_dataset'; // Chave da outra tela para verificação
+const LIMITE_TAMANHO_MB = 50;
 
+// FIX #13: Tela de importação com explicação dos formatos aceitos
 const IngestaoCSVScreen = ({ navigation }) => {
-  const [file, setFile] = useState(null);
+  const { datasetAtivo, loading, handleUploadArquivo, handleRemoverDataset } = useDatasetController();
   const [hasManualActive, setHasManualActive] = useState(false);
 
   useEffect(() => {
-    checkDatasets();
-  }, []);
-
-  const checkDatasets = async () => {
-    try {
-      // 1. Verifica se já existe um CSV persistido
-      const persistedCSV = await AsyncStorage.getItem(CSV_KEY);
-      if (persistedCSV) {
-        setFile(JSON.parse(persistedCSV));
-      }
-
-      // 2. Verifica se a OUTRA inserção (Manual) está ativa no sistema
-      const persistedManual = await AsyncStorage.getItem(MANUAL_KEY);
-      if (persistedManual && persistedManual.trim() !== '') {
-        setHasManualActive(true);
-      }
-    } catch (error) {
-      console.log("Erro ao checar armazenamento:", error);
+    if (datasetAtivo && datasetAtivo.nome === "Coleta Manual") {
+      setHasManualActive(true);
+    } else {
+      setHasManualActive(false);
     }
-  };
+  }, [datasetAtivo]);
 
   const handlePickDocument = async () => {
-    // REGRA 1: Impede se a inserção MANUAL estiver ativa
     if (hasManualActive) {
       Alert.alert(
         "Modo de Ingestão Bloqueado",
@@ -45,8 +29,7 @@ const IngestaoCSVScreen = ({ navigation }) => {
       return;
     }
 
-    // REGRA 2: Impede duplicidade de arquivos do mesmo tipo
-    if (file) {
+    if (datasetAtivo && !hasManualActive) {
       Alert.alert(
         "Operação Bloqueada",
         "Só é possível adicionar um novo arquivo se o antigo for removido totalmente."
@@ -57,23 +40,26 @@ const IngestaoCSVScreen = ({ navigation }) => {
     try {
       const result = await DocumentPicker.getDocumentAsync({
         type: [
-          'text/csv', 
+          'text/csv',
+          'text/comma-separated-values',
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-          'application/vnd.ms-excel'
+          'application/vnd.ms-excel',
+          '*/*'
         ],
-        copyToCacheDirectory: true
+        copyToCacheDirectory: true,
+        multiple: false,
       });
 
       if (!result.canceled && result.assets && result.assets.length > 0) {
         const pickedFile = result.assets[0];
         const fileName = pickedFile.name.toLowerCase();
-        
+
         const isExcelOrCsv = fileName.endsWith('.csv') || fileName.endsWith('.xlsx') || fileName.endsWith('.xls');
-        
+
         if (!isExcelOrCsv) {
           Alert.alert(
             "Arquivo Inválido",
-            "Por favor, selecione apenas arquivos com extensão .csv ou .xlsx"
+            "Por favor, selecione apenas arquivos com extensão .csv ou .xlsx\n\nVerifique a seção 'Formatos Aceitos' abaixo para mais informações."
           );
           return;
         }
@@ -84,44 +70,46 @@ const IngestaoCSVScreen = ({ navigation }) => {
         if (fileSizeInMB > LIMITE_TAMANHO_MB) {
           Alert.alert(
             "Arquivo Muito Grande",
-            `O tamanho excede o limite atual de ${LIMITE_TAMANHO_MB}MB configurado.`
+            `O arquivo tem ${fileSizeInMB.toFixed(1)}MB, mas o limite máximo é de ${LIMITE_TAMANHO_MB}MB.\n\nDivida o arquivo em partes menores e tente novamente.`
           );
           return;
         }
 
-        const sizeString = fileSizeInMB < 1 
-          ? `${(fileSizeInBytes / 1024).toFixed(1)} KB` 
-          : `${fileSizeInMB.toFixed(2)} MB`;
-        
-        const fileData = {
-          name: pickedFile.name,
-          size: sizeString
-        };
-
-        setFile(fileData);
-        await AsyncStorage.setItem(CSV_KEY, JSON.stringify(fileData));
+        await handleUploadArquivo(
+          pickedFile.uri,
+          pickedFile.name,
+          pickedFile.mimeType || (fileName.endsWith('.xlsx') ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'text/csv'),
+          () => {
+            Alert.alert("Sucesso", "Arquivo importado com sucesso! O dataset está ativo no sistema.");
+          }
+        );
       }
     } catch (error) {
-      Alert.alert("Erro", "Não foi possível acessar os arquivos do dispositivo.");
+      Alert.alert("Erro", "Não foi possível processar ou enviar o arquivo selecionado.\n\nVerifique se os dados estão no formato correto (apenas números).");
     }
   };
 
   const handleDeleteFile = () => {
     Alert.alert(
       "Excluir Dataset",
-      `Tem certeza que deseja remover o arquivo "${file.name}"?`,
+      `Tem certeza que deseja remover o arquivo "${datasetAtivo?.nome}"?`,
       [
         { text: "Cancelar", style: "cancel" },
-        { 
-          text: "Excluir", 
-          style: "destructive", 
-          onPress: async () => {
-            setFile(null);
-            await AsyncStorage.removeItem(CSV_KEY);
-          } 
+        {
+          text: "Excluir",
+          style: "destructive",
+          onPress: () => {
+            handleRemoverDataset(datasetAtivo.id);
+          }
         }
       ]
     );
+  };
+
+  // FIX #13: Exibe nome e tamanho do arquivo
+  const getFileSizeText = () => {
+    if (!datasetAtivo) return '';
+    return `${datasetAtivo.linhas} linhas encontradas`;
   };
 
   return (
@@ -134,45 +122,112 @@ const IngestaoCSVScreen = ({ navigation }) => {
         <View style={{ width: 40 }} />
       </View>
 
-      <View style={styles.content}>
-        {/* Adiciona estilo visual desativado se a outra inserção estiver ativa */}
-        <TouchableOpacity 
-          style={[styles.uploadBox, (file || hasManualActive) && styles.uploadBoxDisabled]} 
+      <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 60 }} showsVerticalScrollIndicator={false}>
+
+        <TouchableOpacity
+          style={[styles.uploadBox, (datasetAtivo || hasManualActive) && styles.uploadBoxDisabled]}
           onPress={handlePickDocument}
           activeOpacity={0.7}
+          disabled={loading}
         >
-          <MaterialCommunityIcons 
-            name={hasManualActive ? "file-lock-outline" : "file-excel-outline"} 
-            size={40} 
-            color={(file || hasManualActive) ? "#cccccc" : "#4A9F43"} 
-          />
-          <Text style={[styles.uploadBoxText, (file || hasManualActive) && styles.uploadBoxTextDisabled]}>
-            {hasManualActive 
-              ? "Bloqueado: Existe Inserção Manual Ativa" 
-              : file ? "Dataset carregado com sucesso" : `Selecionar arquivo (Até ${LIMITE_TAMANHO_MB}MB)`}
+          {loading ? (
+            <ActivityIndicator size="large" color="#4A9F43" />
+          ) : (
+            <MaterialCommunityIcons
+              name={hasManualActive ? "file-lock-outline" : "file-excel-outline"}
+              size={40}
+              color={(datasetAtivo || hasManualActive) ? "#cccccc" : "#4A9F43"}
+            />
+          )}
+          <Text style={[styles.uploadBoxText, (datasetAtivo || hasManualActive) && styles.uploadBoxTextDisabled]}>
+            {loading
+              ? "Enviando e processando arquivo..."
+              : hasManualActive
+                ? "Bloqueado: Existe Inserção Manual Ativa"
+                : datasetAtivo ? "Dataset carregado com sucesso" : `Selecionar arquivo CSV ou XLSX\n(Até ${LIMITE_TAMANHO_MB}MB)`}
           </Text>
         </TouchableOpacity>
 
-        {file && (
+        {/* FIX #13: Card do dataset com nome e tamanho */}
+        {datasetAtivo && !hasManualActive && (
           <View style={styles.activeDatasetCard}>
             <View style={styles.fileIconWrapper}>
               <MaterialCommunityIcons name="file-table" size={32} color="#1B4332" />
             </View>
-            
+
             <View style={styles.fileMetaContainer}>
               <Text style={styles.datasetLabel}>Dataset ativo</Text>
               <Text style={styles.datasetName} numberOfLines={1}>
-                {file.name}
+                {datasetAtivo.nome}
               </Text>
-              <Text style={styles.datasetMeta}>{file.size}</Text>
+              <Text style={styles.datasetMeta}>{getFileSizeText()}</Text>
             </View>
 
-            <TouchableOpacity style={styles.deleteButton} onPress={handleDeleteFile}>
+            <TouchableOpacity style={styles.deleteButton} onPress={handleDeleteFile} disabled={loading}>
               <Feather name="trash-2" size={20} color="#8B0000" />
             </TouchableOpacity>
           </View>
         )}
-      </View>
+
+        {/* FIX #13: Seção de explicação de formatos */}
+        <View style={{ marginTop: 24 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+            <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 14, color: '#333333', marginRight: 12 }}>
+              Formatos Aceitos
+            </Text>
+            <View style={{ flex: 1, height: 1, backgroundColor: '#cccccc' }} />
+          </View>
+
+          <View style={{ backgroundColor: '#F4FAF3', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#76B672', marginBottom: 16 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+              <Feather name="check-circle" size={16} color="#4A9F43" />
+              <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 13, color: '#1B4332', marginLeft: 8 }}>
+                CSV (.csv)
+              </Text>
+            </View>
+            <Text style={{ fontFamily: 'Poppins-Regular', fontSize: 12, color: '#555555', lineHeight: 18 }}>
+              Arquivo de texto com valores separados por vírgula ou ponto e vírgula. Cada linha contém um ou mais valores numéricos.
+            </Text>
+            <View style={{ backgroundColor: '#e8f5e9', borderRadius: 6, padding: 8, marginTop: 8 }}>
+              <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 11, color: '#2d6a4f' }}>Exemplo:</Text>
+              <Text style={{ fontFamily: 'Poppins-Regular', fontSize: 11, color: '#555', lineHeight: 16 }}>
+                12{'\n'}15.4{'\n'}18{'\n'}22.7{'\n'}9.3
+              </Text>
+            </View>
+          </View>
+
+          <View style={{ backgroundColor: '#F4FAF3', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#76B672', marginBottom: 16 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+              <Feather name="check-circle" size={16} color="#4A9F43" />
+              <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 13, color: '#1B4332', marginLeft: 8 }}>
+                Excel (.xlsx)
+              </Text>
+            </View>
+            <Text style={{ fontFamily: 'Poppins-Regular', fontSize: 12, color: '#555555', lineHeight: 18 }}>
+              Planilha Excel. Os valores numéricos devem estar organizados em células, um por linha ou em colunas.
+            </Text>
+            <View style={{ backgroundColor: '#e8f5e9', borderRadius: 6, padding: 8, marginTop: 8 }}>
+              <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 11, color: '#2d6a4f' }}>Exemplo de célula:</Text>
+              <Text style={{ fontFamily: 'Poppins-Regular', fontSize: 11, color: '#555', lineHeight: 16 }}>
+                A1: 12 | A2: 15.4 | A3: 18 | A4: 22.7
+              </Text>
+            </View>
+          </View>
+
+          <View style={{ backgroundColor: '#FFF3F3', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#ffaaaa' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+              <Feather name="alert-triangle" size={16} color="#cc0000" />
+              <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 13, color: '#cc0000', marginLeft: 8 }}>
+                Regras Obrigatórias
+              </Text>
+            </View>
+            <Text style={{ fontFamily: 'Poppins-Regular', fontSize: 12, color: '#555555', lineHeight: 20 }}>
+              {`• Use PONTO (.) para decimais: ex. 1.3, 22.7\n• Apenas números inteiros ou decimais são aceitos\n• Sem letras, símbolos ou texto misturado\n• Sem células em branco intercaladas\n• Tamanho máximo: ${LIMITE_TAMANHO_MB}MB\n• Arquivos com dados inválidos não serão importados`}
+            </Text>
+          </View>
+        </View>
+
+      </ScrollView>
     </View>
   );
 };

@@ -6,13 +6,9 @@ import HomeScreen from '../screens/Home/Home.screen.jsx';
 import CalculadoraScreen from '../screens/Calculadora/Calculadora.screen.jsx';
 import ChatbotScreen from '../screens/Chatbot/Chatbot.screen.jsx';
 
-import { Text, View } from 'react-native';
-const ChatbotDummy = () => <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text>Assistente de IA em construção</Text></View>;
-
 const Tab = createBottomTabNavigator();
 
 const AppTabs = () => {
-
   const insets = useSafeAreaInsets();
 
   return (
@@ -59,7 +55,7 @@ const AppTabs = () => {
 
       <Tab.Screen
         name="AssistenteTab"
-        component={ChatbotScreen}
+        component={ChatbotScreen}  // CORREÇÃO: usa ChatbotScreen real, não dummy
         options={{
           tabBarLabel: 'Assistente',
           tabBarIcon: ({ color, size }) => (
@@ -67,7 +63,6 @@ const AppTabs = () => {
           ),
         }}
       />
-
     </Tab.Navigator>
   );
 };

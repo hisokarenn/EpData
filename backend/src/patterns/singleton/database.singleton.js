@@ -8,7 +8,7 @@ class DatabaseSingleton {
     if (DatabaseSingleton.instance) {
       return DatabaseSingleton.instance;
     }
-    
+
     this.db = null;
     this.isInitializing = false;
     DatabaseSingleton.instance = this;
@@ -26,7 +26,7 @@ class DatabaseSingleton {
   async init() {
     if (this.db) return this.db;
     if (this.isInitializing) return; // Evita múltiplas chamadas simultâneas no boot
-    
+
     this.isInitializing = true;
 
     try {
@@ -43,7 +43,7 @@ class DatabaseSingleton {
       });
 
       console.log(`[Database] Conexão única estabelecida com sucesso (Singleton).`);
-      
+
       await this._createTables();
       return this.db;
     } catch (error) {
@@ -62,6 +62,7 @@ class DatabaseSingleton {
         source_type TEXT NOT NULL,
         row_count INTEGER NOT NULL,
         col_count INTEGER NOT NULL,
+        raw_data TEXT NOT NULL,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
       );
     `);

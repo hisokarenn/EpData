@@ -3,78 +3,118 @@ import ConcreteExportCreator from '../patterns/factory/concrete.creator.js';
 import DatasetService from '../services/dataset.service.js';
 import DatasetModel from '../models/dataset.model.js';
 import CalculadoraEstatisticaContext from '../patterns/strategy/calculadora-estatistica.context.js';
-import NaoAgrupadosStrategy from '../patterns/strategy/nao-agrupados.strategy.js';
-import AgrupadosStrategy from '../patterns/strategy/agrupados.strategy.js';
+
+import AmostralNaoAgrupado from '../patterns/strategy/dados-amostrais/amostral.nao-agrupado.js';
+import AmostralAgrupado from '../patterns/strategy/dados-amostrais/amostral_agrupado.js';
+import PopulacionalNaoAgrupado from '../patterns/strategy/dados-populacionais/populacional.nao-agrupado.js';
+import PopulacionalAgrupado from '../patterns/strategy/dados-populacionais/populacional.agrupado.js';
 
 class DatasetController {
-  async createManual(req, res, next) {
+  async createManual(req, res) {
     try {
+      // CORREÇÃO: Captura exatamente as chaves do JSON enviado pelo Axios
       const { label, values } = req.body;
 
-      if (!label || !values || !Array.isArray(values)) {
-        return res.status(400).json({ 
-          error: true, 
-          message: 'Dados incompletos ou formato de lista inválido.' 
+      // Validação de segurança no nível do controlador
+      if (!label || !values) {
+        return res.status(400).json({
+          error: true,
+          message: "Parâmetros inválidos. O corpo da requisição deve conter 'label' e 'values'."
         });
       }
 
-      // Processa, valida e persiste os dados manuais
-      const result = await DatasetService.processManualData(label, values);
+      // Executa o processamento chamando o service
+      const resultado = await DatasetService.processManualData(label, values);
 
-      return res.status(201).json({
-        success: true,
-        message: 'Dados manuais validados e prontos para análise.',
-        data: result
-      });
+      // Devolve o status 201 (Created) com os metadados unificados
+      return res.status(201).json(resultado);
+
     } catch (error) {
-      return res.status(400).json({ error: true, message: error.message });
+      // DEIXE A LINHA ASSIM para expor tudo no terminal:
+      console.error("====== ERRO REAL NO BACKEND ======", error);
+
+      return res.status(400).json({
+        error: true,
+        message: error.message
+      });
     }
   }
 
-  async uploadFile(req, res, next) {
+  async uploadFile(req, res) {
     try {
+
+      console.log('========== UPLOAD ==========');
+      console.log('Arquivo recebido:', req.file?.originalname);
+      console.log('Tamanho:', req.file?.size);
+      console.log('Tipo:', req.file?.mimetype);
+      console.log('Caminho:', req.file?.path);
+      console.log('============================');
+
       if (!req.file) {
-        return res.status(400).json({ 
-          error: true, 
-          message: 'Nenhum arquivo enviado.' 
+        return res.status(400).json({
+          error: true,
+          message: 'Nenhum arquivo enviado pelo frontend.'
         });
       }
 
-      const datasetSummary = await DatasetService.validateAndProcessCSV(req.file.path);
+      const datasetSummary =
+        await DatasetService.validateAndProcessCSV(
+          req.file.path
+        );
 
       return res.status(200).json({
         success: true,
-        message: 'Arquivo processado, higienizado e validado com sucesso.',
+        message: 'Arquivo importado com sucesso.',
         datasetSummary
       });
+
     } catch (error) {
-      return res.status(422).json({ error: true, message: error.message });
+
+      console.error(
+        'Controller Error (Upload Arquivo):',
+        error.message
+      );
+
+      return res.status(422).json({
+        error: true,
+        message: error.message
+      });
     }
   }
 
   async calculateStatistics(req, res, next) {
     try {
       const { id } = req.params;
-      const { strategyType } = req.body;
-    
-      const rows = await DatasetModel.findValuesById(id);
-      const metadata = await DatasetModel.findMetadataById(id);
+      // O front-end agora envia 'strategyType' (AGRUPADOS/NAO_AGRUPADOS) e 'isAmostra' (true/false)
+      const { strategyType, isAmostra } = req.body;
 
-      if (!rows || rows.length === 0) {
-        return res.status(404).json({ error: true, message: 'Dataset não encontrado no repositório.' });
+      const dataset =
+        await DatasetModel.findValuesById(id);
+
+      const metadata =
+        await DatasetModel.findMetadataById(id);
+
+      if (!dataset) {
+        return res.status(404).json({
+          error: true,
+          message: 'Dataset não encontrado.'
+        });
       }
 
-      const matrix = [];
-      rows.forEach(row => {
-        if (!matrix[row.row_index]) matrix[row.row_index] = [];
-        matrix[row.row_index][row.col_index] = row.value;
-      });
+      const matrix =
+        JSON.parse(dataset.raw_data);
 
       let estrategia;
-      if (strategyType === 'AGRUPADOS') {
-        estrategia = new AgrupadosStrategy();
+
+      // Roteamento inteligente baseado na nova arquitetura de diretórios
+      if (isAmostra) {
+        estrategia = strategyType === 'AGRUPADOS'
+          ? new AmostralAgrupado()
+          : new AmostralNaoAgrupado();
       } else {
-        estrategia = new NaoAgrupadosStrategy();
+        estrategia = strategyType === 'AGRUPADOS'
+          ? new PopulacionalAgrupado()
+          : new PopulacionalNaoAgrupado();
       }
 
       const calculadora = new CalculadoraEstatisticaContext(estrategia);
@@ -97,9 +137,9 @@ class DatasetController {
       const { formatType, dadosCalculados } = req.body;
 
       if (!formatType || !dadosCalculados) {
-        return res.status(400).json({ 
-          error: true, 
-          message: 'Parâmetros insuficientes para geração do artefato.' 
+        return res.status(400).json({
+          error: true,
+          message: 'Parâmetros insuficientes para geração do artefato.'
         });
       }
 
@@ -127,18 +167,19 @@ class DatasetController {
       let datasetContext = null;
 
       if (datasetId) {
-        // CORREÇÃO 2: Alterado de id para datasetId
-        const rows = await DatasetModel.findValuesById(datasetId);
-        const headersRow = await DatasetModel.findMetadataById(datasetId);
+        const dataset =
+          await DatasetModel.findValuesById(datasetId);
 
-        if (rows && rows.length > 0) {
-          const matrix = [];
-          rows.forEach(row => {
-            if (!matrix[row.row_index]) matrix[row.row_index] = [];
-            matrix[row.row_index][row.col_index] = row.value;
-          });
+        const metadata =
+          await DatasetModel.findMetadataById(datasetId);
+
+        if (dataset) {
+
+          const matrix =
+            JSON.parse(dataset.raw_data);
+
           datasetContext = {
-            headers: [headersRow?.label || 'coluna_dados'],
+            headers: [metadata?.label || 'coluna_dados'],
             matrix
           };
         }
@@ -169,7 +210,7 @@ class DatasetController {
     try {
       const { id } = req.params;
       const result = await DatasetModel.deleteById(id);
-      
+
       if (result.changes === 0) {
         return res.status(404).json({ error: true, message: 'Dataset não encontrado.' });
       }

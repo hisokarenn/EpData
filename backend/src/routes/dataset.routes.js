@@ -20,20 +20,22 @@ const storage = multer.diskStorage({
 
 // Filtro estrito para formatos aceitos (RN01)
 const fileFilter = (req, file, cb) => {
-  const allowedExtensions = ['.csv', '.xlsx'];
+  const alloweds = ['.csv', '.xlsx'];
   const ext = path.extname(file.originalname).toLowerCase();
-  
-  if (allowedExtensions.includes(ext)) {
+
+  if (alloweds.includes(ext)) {
     cb(null, true);
   } else {
     cb(new Error('Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.'), false);
   }
 };
 
-const upload = multer({ 
-  storage, 
+const upload = multer({
+  storage,
   fileFilter,
-  limits: { fileSize: 50 * 1024 * 1024 } // Limite de 50MB
+  limits: {
+    fileSize: 50 * 1024 * 1024
+  }
 });
 
 const assistantLimiter = rateLimit({
@@ -45,17 +47,43 @@ const assistantLimiter = rateLimit({
   }
 });
 
+// ROTAS
+
 router.post('/manual', DatasetController.createManual);
 
-router.post('/upload', upload.single('dataset'), DatasetController.uploadFile);
+router.post('/upload', (req, res, next) => {
+  console.log('ROTA UPLOAD ACIONADA');
+  next();
+}, upload.single('file'), DatasetController.uploadFile);
 
-// Interceptada primeiro pelo middleware de validação
+router.post('/upload',
+  (req, res, next) => {
+    console.log('ROTA UPLOAD ACIONADA');
+    next();
+  },
+  upload.single('file'),
+  (err, req, res, next) => {
+
+    console.log('ERRO DO MULTER');
+    console.log(err);
+
+    if (err) {
+      return res.status(400).json({
+        error: true,
+        message: err.message
+      });
+    }
+
+    next();
+  },
+  DatasetController.uploadFile
+);
+
+
 router.post('/:id/calcular', ValidationMiddleware.validateCalculationParams, DatasetController.calculateStatistics);
 
-// Interceptada primeiro pelo middleware de validação
 router.post('/exportar', ValidationMiddleware.validateExportParams, DatasetController.exportArtifact);
 
-// Endpoint para o Assistente Virtual com Inteligência Artificial
 router.post('/assistente', assistantLimiter, DatasetController.askAssistant);
 
 router.get('/', DatasetController.getAll);

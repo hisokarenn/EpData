@@ -1,17 +1,12 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StatusBar } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useCachedFetch } from '../../hooks/useCachedFetch.js'; // Importa o otimizador do MVC
 import styles from './Apostilas.styles.js';
 
 const ApostilasScreen = ({ navigation }) => {
-  // Lista simulada de apostilas em PDF para o suporte estatístico
-  const apostilas = [
-    { id: 1, title: 'Apostila 01 - Fundamentos de Estatística', size: '2.4 MB', read: true },
-    { id: 2, title: 'Apostila 02 - Distribuição de Frequências', size: '3.1 MB', read: true },
-    { id: 3, title: 'Apostila 03 - Medidas Centrais e Separatrizes', size: '1.8 MB', read: false },
-    { id: 4, title: 'Apostila 04 - Variabilidade e Dispersão de Dados', size: '4.2 MB', read: false },
-    { id: 5, title: 'Formulário Completo de Estatística Descritiva', size: '950 KB', read: false },
-  ];
+  // Consome dinamicamente os PDFs e apostilas reais da API do backend
+  const { data: apostilas, loading, error } = useCachedFetch('/aprendizado/apostilas');
 
   return (
     <View style={styles.container}>
@@ -46,7 +41,16 @@ const ApostilasScreen = ({ navigation }) => {
             <View style={styles.sectionLine} />
           </View>
 
-          {apostilas.map((item) => (
+          {/* Tratamento visual de Carregamento e Erros de Conexão */}
+          {loading && <ActivityIndicator size="large" color="#4A9F43" style={{ marginTop: 20 }} />}
+
+          {error && (
+            <Text style={[styles.materialTitle, { color: '#8B0000', textAlign: 'center', marginTop: 10 }]}>
+              {error}
+            </Text>
+          )}
+
+          {!loading && !error && apostilas && apostilas.map((item) => (
             <TouchableOpacity 
               key={item.id} 
               style={[styles.materialItem, item.read && styles.materialItemRead]}

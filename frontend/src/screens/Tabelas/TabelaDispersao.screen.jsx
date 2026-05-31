@@ -1,22 +1,17 @@
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
+import { useStatistics } from '../../hooks/useStatistics.js';
+import { formatDecimal } from '../../utils/formatters.js';
 import styles from './TabelaDispersao.styles.js';
 
 const TabelaDispersaoScreen = ({ navigation }) => {
-  // Dados baseados na sua imagem de referência e no comportamento do seu backend
-  const dadosDispersaoMock = [
-    { k: "1", intervalo: "2.6 ├ 3.6", fi: 3, xi: "3.1000", xi_fi: "9.3000", xi2_fi: "28.8300" },
-    { k: "2", intervalo: "3.6 ├ 4.6", fi: 1, xi: "4.1000", xi_fi: "4.1000", xi2_fi: "16.8100" },
-    { k: "3", intervalo: "4.6 ├ 5.6", fi: 4, xi: "5.1000", xi_fi: "20.4000", xi2_fi: "104.0400" },
-    { k: "4", intervalo: "5.6 ├ 6.6", fi: 12, xi: "6.1000", xi_fi: "73.2000", xi2_fi: "446.5200" },
-    { k: "5", intervalo: "6.6 ├ 7.6", fi: 5, xi: "7.1000", xi_fi: "35.5000", xi2_fi: "252.0500" },
-  ];
+  const { tabelaFrequencias, totalElementos } = useStatistics();
 
-  // Somatórios (∑) que seu backend já envia prontos
-  const totalFi = 25;
-  const totalXiFi = "142.5000";
-  const totalXi2Fi = "848.2500";
+  // Calcula os somatórios dinamicamente baseado nos dados que vieram do backend
+  // xi = ponto médio da classe -> (LI + LS) / 2
+  const totalXiFi = tabelaFrequencias.reduce((acc, curr) => acc + ((curr.xi || 0) * (curr.fi || 0)), 0);
+  const totalXi2Fi = tabelaFrequencias.reduce((acc, curr) => acc + ((curr.xi2 || 0) * (curr.fi || 0)), 0);
 
   return (
     <View style={styles.container}>
@@ -52,39 +47,47 @@ const TabelaDispersaoScreen = ({ navigation }) => {
               </View>
 
               {/* Corpo da Tabela */}
-              {dadosDispersaoMock.map((item, index) => (
-                <View 
-                  key={index} 
-                  style={[
-                    styles.tableBodyRow, 
-                    index % 2 === 1 && { backgroundColor: '#F4FAF3' }
-                  ]}
-                >
-                  <Text style={[styles.bodyCell, { width: 40, color: '#888' }]}>{item.k}</Text>
-                  <Text style={[styles.bodyCell, { width: 100, fontFamily: 'Poppins-Bold', color: '#1B4332' }]}>
-                    {item.intervalo}
-                  </Text>
-                  <Text style={[styles.bodyCell, { width: 50 }]}>{item.fi}</Text>
-                  <Text style={[styles.bodyCell, { width: 90 }]}>{item.xi}</Text>
-                  <Text style={[styles.bodyCell, { width: 100, color: '#4A9F43' }]}>{item.xi_fi}</Text>
-                  <Text style={[styles.bodyCell, { width: 110, color: '#A06A28' }]}>{item.xi2_fi}</Text>
-                </View>
-              ))}
+              {tabelaFrequencias.map((item, index) => {
+                const xi = item.xi || 0;
+                const fi = item.fi || 0;
+                return (
+                  <View 
+                    key={index} 
+                    style={[
+                      styles.tableBodyRow, 
+                      index % 2 === 1 && { backgroundColor: '#F4FAF3' }
+                    ]}
+                  >
+                    <Text style={[styles.bodyCell, { width: 40, color: '#888' }]}>{index + 1}</Text>
+                    <Text style={[styles.bodyCell, { width: 100, fontFamily: 'Poppins-Bold', color: '#1B4332' }]}>
+                      {item.intervalo}
+                    </Text>
+                    <Text style={[styles.bodyCell, { width: 50 }]}>{fi}</Text>
+                    <Text style={[styles.bodyCell, { width: 90 }]}>{formatDecimal(xi)}</Text>
+                    <Text style={[styles.bodyCell, { width: 100, color: '#4A9F43' }]}>
+                      {formatDecimal(xi * fi)}
+                    </Text>
+                    <Text style={[styles.bodyCell, { width: 110, color: '#A06A28' }]}>
+                      {formatDecimal(xi * xi * fi)}
+                    </Text>
+                  </View>
+                );
+              })}
 
-              {/* Linha de Totais (∑) - Essencial para as fórmulas */}
+              {/* Linha de Totais (∑) */}
               <View style={styles.tableTotalRow}>
                 <Text style={[styles.totalCell, { width: 140 }]}>Totais (∑)</Text>
-                <Text style={[styles.totalCell, { width: 50 }]}>{totalFi}</Text>
+                <Text style={[styles.totalCell, { width: 50 }]}>{totalElementos}</Text>
                 <Text style={[styles.totalCell, { width: 90 }]}>-</Text>
-                <Text style={[styles.totalCell, { width: 100 }]}>{totalXiFi}</Text>
-                <Text style={[styles.totalCell, { width: 110 }]}>{totalXi2Fi}</Text>
+                <Text style={[styles.totalCell, { width: 100 }]}>{formatDecimal(totalXiFi)}</Text>
+                <Text style={[styles.totalCell, { width: 110 }]}>{formatDecimal(totalXi2Fi)}</Text>
               </View>
 
             </View>
           </ScrollView>
         </View>
 
-        {/* Bloco de Significado das Colunas */}
+        {/* Bloco de Legenda */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Legenda de Cálculo</Text>

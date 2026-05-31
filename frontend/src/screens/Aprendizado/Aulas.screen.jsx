@@ -1,17 +1,13 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StatusBar } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useCachedFetch } from '../../hooks/useCachedFetch.js'; // Importa o otimizador do MVC
 import styles from './Aulas.styles.js';
 
 const AulasScreen = ({ navigation }) => {
-  // Dados simulados do conteúdo de apoio estatístico
-  const modulos = [
-    { id: 1, title: '01. Introdução à Estatística Descritiva', duration: '12 min', watched: true },
-    { id: 2, title: '02. Organização de Dados e Tabelas', duration: '18 min', watched: true },
-    { id: 3, title: '03. Medidas de Posição (Média, Mediana, Moda)', duration: '25 min', watched: false },
-    { id: 4, title: '04. Medidas de Dispersão e Variabilidade', duration: '22 min', watched: false },
-    { id: 5, title: '05. Análise Gráfica: Histograma e Ogiva', duration: '15 min', watched: false },
-  ];
+  // Consome dinamicamente os dados reais da API do backend
+  const { data: modulos, loading, error } = useCachedFetch('/aprendizado/aulas');
+
   return (
     <View style={styles.container}>
       {/* Header Unificado com Seta de Voltar para a Home */}
@@ -33,7 +29,9 @@ const AulasScreen = ({ navigation }) => {
         <View style={styles.videoCard}>
           <MaterialCommunityIcons name="play-circle" size={54} color="#ffffff" />
           <Text style={styles.videoTag}>Reproduzindo agora</Text>
-          <Text style={styles.videoTitle}>03. Medidas de Posição (Média, Mediana, Moda)</Text>
+          <Text style={styles.videoTitle}>
+            {loading ? "A carregar playlist..." : modulos?.[2]?.title || "Selecione um módulo abaixo"}
+          </Text>
         </View>
 
         {/* Seção de Conteúdo da Playlist */}
@@ -43,7 +41,16 @@ const AulasScreen = ({ navigation }) => {
             <View style={styles.sectionLine} />
           </View>
 
-          {modulos.map((aula) => (
+          {/* Tratamento visual de Carregamento e Erros de Conexão */}
+          {loading && <ActivityIndicator size="large" color="#4A9F43" style={{ marginTop: 20 }} />}
+          
+          {error && (
+            <Text style={[styles.aulaTitle, { color: '#8B0000', textAlign: 'center', marginTop: 10 }]}>
+              {error}
+            </Text>
+          )}
+
+          {!loading && !error && modulos && modulos.map((aula) => (
             <TouchableOpacity 
               key={aula.id} 
               style={[styles.aulaItem, aula.watched && styles.aulaItemWatched]}

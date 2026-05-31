@@ -2,6 +2,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppRoutes from './src/routes/app.routes.jsx';
+import { DatasetProvider } from './src/context/DatasetContext.jsx'; 
 
 // Importações necessárias para a fonte Poppins
 import { 
@@ -30,14 +31,16 @@ export default function App() {
   }, [fontsLoaded]);
 
   if (!fontsLoaded) {
-    return null; // Retorna vazio temporariamente enquanto carrega
+    return null; 
   }
 
   return (
     <SafeAreaProvider>
-      <NavigationContainer>
-        <AppRoutes />
-      </NavigationContainer>
+      <DatasetProvider>
+        <NavigationContainer>
+          <AppRoutes />
+        </NavigationContainer>
+      </DatasetProvider>
     </SafeAreaProvider>
   );
 }

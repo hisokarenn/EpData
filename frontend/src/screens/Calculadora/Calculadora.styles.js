@@ -105,6 +105,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#cccccc',
   },
   buttonOption: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     borderWidth: 1,
     borderColor: '#D4A373', // Outline bronze/bege
     borderRadius: 14,
@@ -114,6 +117,9 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   buttonOptionGreen: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     borderWidth: 1,
     borderColor: '#76B672', // Outline verde das tabelas
     borderRadius: 14,
@@ -123,6 +129,9 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   buttonOptionBlue: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     borderWidth: 1,
     borderColor: '#A8DADC', // Outline azul dos gráficos
     borderRadius: 14,

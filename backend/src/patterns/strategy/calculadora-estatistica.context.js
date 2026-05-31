@@ -11,7 +11,7 @@ class CalculadoraEstatisticaContext {
     this.strategy = estatisticaStrategy;
   }
 
-  //Executa o algoritmo matemático delegado à estratégia atual
+  //Executa o algoritmo matemático delegado à estratégia aatual
   calcular(matrixDados) {
     if (!this.strategy) {
       throw new Error("Nenhuma estratégia de cálculo estatístico foi definida.");

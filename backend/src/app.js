@@ -12,12 +12,7 @@ const app = express();
 // 1. Configuração de Segurança Avançada (Critério 3)
 app.use(helmet()); // Blindagem contra Clickjacking, XSS, MIME Sniffing, etc.
 
-const corsOptions = {
-  origin: process.env.CLIENT_URL || 'http://localhost:8081', // URL padrão do empacotador do React Native
-  methods: ['GET', 'POST', 'DELETE'], // Removido o 'PUT' não utilizado, restringindo os acessos. Se necessário deve adicionar de novo
-  allowedHeaders: ['Content-Type', 'Authorization']
-};
-app.use(cors(corsOptions));
+app.use(cors());
 
 // 2. Middlewares de Parser Globais
 app.use(express.json());
