@@ -3,7 +3,6 @@ import { View, Text, ScrollView, TouchableOpacity, Alert, ActivityIndicator, Pla
 import { Feather } from '@expo/vector-icons';
 import { BarChart, LineChart } from 'react-native-gifted-charts';
 import * as FileSystem from 'expo-file-system';
-import * as MediaLibrary from 'expo-media-library';
 import * as Sharing from 'expo-sharing';
 import { useStatistics } from '../../hooks/useStatistics.js';
 import { useDatasetController } from '../../hooks/useDatasetController.js';
@@ -17,7 +16,6 @@ const GraficoHistogramaScreen = ({ navigation }) => {
   const { tabelaFrequencias, medidas, isDataLoaded } = useStatistics();
   const { datasetAtivo } = useDatasetController();
 
-  // FIX #10: Labels K1, K2... representam as classes - mapeamento correto de valores reais
   const dataHistograma = tabelaFrequencias.map((item, index) => {
     const maxFi = Math.max(...tabelaFrequencias.map(t => t.fi || 0));
     return {
@@ -41,105 +39,103 @@ const GraficoHistogramaScreen = ({ navigation }) => {
     }))
   ];
 
-  // FIX #7: Download salva realmente no dispositivo
   const handleDownloadGrafico = () => {
     if (dataHistograma.length === 0) {
-      Alert.alert("Sem dados", "Execute um cálculo antes de exportar o gráfico.");
+      Alert.alert('Sem dados', 'Execute um cálculo antes de exportar o gráfico.');
       return;
     }
 
     Alert.alert(
-      "Exportar Gráfico",
-      `Deseja fazer o download do gráfico de ${selectedTab === 'HISTOGRAMA' ? 'Histograma' : 'Ogiva'}?`,
+      'Exportar Dados',
+      `Exportar os dados do ${selectedTab === 'HISTOGRAMA' ? 'Histograma' : 'Ogiva'} como:`,
       [
-        { text: "PDF (Downloads)", onPress: () => processarExportacao("PDF") },
-        { text: "Imagem (Galeria)", onPress: () => processarExportacaoImagem() },
-        { text: "Cancelar", style: "cancel" }
+        { text: 'CSV de Frequências', onPress: () => processarExportacaoCSV() },
+        { text: 'Relatório Completo', onPress: () => processarExportacaoRelatorio() },
+        { text: 'Cancelar', style: 'cancel' }
       ],
       { cancelable: true }
     );
   };
 
-  // FIX #7: Salva PDF na pasta downloads via backend
-  const processarExportacao = async (formato) => {
+  // Bug 6: exportação CSV funcional com dados reais
+  const processarExportacaoCSV = async () => {
     setExportando(true);
     try {
       const payload = {
-        formatType: formato,
-        dadosCalculados: {
-          graficoSelecionado: selectedTab,
-          datasetId: datasetAtivo?.id,
-          nomeDataset: datasetAtivo?.nome,
-          matrizFrequencias: tabelaFrequencias,
-          resultados: medidas
-        }
+        graficoSelecionado: selectedTab,
+        datasetId: datasetAtivo?.id,
+        nomeDataset: datasetAtivo?.nome,
+        matrizFrequencias: tabelaFrequencias,
+        resultados: medidas
       };
 
-      const resultado = await DatasetApi.exportarArtefato(formato, payload.dadosCalculados);
+      const resultado = await DatasetApi.exportarArtefato('PNG', payload);
 
-      // Se o backend retornar dados base64, salva no dispositivo
       if (resultado?.artefato?.base64Data) {
-        const fileName = `epdata_${selectedTab.toLowerCase()}_${Date.now()}.pdf`;
+        const ext = resultado.artefato.extension || '.csv';
+        const fileName = `epdata_${selectedTab.toLowerCase()}_${Date.now()}${ext}`;
         const fileUri = FileSystem.documentDirectory + fileName;
+
         await FileSystem.writeAsStringAsync(fileUri, resultado.artefato.base64Data, {
           encoding: FileSystem.EncodingType.Base64
         });
 
         if (await Sharing.isAvailableAsync()) {
-          await Sharing.shareAsync(fileUri, { mimeType: 'application/pdf', dialogTitle: 'Salvar PDF' });
+          await Sharing.shareAsync(fileUri, {
+            mimeType: resultado.artefato.mimeType || 'text/csv',
+            dialogTitle: `Salvar ${fileName}`
+          });
+        } else {
+          Alert.alert('Exportado', `Arquivo salvo em: ${fileUri}`);
         }
-        Alert.alert("Arquivo salvo", "O PDF foi salvo no armazenamento do dispositivo.");
       } else {
-        Alert.alert("Exportado", "Arquivo gerado e salvo no dispositivo com sucesso.");
+        Alert.alert('Erro', 'O servidor não retornou dados para exportação.');
       }
     } catch (error) {
-      console.error("Erro ao exportar:", error);
-      Alert.alert("Falha no Download", error.response?.data?.message || "Não foi possível gerar o arquivo.");
+      console.error('Erro ao exportar CSV:', error);
+      Alert.alert('Falha na Exportação', error.response?.data?.message || error.message || 'Não foi possível gerar o arquivo.');
     } finally {
       setExportando(false);
     }
   };
 
-  // FIX #7: Salva imagem na galeria do dispositivo
-  const processarExportacaoImagem = async () => {
+  // Bug 6: exportação de relatório funcional
+  const processarExportacaoRelatorio = async () => {
     setExportando(true);
     try {
-      const { status } = await MediaLibrary.requestPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert("Permissão negada", "Permita o acesso à galeria nas configurações do dispositivo.");
-        setExportando(false);
-        return;
-      }
-
-      // Gera imagem via backend
       const payload = {
-        formatType: 'PNG',
-        dadosCalculados: {
-          graficoSelecionado: selectedTab,
-          datasetId: datasetAtivo?.id,
-          nomeDataset: datasetAtivo?.nome,
-          matrizFrequencias: tabelaFrequencias,
-          resultados: medidas
-        }
+        graficoSelecionado: selectedTab,
+        datasetId: datasetAtivo?.id,
+        nomeDataset: datasetAtivo?.nome,
+        matrizFrequencias: tabelaFrequencias,
+        resultados: medidas
       };
 
-      const resultado = await DatasetApi.exportarArtefato('PNG', payload.dadosCalculados);
+      const resultado = await DatasetApi.exportarArtefato('PDF', payload);
 
       if (resultado?.artefato?.base64Data) {
-        const fileName = `epdata_${selectedTab.toLowerCase()}_${Date.now()}.png`;
-        const fileUri = FileSystem.cacheDirectory + fileName;
+        const ext = resultado.artefato.extension || '.csv';
+        const fileName = `epdata_relatorio_${Date.now()}${ext}`;
+        const fileUri = FileSystem.documentDirectory + fileName;
+
         await FileSystem.writeAsStringAsync(fileUri, resultado.artefato.base64Data, {
           encoding: FileSystem.EncodingType.Base64
         });
-        const asset = await MediaLibrary.createAssetAsync(fileUri);
-        await MediaLibrary.createAlbumAsync('EpData', asset, false);
-        Alert.alert("Imagem salva", "A imagem foi salva na galeria do dispositivo no álbum 'EpData'.");
+
+        if (await Sharing.isAvailableAsync()) {
+          await Sharing.shareAsync(fileUri, {
+            mimeType: resultado.artefato.mimeType || 'text/csv',
+            dialogTitle: 'Salvar Relatório'
+          });
+        } else {
+          Alert.alert('Exportado', `Relatório salvo em: ${fileUri}`);
+        }
       } else {
-        Alert.alert("Salvo", "Imagem salva no dispositivo com sucesso.");
+        Alert.alert('Erro', 'O servidor não retornou dados para exportação.');
       }
     } catch (error) {
-      console.error("Erro ao salvar imagem:", error);
-      Alert.alert("Erro", "Não foi possível salvar a imagem na galeria.");
+      console.error('Erro ao exportar relatório:', error);
+      Alert.alert('Falha na Exportação', error.response?.data?.message || error.message || 'Não foi possível gerar o relatório.');
     } finally {
       setExportando(false);
     }
@@ -147,7 +143,6 @@ const GraficoHistogramaScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      {/* FIX #11: removido ícones de lupa e perfil */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Feather name="arrow-left" size={24} color="#4A9F43" />
@@ -161,7 +156,7 @@ const GraficoHistogramaScreen = ({ navigation }) => {
         >
           {exportando
             ? <ActivityIndicator size="small" color="#4A9F43" />
-            : <Feather name="download" size={24} color={dataHistograma.length === 0 ? "#cccccc" : "#4A9F43"} />}
+            : <Feather name="download" size={24} color={dataHistograma.length === 0 ? '#cccccc' : '#4A9F43'} />}
         </TouchableOpacity>
       </View>
 
@@ -196,7 +191,6 @@ const GraficoHistogramaScreen = ({ navigation }) => {
             <View style={{ alignItems: 'center' }}>
               {dataHistograma.length > 0 && (
                 <>
-                  {/* FIX #10: Legenda mostrando que K1, K2... = classes */}
                   <View style={{ backgroundColor: '#F4FAF3', borderRadius: 8, padding: 10, marginBottom: 12, borderWidth: 1, borderColor: '#76B672', width: '100%' }}>
                     <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 11, color: '#1B4332' }}>
                       ℹ️ K1, K2, K3... representam as classes definidas pela Regra de Sturges. Cada barra mostra a frequência absoluta (fᵢ) dessa classe.
@@ -233,7 +227,6 @@ const GraficoHistogramaScreen = ({ navigation }) => {
             <View style={{ alignItems: 'center' }}>
               {dataOgiva.length > 1 && (
                 <>
-                  {/* FIX #10: Legenda para Ogiva */}
                   <View style={{ backgroundColor: '#FFF8F0', borderRadius: 8, padding: 10, marginBottom: 12, borderWidth: 1, borderColor: '#D4A373', width: '100%' }}>
                     <Text style={{ fontFamily: 'Poppins-SemiBold', fontSize: 11, color: '#A06A28' }}>
                       ℹ️ K1, K2, K3... representam as classes. O eixo Y mostra a Frequência Acumulada (F_ac) crescente até o total de elementos.

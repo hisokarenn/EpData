@@ -3,7 +3,6 @@ import ConcreteExportCreator from '../patterns/factory/concrete.creator.js';
 import DatasetService from '../services/dataset.service.js';
 import DatasetModel from '../models/dataset.model.js';
 import CalculadoraEstatisticaContext from '../patterns/strategy/calculadora-estatistica.context.js';
-
 import AmostralNaoAgrupado from '../patterns/strategy/dados-amostrais/amostral.nao-agrupado.js';
 import AmostralAgrupado from '../patterns/strategy/dados-amostrais/amostral_agrupado.js';
 import PopulacionalNaoAgrupado from '../patterns/strategy/dados-populacionais/populacional.nao-agrupado.js';
@@ -12,10 +11,8 @@ import PopulacionalAgrupado from '../patterns/strategy/dados-populacionais/popul
 class DatasetController {
   async createManual(req, res) {
     try {
-      // CORREÇÃO: Captura exatamente as chaves do JSON enviado pelo Axios
-      const { label, values } = req.body;
 
-      // Validação de segurança no nível do controlador
+      const { label, values } = req.body;
       if (!label || !values) {
         return res.status(400).json({
           error: true,
@@ -23,15 +20,10 @@ class DatasetController {
         });
       }
 
-      // Executa o processamento chamando o service
       const resultado = await DatasetService.processManualData(label, values);
-
-      // Devolve o status 201 (Created) com os metadados unificados
       return res.status(201).json(resultado);
 
     } catch (error) {
-      // DEIXE A LINHA ASSIM para expor tudo no terminal:
-      console.error("====== ERRO REAL NO BACKEND ======", error);
 
       return res.status(400).json({
         error: true,
@@ -40,15 +32,60 @@ class DatasetController {
     }
   }
 
-  async uploadFile(req, res) {
+  async getById(req, res) {
     try {
 
-      console.log('========== UPLOAD ==========');
-      console.log('Arquivo recebido:', req.file?.originalname);
-      console.log('Tamanho:', req.file?.size);
-      console.log('Tipo:', req.file?.mimetype);
-      console.log('Caminho:', req.file?.path);
-      console.log('============================');
+      const { id } = req.params;
+
+      const dataset =
+        await DatasetService.getDatasetById(id);
+
+      return res.status(200).json({
+        success: true,
+        dataset
+      });
+
+    } catch (error) {
+
+      return res.status(404).json({
+        error: true,
+        message: error.message
+      });
+
+    }
+  }
+
+  async update(req, res) {
+    try {
+
+      const { id } = req.params;
+
+      const {
+        label,
+        values
+      } = req.body;
+
+      const resultado =
+        await DatasetService.updateDataset(
+          id,
+          label,
+          values
+        );
+
+      return res.status(200).json(resultado);
+
+    } catch (error) {
+
+      return res.status(400).json({
+        error: true,
+        message: error.message
+      });
+
+    }
+  }
+
+  async uploadFile(req, res) {
+    try {
 
       if (!req.file) {
         return res.status(400).json({

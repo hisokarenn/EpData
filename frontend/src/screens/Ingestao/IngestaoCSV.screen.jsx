@@ -1,38 +1,34 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { View, Text, TouchableOpacity, Alert, ActivityIndicator, ScrollView } from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
 import { useDatasetController } from '../../hooks/useDatasetController.js';
 import styles from './IngestaoCSV.styles.js';
 
-const LIMITE_TAMANHO_MB = 50;
+const LIMITE_TAMANHO_MB = 5;
 
-// FIX #13: Tela de importação com explicação dos formatos aceitos
 const IngestaoCSVScreen = ({ navigation }) => {
   const { datasetAtivo, loading, handleUploadArquivo, handleRemoverDataset } = useDatasetController();
-  const [hasManualActive, setHasManualActive] = useState(false);
 
-  useEffect(() => {
-    if (datasetAtivo && datasetAtivo.nome === "Coleta Manual") {
-      setHasManualActive(true);
-    } else {
-      setHasManualActive(false);
-    }
-  }, [datasetAtivo]);
+  // Bug 3: tela CSV só reage a datasets do tipo CSV/XLSX – ignora MANUAL completamente
+  const isManualDataset = datasetAtivo?.sourceType === 'MANUAL';
+  const isImportedDataset =
+    datasetAtivo?.sourceType === 'CSV' ||
+    datasetAtivo?.sourceType === 'XLSX';
 
   const handlePickDocument = async () => {
-    if (hasManualActive) {
+    if (isManualDataset) {
       Alert.alert(
-        "Modo de Ingestão Bloqueado",
-        "O sistema detectou um dataset ativo via Inserção Manual. Remova os dados manuais antes de importar um arquivo CSV/XLSX."
+        'Modo de Ingestão Bloqueado',
+        'O sistema detectou um dataset ativo via Inserção Manual. Remova os dados manuais antes de importar um arquivo CSV/XLSX.'
       );
       return;
     }
 
-    if (datasetAtivo && !hasManualActive) {
+    if (isImportedDataset) {
       Alert.alert(
-        "Operação Bloqueada",
-        "Só é possível adicionar um novo arquivo se o antigo for removido totalmente."
+        'Operação Bloqueada',
+        'Só é possível adicionar um novo arquivo se o antigo for removido totalmente.'
       );
       return;
     }
@@ -53,13 +49,12 @@ const IngestaoCSVScreen = ({ navigation }) => {
       if (!result.canceled && result.assets && result.assets.length > 0) {
         const pickedFile = result.assets[0];
         const fileName = pickedFile.name.toLowerCase();
-
         const isExcelOrCsv = fileName.endsWith('.csv') || fileName.endsWith('.xlsx') || fileName.endsWith('.xls');
 
         if (!isExcelOrCsv) {
           Alert.alert(
-            "Arquivo Inválido",
-            "Por favor, selecione apenas arquivos com extensão .csv ou .xlsx\n\nVerifique a seção 'Formatos Aceitos' abaixo para mais informações."
+            'Arquivo Inválido',
+            'Por favor, selecione apenas arquivos com extensão .csv ou .xlsx'
           );
           return;
         }
@@ -69,8 +64,8 @@ const IngestaoCSVScreen = ({ navigation }) => {
 
         if (fileSizeInMB > LIMITE_TAMANHO_MB) {
           Alert.alert(
-            "Arquivo Muito Grande",
-            `O arquivo tem ${fileSizeInMB.toFixed(1)}MB, mas o limite máximo é de ${LIMITE_TAMANHO_MB}MB.\n\nDivida o arquivo em partes menores e tente novamente.`
+            'Arquivo Muito Grande',
+            `O arquivo tem ${fileSizeInMB.toFixed(1)}MB, mas o limite máximo é de ${LIMITE_TAMANHO_MB}MB.`
           );
           return;
         }
@@ -80,37 +75,37 @@ const IngestaoCSVScreen = ({ navigation }) => {
           pickedFile.name,
           pickedFile.mimeType || (fileName.endsWith('.xlsx') ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'text/csv'),
           () => {
-            Alert.alert("Sucesso", "Arquivo importado com sucesso! O dataset está ativo no sistema.");
+            Alert.alert('Sucesso', 'Arquivo importado com sucesso! O dataset está ativo no sistema.');
           }
         );
       }
     } catch (error) {
-      Alert.alert("Erro", "Não foi possível processar ou enviar o arquivo selecionado.\n\nVerifique se os dados estão no formato correto (apenas números).");
+      Alert.alert('Erro', 'Não foi possível processar ou enviar o arquivo selecionado.');
     }
   };
 
   const handleDeleteFile = () => {
     Alert.alert(
-      "Excluir Dataset",
+      'Excluir Dataset',
       `Tem certeza que deseja remover o arquivo "${datasetAtivo?.nome}"?`,
       [
-        { text: "Cancelar", style: "cancel" },
+        { text: 'Cancelar', style: 'cancel' },
         {
-          text: "Excluir",
-          style: "destructive",
-          onPress: () => {
-            handleRemoverDataset(datasetAtivo.id);
-          }
+          text: 'Excluir',
+          style: 'destructive',
+          onPress: () => handleRemoverDataset(datasetAtivo.id)
         }
       ]
     );
   };
 
-  // FIX #13: Exibe nome e tamanho do arquivo
   const getFileSizeText = () => {
     if (!datasetAtivo) return '';
     return `${datasetAtivo.linhas} linhas encontradas`;
   };
+
+  // Bug 3: uploadBox desabilitado somente se há dataset CSV/XLSX ativo OU manual ativo
+  const uploadBloqueado = isImportedDataset || isManualDataset;
 
   return (
     <View style={styles.container}>
@@ -124,8 +119,9 @@ const IngestaoCSVScreen = ({ navigation }) => {
 
       <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 60 }} showsVerticalScrollIndicator={false}>
 
+        {/* Bug 3: box de upload só desabilitado por dataset CSV ativo, não manual */}
         <TouchableOpacity
-          style={[styles.uploadBox, (datasetAtivo || hasManualActive) && styles.uploadBoxDisabled]}
+          style={[styles.uploadBox, uploadBloqueado && styles.uploadBoxDisabled]}
           onPress={handlePickDocument}
           activeOpacity={0.7}
           disabled={loading}
@@ -134,22 +130,24 @@ const IngestaoCSVScreen = ({ navigation }) => {
             <ActivityIndicator size="large" color="#4A9F43" />
           ) : (
             <MaterialCommunityIcons
-              name={hasManualActive ? "file-lock-outline" : "file-excel-outline"}
+              name={isManualDataset ? 'file-lock-outline' : 'file-excel-outline'}
               size={40}
-              color={(datasetAtivo || hasManualActive) ? "#cccccc" : "#4A9F43"}
+              color={uploadBloqueado ? '#cccccc' : '#4A9F43'}
             />
           )}
-          <Text style={[styles.uploadBoxText, (datasetAtivo || hasManualActive) && styles.uploadBoxTextDisabled]}>
+          <Text style={[styles.uploadBoxText, uploadBloqueado && styles.uploadBoxTextDisabled]}>
             {loading
-              ? "Enviando e processando arquivo..."
-              : hasManualActive
-                ? "Bloqueado: Existe Inserção Manual Ativa"
-                : datasetAtivo ? "Dataset carregado com sucesso" : `Selecionar arquivo CSV ou XLSX\n(Até ${LIMITE_TAMANHO_MB}MB)`}
+              ? 'Enviando e processando arquivo...'
+              : isManualDataset
+                ? 'Bloqueado: Existe Inserção Manual Ativa'
+                : isImportedDataset
+                  ? 'Dataset carregado com sucesso'
+                  : `Selecionar arquivo CSV ou XLSX\n(Até ${LIMITE_TAMANHO_MB}MB)`}
           </Text>
         </TouchableOpacity>
 
-        {/* FIX #13: Card do dataset com nome e tamanho */}
-        {datasetAtivo && !hasManualActive && (
+        {/* Bug 3: card de dataset ativo só aparece quando sourceType é CSV ou XLSX */}
+        {isImportedDataset && (
           <View style={styles.activeDatasetCard}>
             <View style={styles.fileIconWrapper}>
               <MaterialCommunityIcons name="file-table" size={32} color="#1B4332" />
@@ -169,7 +167,21 @@ const IngestaoCSVScreen = ({ navigation }) => {
           </View>
         )}
 
-        {/* FIX #13: Seção de explicação de formatos */}
+        {/* Aviso se manual ativo */}
+        {isManualDataset && (
+          <View style={{ backgroundColor: '#FFF8E1', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#FFD54F', marginTop: 8 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
+              <Feather name="alert-circle" size={16} color="#F57F17" />
+              <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 13, color: '#F57F17', marginLeft: 8 }}>
+                Inserção Manual Ativa
+              </Text>
+            </View>
+            <Text style={{ fontFamily: 'Poppins-Regular', fontSize: 12, color: '#555', lineHeight: 18 }}>
+              Existe um dataset manual ativo ({datasetAtivo.nome}). Para importar um arquivo CSV/XLSX, remova primeiro o dataset manual na tela de Inserção Manual.
+            </Text>
+          </View>
+        )}
+
         <View style={{ marginTop: 24 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
             <Text style={{ fontFamily: 'Poppins-Bold', fontSize: 14, color: '#333333', marginRight: 12 }}>

@@ -38,6 +38,66 @@ class DatasetService {
     };
   }
 
+  async getDatasetById(id) {
+
+    const dataset =
+      await DatasetModel.findById(id);
+
+    if (!dataset) {
+      throw new Error('Dataset não encontrado.');
+    }
+
+    return {
+      id: dataset.id,
+      label: dataset.label,
+      sourceType: dataset.source_type,
+      rowCount: dataset.row_count,
+      colCount: dataset.col_count,
+      values: JSON.parse(dataset.raw_data)
+    };
+  }
+
+  async updateDataset(id, label, values) {
+
+    if (!values || !Array.isArray(values)) {
+      throw new Error('Valores inválidos.');
+    }
+
+    const valoresTratados =
+      values.map(v => {
+
+        const numero = Number(v);
+
+        if (isNaN(numero)) {
+          throw new Error(
+            `Valor inválido encontrado: ${v}`
+          );
+        }
+
+        return numero;
+      });
+
+    const matrix =
+      valoresTratados.map(
+        valor => [valor]
+      );
+
+    await DatasetModel.updateById(
+      id,
+      {
+        label,
+        matrix
+      }
+    );
+
+    return {
+      success: true,
+      id,
+      label,
+      linhas: matrix.length
+    };
+  }
+
   async validateAndProcessCSV(filePath) {
     const extension = path
       .extname(filePath)
@@ -57,16 +117,6 @@ class DatasetService {
             defval: null
           }
         );
-
-        console.log('=== PRIMEIRAS 10 LINHAS XLSX ===');
-        console.log(
-          JSON.stringify(
-            resultadosBrutos.slice(0, 10),
-            null,
-            2
-          )
-        );
-        console.log('===============================');
 
         if (resultadosBrutos.length === 0) throw new Error("A planilha do Excel está vazia.");
 
@@ -116,8 +166,8 @@ class DatasetService {
         if (allValues.length === 0) throw new Error("Nenhum dado numérico válido encontrado na planilha.");
 
         const headers = ['col_0'];
-        const matrix = allValues;
-
+        const matrix =
+          allValues.map(valor => [valor]);
         const datasetId = await DatasetModel.create({
           label: nomeArquivo,
           sourceType: 'XLSX',
@@ -200,7 +250,8 @@ class DatasetService {
 
               const headers = ['col_0'];
 
-              const matrix = allValues;
+              const matrix =
+                allValues.map(valor => [valor]);
 
               const datasetId = await DatasetModel.create({
                 label: nomeArquivo,

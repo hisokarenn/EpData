@@ -7,21 +7,36 @@ class HistogramaProduct extends ExportProduct {
   }
 
   exportar(dadosCalculados) {
-    const resultados = dadosCalculados?.resultados || dadosCalculados || {};
-    const media = resultados?.media || resultados?.dadosGerais?.media || 'N/A';
-    const desvioPadrao = resultados?.desvioPadrao || resultados?.dadosGerais?.desvioPadrao || 'N/A';
+    const matrizFrequencias = dadosCalculados?.matrizFrequencias || [];
+    const resultados = dadosCalculados?.resultados || {};
+    const nomeDataset = dadosCalculados?.nomeDataset || 'Dataset';
+    const graficoSelecionado = dadosCalculados?.graficoSelecionado || 'HISTOGRAMA';
 
-    console.log(`[Factory Product] Gerando estrutura ${this.format} do Histograma...`);
+    // Gera um CSV com os dados do gráfico (histograma ou ogiva) como exportação real
+    let csvContent = '';
+    if (graficoSelecionado === 'HISTOGRAMA') {
+      csvContent = 'Classe,Limite_Inferior,Limite_Superior,Frequencia_Absoluta,Frequencia_Relativa,Frequencia_Acumulada\n';
+      matrizFrequencias.forEach((item, index) => {
+        csvContent += `K${index + 1},${item.li ?? ''},${item.ls ?? ''},${item.fi ?? ''},${item.fr ?? ''},${item.Fac ?? ''}\n`;
+      });
+    } else {
+      csvContent = 'Classe,Frequencia_Acumulada\n0,0\n';
+      matrizFrequencias.forEach((item, index) => {
+        csvContent += `K${index + 1},${item.Fac ?? ''}\n`;
+      });
+    }
 
-    const isJpg = this.format === 'JPG';
+    // Converte CSV para base64
+    const base64Data = Buffer.from(csvContent, 'utf-8').toString('base64');
+
     return {
-      mimeType: isJpg ? "image/jpeg" : "image/png",
-      extension: isJpg ? ".jpg" : ".png",
-      data: `BASE64_SIMULADA_HISTOGRAMA_MEDIA_${media}_DESVIO_${desvioPadrao}_FORMATO_${this.format}`,
+      mimeType: 'text/csv',
+      extension: '.csv',
+      base64Data,
       metadata: {
-        title: "Histograma de Distribuição de Frequências",
-        format: this.format,
-        config: { type: 'bar', datasetFill: true }
+        title: `${graficoSelecionado === 'HISTOGRAMA' ? 'Histograma' : 'Ogiva'} - ${nomeDataset}`,
+        format: 'CSV',
+        linhas: matrizFrequencias.length,
       }
     };
   }

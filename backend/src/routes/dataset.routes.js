@@ -79,6 +79,9 @@ router.post('/upload',
   DatasetController.uploadFile
 );
 
+router.get('/:id', DatasetController.getById);
+
+router.put('/:id', DatasetController.update);
 
 router.post('/:id/calcular', ValidationMiddleware.validateCalculationParams, DatasetController.calculateStatistics);
 
