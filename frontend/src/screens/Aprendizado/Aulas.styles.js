@@ -122,7 +122,25 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#888888',
     marginTop: 2,
+  },
+  aulaDuration: {
+    fontFamily: 'Poppins-Regular',
+    fontSize: 12,
+    color: '#888888',
+    marginTop: 2,
+  },
+
+  aulaSelecionada: {
+    borderWidth: 2,
+    borderColor: '#4A9F43',
+    backgroundColor: '#F4FAF3',
+  },
+
+  aulaTitleSelecionada: {
+    color: '#1B4332',
+    fontFamily: 'Poppins-Bold',
   }
+
 });
 
 export default styles;
