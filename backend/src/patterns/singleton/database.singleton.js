@@ -77,6 +77,30 @@ class DatabaseSingleton {
         FOREIGN KEY (dataset_id) REFERENCES datasets(id) ON DELETE CASCADE
       );
     `);
+
+    await this.db.exec(`
+      CREATE TABLE IF NOT EXISTS aulas (
+        id TEXT PRIMARY KEY,
+        titulo TEXT NOT NULL,
+        descricao TEXT,
+        duracao TEXT,
+        video_url TEXT NOT NULL,
+        ordem INTEGER NOT NULL,
+        ativo INTEGER DEFAULT 1
+      );
+    `);
+    
+    await this.db.exec(`
+      CREATE TABLE IF NOT EXISTS aulas (
+        id TEXT PRIMARY KEY,
+        titulo TEXT NOT NULL,
+        descricao TEXT,
+        duracao TEXT,
+        video_url TEXT NOT NULL,
+        ordem INTEGER NOT NULL,
+        ativo INTEGER DEFAULT 1
+      );
+    `);
   }
 }
 
