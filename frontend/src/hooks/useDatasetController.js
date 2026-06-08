@@ -34,10 +34,10 @@ export const useDatasetController = () => {
           id: response.id,
           nome: response.nome || response.label || label,
           linhas: response.linhas,
-          colunas: response.colunas || 1
+          colunas: response.colunas || 1,
+          sourceType: 'MANUAL'
         });
 
-        // CORREÇÃO BUG 7: .datasets vem dentro do objeto retornado
         const historicoResponse = await DatasetApi.buscarHistorico();
         setHistoricoDatasets(historicoResponse?.datasets || historicoResponse || []);
 
@@ -134,7 +134,8 @@ export const useDatasetController = () => {
       setDatasetAtivo({
         id: responseData.datasetSummary.id,
         nome: responseData.datasetSummary.nome,
-        linhas: responseData.datasetSummary.linhas
+        linhas: responseData.datasetSummary.linhas,
+        sourceType: 'CSV'
       });
 
       const historicoResponse =
@@ -160,14 +161,100 @@ export const useDatasetController = () => {
     }
   };
 
+  const handleBuscarDataset = async (id) => {
+
+    try {
+
+      const response =
+        await DatasetApi.buscarDataset(
+          id
+        );
+
+      return response.dataset;
+
+    } catch (error) {
+
+      Alert.alert(
+        'Erro',
+        'Não foi possível carregar o dataset.'
+      );
+
+      throw error;
+    }
+  };
+
+  const handleAtualizarDataset = async (
+    id,
+    label,
+    values
+  ) => {
+
+    setLoading(true);
+
+    try {
+
+      const response =
+        await DatasetApi.atualizarDataset(
+          id,
+          label,
+          values
+        );
+
+      if (
+        datasetAtivo?.id === id
+      ) {
+
+        setDatasetAtivo({
+          ...datasetAtivo,
+          nome: label,
+          linhas: values.length
+        });
+
+        setResultadosCalculados(null);
+
+      }
+
+      const historicoResponse =
+        await DatasetApi.buscarHistorico();
+
+      setHistoricoDatasets(
+        historicoResponse?.datasets ||
+        historicoResponse ||
+        []
+      );
+
+      return response;
+
+    } catch (error) {
+
+      Alert.alert(
+        'Erro',
+        error.response?.data?.message ||
+        'Falha ao atualizar dataset.'
+      );
+
+      throw error;
+
+    } finally {
+
+      setLoading(false);
+
+    }
+  };
+
   return {
     datasetAtivo,
     resultadosCalculados,
     loading,
+
     handleIngestaoManual,
     handleUploadArquivo,
     handleRemoverDataset,
     handleExecutarCalculos,
+
+    handleBuscarDataset,
+    handleAtualizarDataset,
+
     historicoDatasets
   };
 };

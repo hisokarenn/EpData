@@ -13,6 +13,7 @@ import TabelaDistribuicaoScreen from '../screens/Tabelas/TabelaDistribuicao.scre
 import TabelaDispersaoScreen from '../screens/Tabelas/TabelaDispersao.screen.jsx';
 import GraficoHistogramaScreen from '../screens/Graficos/GraficoHistograma.screen.jsx';
 import RamosEFolhasScreen from '../screens/Tabelas/RamosEFolhas.screen.jsx';
+import DatasetDetailsScreen from '../screens/DatasetDetails/DatasetDetails.screen.jsx';
 
 import { View, Text } from 'react-native';
 const DummyScreen = ({ route }) => (
@@ -33,6 +34,7 @@ const AppRoutes = () => {
       <Stack.Screen name="ResultadoAmostral" component={ResultadoAmostralScreen} />
       <Stack.Screen name="IngestaoCSV" component={IngestaoCSVScreen} />
       <Stack.Screen name="IngestaoManual" component={IngestaoManualScreen} />
+      <Stack.Screen name="DatasetDetails" component={DatasetDetailsScreen} />
       <Stack.Screen name="ClasseAmplitude" component={ClasseAmplitudeScreen} />
       <Stack.Screen name="TabelaDistribuicao" component={TabelaDistribuicaoScreen} />
       <Stack.Screen name="TabelaDispersao" component={TabelaDispersaoScreen} />
