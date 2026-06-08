@@ -8,7 +8,7 @@ import { useDatasetController } from '../../hooks/useDatasetController.js';
 import styles from './IngestaoManual.styles.js';
 import { parseManualInputToNumbers } from '../../utils/dataset.formatter.js';
 
-const LIMITE_TAMANHO_MB = 5;
+const LIMITE_TAMANHO_MB = 50;
 
 const IngestaoManualScreen = ({ navigation }) => {
   const [dataText, setDataText] = useState('');

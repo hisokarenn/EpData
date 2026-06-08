@@ -5,7 +5,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { useDatasetController } from '../../hooks/useDatasetController.js';
 import styles from './IngestaoCSV.styles.js';
 
-const LIMITE_TAMANHO_MB = 5;
+const LIMITE_TAMANHO_MB = 50;
 
 const IngestaoCSVScreen = ({ navigation }) => {
   const { datasetAtivo, loading, handleUploadArquivo, handleRemoverDataset } = useDatasetController();
