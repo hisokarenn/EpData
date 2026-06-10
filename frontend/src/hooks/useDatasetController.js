@@ -59,10 +59,10 @@ export const useDatasetController = () => {
 
     setLoading(true);
     try {
-      // Monta o body completo com strategyType e isAmostra conforme o controller espera
+  
       const response = await axiosInstance.post(`/datasets/${datasetAtivo.id}/calcular`, {
-        strategyType,   // 'NAO_AGRUPADOS' ou 'AGRUPADOS'
-        isAmostra       // true = amostral, false = populacional
+        strategyType,   
+        isAmostra       
       });
 
       const resultados = response.data;
