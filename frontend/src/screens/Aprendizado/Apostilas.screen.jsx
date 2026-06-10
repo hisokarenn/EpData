@@ -3,8 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, Alert } fr
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useCachedFetch } from '../../hooks/useCachedFetch.js';
 import styles from './Apostilas.styles.js';
-import * as FileSystem from 'expo-file-system';
-import * as Sharing from 'expo-sharing';
+import { Linking } from 'react-native';
 
 const ApostilasScreen = ({ navigation }) => {
   const { data: apostilas, loading, error } =
@@ -13,43 +12,31 @@ const ApostilasScreen = ({ navigation }) => {
   const BASE_URL =
     process.env.EXPO_PUBLIC_API_URL || 'http://192.168.1.110:3000';
 
-  // ABRIR PDF NO NAVEGADOR
-  const abrirPdf = async (arquivoUrl) => {
-    try {
-      const urlCompleta = `${BASE_URL}${arquivoUrl}`;
-      await Linking.openURL(urlCompleta);
-    } catch (error) {
-      console.log('Erro ao abrir PDF:', error);
-    }
-  };
+const abrirPdf = async (arquivoUrl) => {
+  try {
+    const apiBase =
+      process.env.EXPO_PUBLIC_API_URL ||
+      'http://192.168.1.110:3000/api';
 
-  // BAIXAR PDF CORRIGIDO
-  const baixarPdf = async (apostila) => {
-    try {
-      if (!apostila?.fileUrl) {
-        Alert.alert('Erro', 'Arquivo inválido');
-        return;
-      }
+    const baseUrl =
+      apiBase.replace('/api', '');
 
-      const url = `${BASE_URL}${apostila.fileUrl}`;
+    const urlCompleta =
+      `${baseUrl}${arquivoUrl}`;
 
-      console.log('URL PDF:', url);
+    console.log('Abrindo PDF:', urlCompleta);
 
-      const destino =
-        FileSystem.cacheDirectory + `apostilas/${apostila.title}.pdf`;
+    await Linking.openURL(urlCompleta);
 
-      const resultado = await FileSystem.downloadAsync(url, destino);
+  } catch (error) {
 
-      console.log('Download OK:', resultado.uri);
+    console.log(
+      'Erro ao abrir PDF:',
+      error
+    );
 
-      if (await Sharing.isAvailableAsync()) {
-        await Sharing.shareAsync(resultado.uri);
-      }
-    } catch (error) {
-      console.error('Erro download:', error);
-      Alert.alert('Erro', 'Falha ao baixar PDF');
-    }
-  };
+  }
+};
 
   return (
     <View style={styles.container}>
@@ -118,7 +105,7 @@ const ApostilasScreen = ({ navigation }) => {
                   styles.materialItem,
                   item.read && styles.materialItemRead,
                 ]}
-                onPress={() => baixarPdf(item)}
+                onPress={() => abrirPdf(item.fileUrl)}
               >
                 <View style={styles.materialInfo}>
                   <MaterialCommunityIcons

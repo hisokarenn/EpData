@@ -16,9 +16,8 @@ app.use(cors());
 app.use(express.json());
 app.use('/api/datasets', datasetRoutes);
 app.use('/api/aprendizado', aprendizadoRoutes);
-app.use(errorMiddleware);
-app.use('/api/aprendizado', aprendizadoRoutes);
 app.use('/uploads', express.static(path.resolve('uploads'))
 );
+app.use(errorMiddleware);
 
 export default app;

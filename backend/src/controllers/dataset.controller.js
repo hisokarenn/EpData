@@ -85,6 +85,7 @@ class DatasetController {
   }
 
   async uploadFile(req, res) {
+    console.log('ARQUIVO RECEBIDO:', req.file);
     try {
 
       if (!req.file) {

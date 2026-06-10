@@ -56,28 +56,6 @@ router.post('/upload', (req, res, next) => {
   next();
 }, upload.single('file'), DatasetController.uploadFile);
 
-router.post('/upload',
-  (req, res, next) => {
-    console.log('ROTA UPLOAD ACIONADA');
-    next();
-  },
-  upload.single('file'),
-  (err, req, res, next) => {
-
-    console.log('ERRO DO MULTER');
-    console.log(err);
-
-    if (err) {
-      return res.status(400).json({
-        error: true,
-        message: err.message
-      });
-    }
-
-    next();
-  },
-  DatasetController.uploadFile
-);
 
 router.get('/:id', DatasetController.getById);
 
