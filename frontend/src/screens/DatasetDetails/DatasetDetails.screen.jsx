@@ -1,14 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  ScrollView,
-  TextInput,
-  Alert,
-  ActivityIndicator,
-  Platform,
-} from 'react-native';
+import {View,Text,TouchableOpacity,ScrollView,TextInput,Alert,ActivityIndicator,Platform,} from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system';
@@ -18,7 +9,6 @@ import { useDatasetController } from '../../hooks/useDatasetController.js';
 const DatasetDetailsScreen = ({ navigation, route }) => {
   const { datasetId } = route.params;
   const { loading, handleBuscarDataset, handleAtualizarDataset } = useDatasetController();
-
   const [dataset, setDataset] = useState(null);
   const [editMode, setEditMode] = useState(false);
   const [datasetName, setDatasetName] = useState('');
@@ -44,8 +34,7 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
   useEffect(() => {
     carregarDataset();
   }, []);
-
-  // Bug 4: edição usa handleAtualizarDataset (PUT), não recalcula - e atualiza context com novos valores
+  
   const handleSalvar = async () => {
     try {
       const nomeFinal = datasetName.trim();

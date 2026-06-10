@@ -59,10 +59,10 @@ export const useDatasetController = () => {
 
     setLoading(true);
     try {
-      // Monta o body completo com strategyType e isAmostra conforme o controller espera
+  
       const response = await axiosInstance.post(`/datasets/${datasetAtivo.id}/calcular`, {
-        strategyType,   // 'NAO_AGRUPADOS' ou 'AGRUPADOS'
-        isAmostra       // true = amostral, false = populacional
+        strategyType,   
+        isAmostra       
       });
 
       const resultados = response.data;
@@ -115,15 +115,33 @@ export const useDatasetController = () => {
         type: fileType || 'application/octet-stream'
       });
 
-      const response = await fetch(
-        `${process.env.EXPO_PUBLIC_API_URL || 'http://192.168.1.110:3000/api'}/datasets/upload`,
-        {
-          method: 'POST',
-          body: formData
-        }
-      );
+      /* const response = await fetch(
+         `${process.env.EXPO_PUBLIC_API_URL || 'http://192.168.1.110:3000/api'}/datasets/upload`,
+         {
+           method: 'POST',
+           body: formData
+         }
+       );
+ 
+       const responseData = await response.json();*/
+
+      const url =
+        `${process.env.EXPO_PUBLIC_API_URL || 'http://192.168.1.110:3000/api'}/datasets/upload`;
+
+      console.log('URL UPLOAD:', url);
+
+      const response = await fetch(url, {
+        method: 'POST',
+        body: formData
+      });
 
       const responseData = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          responseData?.message || 'Erro ao enviar arquivo.'
+        );
+      }
 
       if (!response.ok) {
         throw new Error(

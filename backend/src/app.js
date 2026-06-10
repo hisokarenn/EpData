@@ -1,6 +1,8 @@
 import express from 'express';
+import path from 'path';
 import cors from 'cors';
 import helmet from 'helmet'; 
+
 
 // Importação das rotas e do middleware de erro
 import datasetRoutes from './routes/dataset.routes.js';
@@ -14,7 +16,8 @@ app.use(cors());
 app.use(express.json());
 app.use('/api/datasets', datasetRoutes);
 app.use('/api/aprendizado', aprendizadoRoutes);
+app.use('/uploads', express.static(path.resolve('uploads'))
+);
 app.use(errorMiddleware);
-app.use('/api/aprendizado', aprendizadoRoutes);
 
 export default app;

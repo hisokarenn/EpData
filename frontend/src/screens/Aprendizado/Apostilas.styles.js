@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 24,
     paddingTop: 20,
-    paddingBottom: 100, 
+    paddingBottom: 100,
   },
   infoCard: {
     width: '100%',
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#cccccc',
     borderRadius: 14,
-    paddingVertical: 14,
+    paddingVertical: 18,
     paddingHorizontal: 16,
     backgroundColor: '#ffffff',
     marginBottom: 12,
@@ -112,6 +112,14 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#444444',
     lineHeight: 18,
+  },
+
+  materialDescription: {
+    fontFamily: 'Poppins-Regular',
+    fontSize: 11,
+    color: '#666666',
+    marginTop: 2,
+    lineHeight: 16,
   },
   materialTitleRead: {
     color: '#1B4332',

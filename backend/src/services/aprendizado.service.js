@@ -18,8 +18,17 @@ class AprendizadoService {
 
     async buscarApostilas() {
 
-        return await AprendizadoModel.buscarApostilas();
+        const apostilas =
+            await AprendizadoModel.buscarApostilas();
 
+        return apostilas.map(apostila => ({
+            id: apostila.id,
+            title: apostila.titulo,
+            description: apostila.descricao,
+            size: apostila.tamanho,
+            read: false,
+            fileUrl: apostila.arquivo_url
+        }));
     }
 
 }
