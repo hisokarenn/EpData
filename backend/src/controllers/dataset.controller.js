@@ -7,6 +7,7 @@ import AmostralNaoAgrupado from '../patterns/strategy/dados-amostrais/amostral.n
 import AmostralAgrupado from '../patterns/strategy/dados-amostrais/amostral_agrupado.js';
 import PopulacionalNaoAgrupado from '../patterns/strategy/dados-populacionais/populacional.nao-agrupado.js';
 import PopulacionalAgrupado from '../patterns/strategy/dados-populacionais/populacional.agrupado.js';
+import RamosFolhasStrategy from '../patterns/strategy/visualizacoes/RamosFolhasStrategy.js';
 
 class DatasetController {
   async createManual(req, res) {
@@ -123,6 +124,54 @@ class DatasetController {
         message: error.message
       });
     }
+  }
+
+  async generateRamosFolhas(req, res) {
+
+    try {
+
+      const { id } = req.params;
+
+      const dataset =
+        await DatasetModel.findValuesById(id);
+
+
+      if (!dataset) {
+        return res.status(404).json({
+          error: true,
+          message: "Dataset não encontrado"
+        });
+      }
+
+
+      const matrix =
+        JSON.parse(dataset.raw_data);
+
+
+      const strategy =
+        new RamosFolhasStrategy();
+
+
+      const resultado =
+        strategy.executar(matrix);
+
+
+      return res.status(200).json({
+        success: true,
+        datasetId: id,
+        ...resultado
+      });
+
+
+    } catch (error) {
+
+      return res.status(400).json({
+        error: true,
+        message: error.message
+      });
+
+    }
+
   }
 
   async calculateStatistics(req, res, next) {

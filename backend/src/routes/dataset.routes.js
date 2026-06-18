@@ -74,6 +74,11 @@ router.post('/upload', (req, res) => {
 
 });
 
+router.get(
+ '/:id/ramos-folhas',
+ DatasetController.generateRamosFolhas
+);
+
 
 router.get('/:id', DatasetController.getById);
 
@@ -88,5 +93,7 @@ router.post('/assistente', assistantLimiter, DatasetController.askAssistant);
 router.get('/', DatasetController.getAll);
 
 router.delete('/:id', DatasetController.delete);
+
+
 
 export default router;

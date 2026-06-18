@@ -161,6 +161,22 @@ const styles = StyleSheet.create({
     color: '#1B4332',
     marginLeft: 4,
   },
+  warningBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFF7E6',
+    padding: 12,
+    borderRadius: 8,
+    marginBottom: 12,
+    gap: 8
+  },
+
+  warning: {
+    flex: 1,
+    fontFamily: 'Poppins-Regular',
+    fontSize: 12,
+    color: '#A06A28'
+  },
 });
 
 export default styles;
