@@ -275,17 +275,21 @@ const CalculadoraScreen = ({ navigation }) => {
             <Text style={styles.buttonText}>Histograma e Ogiva</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.buttonOptionBlue, (!resultadosCalculados) && { opacity: 0.4 }]}
+            style={[styles.buttonOptionBlue]}
             onPress={() => {
-              if (!datasetAtivo) { setShowNoDatasetModal(true); return; }
-              if (!resultadosCalculados) {
-                Alert.alert("Cálculo necessário", "Execute um cálculo antes de visualizar o diagrama.");
+
+              if (!datasetAtivo) {
+                setShowNoDatasetModal(true);
                 return;
               }
+
               navigation.navigate('RamosEFolhas');
+
             }}
           >
-            <Text style={styles.buttonText}>Diagrama de Ramos e Folhas</Text>
+            <Text style={styles.buttonText}>
+              Diagrama de Ramos e Folhas
+            </Text>
           </TouchableOpacity>
         </View>
 

@@ -54,7 +54,7 @@ class PopulacionalNaoAgrupado extends EstatisticaStrategy {
     for (let i = 0; i < numeroClasses; i++) {
       const limiteSuperior = parseFloat((limiteInferior + amplitudeClasse).toFixed(4));
       const elementosNaClasse = valores.filter(v => i === numeroClasses - 1 ? (v >= limiteInferior && v <= limiteSuperior) : (v >= limiteInferior && v < limiteSuperior));
-      
+
       const freqAbsoluta = elementosNaClasse.length;
       acumulado += freqAbsoluta;
       const pontoMedio = parseFloat(((limiteInferior + limiteSuperior) / 2).toFixed(4));
@@ -72,21 +72,10 @@ class PopulacionalNaoAgrupado extends EstatisticaStrategy {
       limiteInferior = limiteSuperior;
     }
 
-    const ramosFolhas = {};
-    valoresBrutos.forEach(v => {
-      const numStr = Math.floor(v).toString();
-      let ramo = "0", folha = numStr;
-      if (numStr.length > 1) { ramo = numStr.slice(0, -1); folha = numStr.slice(-1); }
-      if (!ramosFolhas[ramo]) ramosFolhas[ramo] = [];
-      ramosFolhas[ramo].push(Number(folha));
-    });
-    const diagramaRamosFolhas = Object.keys(ramosFolhas).map(ramo => ({ ramo: Number(ramo), folhas: ramosFolhas[ramo].sort((a, b) => a - b) }));
-
     return {
       tipoDados: "Populacional (Dados Brutos)",
       dadosGerais: { totalElementos: N, amplitudeTotal, numeroClasses, amplitudeClasse, media, mediana, moda: resultadoModa, variancia, desvioPadrao, coeficienteVariacao: cv },
       tabelaFrequencias,
-      diagramaRamosFolhas
     };
   }
 }

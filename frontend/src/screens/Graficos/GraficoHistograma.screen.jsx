@@ -30,7 +30,7 @@ const GraficoHistogramaScreen = ({ navigation }) => {
     };
   });
 
-  const dataOgiva = [
+  const data = [
     { value: 0, label: '0' },
     ...tabelaFrequencias.map((item, index) => ({
       value: item.Fac || 0,
@@ -47,7 +47,7 @@ const GraficoHistogramaScreen = ({ navigation }) => {
 
     Alert.alert(
       'Exportar Dados',
-      `Exportar os dados do ${selectedTab === 'HISTOGRAMA' ? 'Histograma' : 'Ogiva'} como:`,
+      `Exportar os dados do ${selectedTab === 'HISTOGRAMA' ? 'Histograma' : ''} como:`,
       [
         { text: 'CSV de Frequências', onPress: () => processarExportacaoCSV() },
         { text: 'Relatório Completo', onPress: () => processarExportacaoRelatorio() },
