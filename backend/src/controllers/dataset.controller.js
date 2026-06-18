@@ -107,7 +107,12 @@ class DatasetController {
       });
 
     } catch (error) {
-
+      if (error.code === 'LIMIT_FILE_SIZE') {
+        return res.status(400).json({
+          error: true,
+          message: 'Arquivo excede o limite de 5 MB.'
+        });
+      }
       console.error(
         'Controller Error (Upload Arquivo):',
         error.message
@@ -157,6 +162,7 @@ class DatasetController {
 
       const calculadora = new CalculadoraEstatisticaContext(estrategia);
       const output = calculadora.calcular(matrix);
+      console.log('ESTATISTICAS:', output);
 
       return res.status(200).json({
         success: true,
@@ -195,35 +201,47 @@ class DatasetController {
   }
 
   async askAssistant(req, res, next) {
+
+    console.log('BODY RECEBIDO:', req.body);
+
     try {
-      const { question, datasetId } = req.body;
+
+      const { question, datasetId, estatisticas } = req.body;
+
+      console.log(
+        'TAMANHO BODY:',
+        JSON.stringify(req.body).length
+      );
 
       if (!question) {
-        return res.status(400).json({ error: true, message: 'A pergunta do usuário não pode estar vazia.' });
+        return res.status(400).json({
+          error: true,
+          message: 'A pergunta do usuário não pode estar vazia.'
+        });
       }
 
       let datasetContext = null;
 
-      if (datasetId) {
-        const dataset =
-          await DatasetModel.findValuesById(datasetId);
+      if (estatisticas) {
 
-        const metadata =
-          await DatasetModel.findMetadataById(datasetId);
+        const metadata = datasetId
+          ? await DatasetModel.findMetadataById(datasetId)
+          : null;
 
-        if (dataset) {
+        datasetContext = {
+          nomeDataset:
+            metadata?.label || 'Dataset',
 
-          const matrix =
-            JSON.parse(dataset.raw_data);
-
-          datasetContext = {
-            headers: [metadata?.label || 'coluna_dados'],
-            matrix
-          };
-        }
+          resultados:
+            estatisticas
+        };
       }
 
-      const aiResponse = await AiService.generateResponse(question, datasetContext);
+      const aiResponse =
+        await AiService.generateResponse(
+          question,
+          datasetContext
+        );
 
       return res.status(200).json({
         success: true,
@@ -231,7 +249,9 @@ class DatasetController {
       });
 
     } catch (error) {
+
       next(error);
+
     }
   }
 

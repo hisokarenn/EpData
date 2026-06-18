@@ -11,8 +11,20 @@ class DatasetApi {
     return response.data;
   }
 
-  async perguntarAoAssistente(question, datasetId = null) {
-    const response = await axiosInstance.post('/datasets/assistente', { question, datasetId });
+  async perguntarAoAssistente(
+    question,
+    datasetId = null,
+    estatisticas = null
+  ) {
+    const response = await axiosInstance.post(
+      '/datasets/assistente',
+      {
+        question,
+        datasetId,
+        estatisticas
+      }
+    );
+
     return response.data;
   }
 

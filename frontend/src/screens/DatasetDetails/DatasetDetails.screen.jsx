@@ -236,7 +236,7 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
             value={dataText}
             onChangeText={setDataText}
             textAlignVertical="top"
-            keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'numeric'}
+            keyboardType="default"
             style={[
               styles.dataInput,
               editMode ? styles.dataInputEditable : styles.dataInputReadOnly
