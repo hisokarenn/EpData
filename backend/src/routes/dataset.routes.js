@@ -34,7 +34,7 @@ const upload = multer({
   storage,
   fileFilter,
   limits: {
-    fileSize: 50 * 1024 * 1024
+    fileSize: 5 * 1024 * 1024
   }
 });
 
@@ -51,10 +51,28 @@ const assistantLimiter = rateLimit({
 
 router.post('/manual', DatasetController.createManual);
 
-router.post('/upload', (req, res, next) => {
-  console.log('ROTA UPLOAD ACIONADA');
-  next();
-}, upload.single('file'), DatasetController.uploadFile);
+router.post('/upload', (req, res) => {
+
+  upload.single('file')(req, res, (error) => {
+
+    if (error?.code === 'LIMIT_FILE_SIZE') {
+      return res.status(400).json({
+        error: true,
+        message: 'Arquivo excede o limite de 5 MB.'
+      });
+    }
+
+    if (error) {
+      return res.status(400).json({
+        error: true,
+        message: error.message
+      });
+    }
+
+    return DatasetController.uploadFile(req, res);
+  });
+
+});
 
 
 router.get('/:id', DatasetController.getById);

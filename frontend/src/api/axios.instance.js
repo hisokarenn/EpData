@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API_BASE_URL =
-  'http://10.162.39.64:3000/api';
+  'http://192.168.1.110:3000/api';
 
 const axiosInstance = axios.create({
   baseURL: API_BASE_URL,

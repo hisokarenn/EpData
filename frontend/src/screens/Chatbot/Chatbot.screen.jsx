@@ -53,7 +53,7 @@ const renderFormattedText = (text) => {
 
 const ChatbotScreen = ({ navigation }) => {
   const insets = useSafeAreaInsets();
-  const { datasetAtivo } = useContext(DatasetContext);
+  const { datasetAtivo, resultadosCalculados } = useContext(DatasetContext);
   const scrollViewRef = useRef(null);
   const [showInfoModal, setShowInfoModal] = useState(false);
 
@@ -73,7 +73,41 @@ const ChatbotScreen = ({ navigation }) => {
     setLoadingBot(true);
 
     try {
-      const response = await DatasetApi.perguntarAoAssistente(pergunta, datasetAtivo?.id || null);
+
+      const estatisticasResumo = {
+        tipoDados:
+          resultadosCalculados?.tipoDados,
+
+        dadosGerais:
+          resultadosCalculados?.dadosGerais,
+
+        possuiTabelaFrequencias:
+          !!resultadosCalculados?.tabelaFrequencias,
+
+        possuiRamosFolhas:
+          !!resultadosCalculados?.diagramaRamosFolhas
+      };
+
+      console.log(
+        'TAMANHO RESUMO:',
+        JSON.stringify(estatisticasResumo).length
+      );
+
+      console.log('ESTATISTICAS:', estatisticasResumo);
+      console.log(
+        'CHAVES:',
+        Object.keys(estatisticasResumo || {})
+      );
+
+      console.log(
+        JSON.stringify(estatisticasResumo, null, 2)
+          .substring(0, 3000)
+      );
+
+      const response = await DatasetApi.perguntarAoAssistente(pergunta, datasetAtivo?.id, estatisticasResumo);
+
+      console.log('RESPOSTA IA:', response);
+
       const botMsg = {
         id: Date.now() + 1,
         type: 'bot',
@@ -81,6 +115,9 @@ const ChatbotScreen = ({ navigation }) => {
       };
       setMessages(prev => [...prev, botMsg]);
     } catch (error) {
+      console.log('ERRO COMPLETO:', error);
+      console.log('ERRO RESPONSE:', error.response?.data);
+
       const errMsg = {
         id: Date.now() + 1,
         type: 'bot',

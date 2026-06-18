@@ -147,7 +147,7 @@ const abrirPdf = async (arquivoUrl) => {
                         : styles.badgeTextUnread,
                     ]}
                   >
-                    {item.read ? 'Lido' : 'Baixar'}
+                    {item.read ? 'Lido' : 'Visualizar'}
                   </Text>
                 </View>
               </TouchableOpacity>
