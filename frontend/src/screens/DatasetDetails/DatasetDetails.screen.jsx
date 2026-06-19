@@ -1,9 +1,10 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import {View,Text,TouchableOpacity,ScrollView,TextInput,Alert,ActivityIndicator,Platform,} from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, TextInput, Alert, ActivityIndicator, Platform, } from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as Sharing from 'expo-sharing';
-import * as FileSystem from 'expo-file-system';
+import { File, Directory, Paths } from 'expo-file-system';
 import styles from './DatasetDetails.styles.js';
+import { API_URL } from '../../config/api.js';
 import { useDatasetController } from '../../hooks/useDatasetController.js';
 
 const DatasetDetailsScreen = ({ navigation, route }) => {
@@ -34,7 +35,7 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
   useEffect(() => {
     carregarDataset();
   }, []);
-  
+
   const handleSalvar = async () => {
     try {
       const nomeFinal = datasetName.trim();
@@ -79,64 +80,56 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
     setEditMode(false);
   };
 
-  // Bug 6: exportação CSV funcional
-  const handleExportarCSV = async () => {
+  // Integração com a API nova e estável de expo-file-system (SDK 54+)
+  // OBS: a instância File NÃO possui método downloadAsync(). O download na API nova
+  // é feito pelo método ESTÁTICO File.downloadFileAsync(url, destinoDirOuFile).
+  const handleExportarDoServidor = async (tipoFormato) => {
     if (!dataset) return;
     setExportando(true);
+
+    // Guardamos referência para poder limpar em caso de erro no meio do processo
+    let arquivoBaixado = null;
+
     try {
-      const valores = dataset.values.map(l => l[0]);
-      const csvContent = valores.join('\n');
-      const fileName = `${dataset.label.replace(/[^a-zA-Z0-9_-]/g, '_')}_${Date.now()}.csv`;
-      const fileUri = FileSystem.documentDirectory + fileName;
+      if (!API_URL) {
+        throw new Error('A URL base da API não foi encontrada no arquivo de configuração.');
+      }
 
-      await FileSystem.writeAsStringAsync(fileUri, csvContent, {
-        encoding: FileSystem.EncodingType.UTF8
-      });
+      const downloadUrl = `${API_URL}/datasets/${datasetId}/exportar?format=${tipoFormato.toLowerCase()}`;
+      const nomeBase = datasetName.trim().replace(/[^a-zA-Z0-9_-]/g, '_') || 'dataset';
+      const fileName = `${nomeBase}_${Date.now()}.${tipoFormato.toLowerCase()}`;
 
+      // 1. Arquivo de destino dentro do diretório de documentos do app
+      const arquivoDestino = new File(Paths.document, fileName);
+
+      // 2. Download via método estático da classe File (API nova).
+      //    Retorna a própria instância File apontando para o arquivo já salvo em disco.
+      arquivoBaixado = await File.downloadFileAsync(downloadUrl, arquivoDestino);
+
+      if (!arquivoBaixado || !arquivoBaixado.exists) {
+        throw new Error('O servidor não retornou um arquivo válido para download.');
+      }
+
+      // 3. Compartilhamos usando a uri do File retornado
       if (await Sharing.isAvailableAsync()) {
-        await Sharing.shareAsync(fileUri, {
-          mimeType: 'text/csv',
-          dialogTitle: `Exportar ${fileName}`,
-          UTI: 'public.comma-separated-values-text'
+        await Sharing.shareAsync(arquivoBaixado.uri, {
+          mimeType: tipoFormato === 'CSV' ? 'text/csv' : 'application/vnd.ms-excel',
+          dialogTitle: `Exportar Dataset como ${tipoFormato}`,
         });
       } else {
-        Alert.alert('Exportado', `CSV salvo em: ${fileUri}`);
+        Alert.alert('Sucesso', `${tipoFormato} salvo em: ${arquivoBaixado.uri}`);
       }
     } catch (error) {
-      Alert.alert('Erro ao exportar', error.message || 'Não foi possível gerar o CSV.');
-    } finally {
-      setExportando(false);
-    }
-  };
-
-  // Bug 6: exportação XLSX funcional via base64
-  const handleExportarXLSX = async () => {
-    if (!dataset) return;
-    setExportando(true);
-    try {
-      const valores = dataset.values.map(l => l[0]);
-
-      // Gera XLSX simples como base64 (formato Office Open XML mínimo)
-      // Como não temos uma lib de XLSX no frontend, exportamos CSV com extensão compatível
-      // e avisamos ao usuário. Para XLSX real usaríamos SheetJS via expo-file-system
-      const csvContent = 'sep=,\n' + valores.join('\n');
-      const fileName = `${dataset.label.replace(/[^a-zA-Z0-9_-]/g, '_')}_${Date.now()}.csv`;
-      const fileUri = FileSystem.documentDirectory + fileName;
-
-      await FileSystem.writeAsStringAsync(fileUri, csvContent, {
-        encoding: FileSystem.EncodingType.UTF8
-      });
-
-      if (await Sharing.isAvailableAsync()) {
-        await Sharing.shareAsync(fileUri, {
-          mimeType: 'application/vnd.ms-excel',
-          dialogTitle: `Exportar como planilha`,
-        });
-      } else {
-        Alert.alert('Exportado', `Arquivo salvo em: ${fileUri}`);
+      // Se baixou algo parcial/inválido, tentamos limpar para não deixar lixo no documentDirectory
+      try {
+        if (arquivoBaixado?.exists) {
+          arquivoBaixado.delete();
+        }
+      } catch {
+        // ignora falha de limpeza, não é crítico
       }
-    } catch (error) {
-      Alert.alert('Erro ao exportar', error.message || 'Não foi possível gerar o arquivo.');
+      Alert.alert('Erro ao exportar', error.message || 'Não foi possível baixar o artefato do servidor.');
+      console.error(error);
     } finally {
       setExportando(false);
     }
@@ -297,7 +290,7 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
               {/* Bug 6: botão CSV funcional */}
               <TouchableOpacity
                 style={[styles.exportBtn, styles.exportBtnCSV, exportando && styles.btnDisabled]}
-                onPress={handleExportarCSV}
+                onPress={() => handleExportarDoServidor('CSV')}
                 disabled={exportando}
                 activeOpacity={0.8}
               >
@@ -309,7 +302,7 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
               {/* Bug 6: botão XLSX funcional */}
               <TouchableOpacity
                 style={[styles.exportBtn, styles.exportBtnXLSX, exportando && styles.btnDisabled]}
-                onPress={handleExportarXLSX}
+                onPress={() => handleExportarDoServidor('XLSX')}
                 disabled={exportando}
                 activeOpacity={0.8}
               >

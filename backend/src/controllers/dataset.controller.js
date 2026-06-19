@@ -326,6 +326,30 @@ class DatasetController {
       next(error);
     }
   }
+
+  async exportar(req, res) {
+    try {
+      const { id } = req.params;
+
+      // BLINDAGEM: Tenta capturar o formato de todas as fontes possíveis do HTTP
+      const formatType = req.query.format || req.body.formatType || req.body.format;
+
+      if (!formatType) {
+        return res.status(400).json({ error: "O formato de exportação (CSV/XLSX) é obrigatório." });
+      }
+
+      const arquivo = await DatasetService.exportarDataset(id, formatType);
+
+      // Injeta os headers HTTP para forçar o download limpo no aplicativo/browser
+      res.setHeader('Content-Type', arquivo.mimeType);
+      res.setHeader('Content-Disposition', `attachment; filename=${arquivo.nomeArquivo}`);
+
+      return res.status(200).send(arquivo.conteudo);
+    } catch (error) {
+      return res.status(400).json({ error: error.message });
+    }
+  }
+
 }
 
 export default new DatasetController();

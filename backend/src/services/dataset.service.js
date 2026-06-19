@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import csvParser from 'csv-parser';
 import XLSX from 'xlsx';
+import ExportCreator from '../patterns/factory/export.creator.js';
 import DatasetModel from '../models/dataset.model.js';
 
 class DatasetService {
@@ -293,6 +294,20 @@ class DatasetService {
           });
       });
     }
+  }
+
+  async exportarDataset(datasetId, formatType) {
+    // 1. Busca os valores armazenados no banco através do Model
+    const dataset = await DatasetModel.findById(datasetId);
+    if (!dataset) throw new Error("Dataset não encontrado.");
+
+   // Converte a string JSON contida em raw_data para array real antes do map
+    const matrizValores = JSON.parse(dataset.raw_data);
+    const valoresIsolados = matrizValores.map(linha => linha[0]);
+
+    // 2. Utiliza a Factory para montar a estrutura física do arquivo
+    const exportFactory = new ExportCreator();
+    return await exportFactory.gerarArquivo(dataset.label, valoresIsolados, formatType);
   }
 
 }

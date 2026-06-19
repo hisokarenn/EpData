@@ -1,18 +1,28 @@
-class ExportCreator {
-  
-  //O Factory Method abstrato
-  criarExport(formatType) {
-    throw new Error("O método 'criarExport(formatType)' deve ser sobrescrito pelas subclasses criadoras.");
+import { CsvExportProduct, XlsxExportProduct } from './export.product.js';
+
+export default class ExportCreator {
+
+  factoryMethod(formatType) {
+    switch (formatType.toUpperCase()) {
+      case 'CSV':
+        return new CsvExportProduct();
+      case 'XLSX':
+        return new XlsxExportProduct();
+      default:
+        throw new Error(`Formato de exportação "${formatType}" não suportado.`);
+    }
   }
 
-  //Operação padrão que utiliza o produto gerado sem acoplar a camada de chamada à classe concreta
-  processarExportacao(formatType, dadosCalculados) {
-    // Invoca o método de fábrica para criar o objeto correto em tempo de execução
-    const produto = this.criarExport(formatType);
-    
-    // Executa a lógica de negócio do produto
-    return produto.exportar(dadosCalculados);
+  async gerarArquivo(label, values, formatType) {
+    const produto = this.factoryMethod(formatType);
+    const dadosFormatados = await produto.format(values);
+    const safeLabel = label.replace(/[^a-zA-Z0-9_-]/g, '_');
+    const nomeArquivo = `${safeLabel}_${Date.now()}.${produto.getExtension()}`;
+
+    return {
+      nomeArquivo,
+      conteudo: dadosFormatados,
+      mimeType: produto.getMimeType()
+    };
   }
 }
-
-export default ExportCreator;

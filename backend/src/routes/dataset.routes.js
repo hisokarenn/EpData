@@ -79,14 +79,13 @@ router.get(
  DatasetController.generateRamosFolhas
 );
 
+router.get('/:id/exportar', DatasetController.exportar);
 
 router.get('/:id', DatasetController.getById);
 
 router.put('/:id', DatasetController.update);
 
 router.post('/:id/calcular', ValidationMiddleware.validateCalculationParams, DatasetController.calculateStatistics);
-
-router.post('/exportar', ValidationMiddleware.validateExportParams, DatasetController.exportArtifact);
 
 router.post('/assistente', assistantLimiter, DatasetController.askAssistant);
 
