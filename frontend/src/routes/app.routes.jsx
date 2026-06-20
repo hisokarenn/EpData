@@ -14,8 +14,9 @@ import TabelaDispersaoScreen from '../screens/Tabelas/TabelaDispersao.screen.jsx
 import GraficoHistogramaScreen from '../screens/Graficos/GraficoHistograma.screen.jsx';
 import RamosEFolhasScreen from '../screens/Tabelas/RamosEFolhas.screen.jsx';
 import DatasetDetailsScreen from '../screens/DatasetDetails/DatasetDetails.screen.jsx';
-
+import ChatbotScreen from '../screens/Chatbot/Chatbot.screen.jsx';
 import { View, Text } from 'react-native';
+
 const DummyScreen = ({ route }) => (
   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text>Tela em desenvolvimento</Text></View>
 );
@@ -39,7 +40,8 @@ const AppRoutes = () => {
       <Stack.Screen name="TabelaDistribuicao" component={TabelaDistribuicaoScreen} />
       <Stack.Screen name="TabelaDispersao" component={TabelaDispersaoScreen} />
       <Stack.Screen name="GraficoHistograma" component={GraficoHistogramaScreen} />
-      <Stack.Screen name="RamosEFolhas" component={RamosEFolhasScreen} /> 
+      <Stack.Screen name="RamosEFolhas" component={RamosEFolhasScreen} />
+      <Stack.Screen name="AssistenteVirtual" component={ChatbotScreen} /> 
     </Stack.Navigator>
   );
 };
