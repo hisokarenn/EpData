@@ -88,9 +88,14 @@ const IngestaoManualScreen = ({ navigation }) => {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      {/* FIX: nestedScrollEnabled permite que o scroll do TextInput funcione dentro do ScrollView no Android */}
+      <ScrollView 
+        contentContainerStyle={styles.scrollContent} 
+        showsVerticalScrollIndicator={false}
+        nestedScrollEnabled={true} 
+      >
 
-        {/* Aviso quando há arquivo CSV/XLSX ativo — tela bloqueada */}
+        {/* Aviso quando há arquivo CSV/XLSX ativo */}
         {hasArquivoAtivo && (
           <View style={{
             backgroundColor: '#FFF8E1',
@@ -112,28 +117,36 @@ const IngestaoManualScreen = ({ navigation }) => {
           </View>
         )}
 
-        {/* Campo de nome — só mostra quando não há nada ativo */}
-        {!isManualDataset && !hasArquivoAtivo && (
-          <View style={{ marginBottom: 16 }}>
-            <Text style={[styles.inputLabel, { marginBottom: 6 }]}>Nome do dataset (opcional):</Text>
-            <TextInput
-              style={[styles.textArea, { height: 48, paddingVertical: 12 }]}
-              placeholder="Ex: Notas da Turma A, Dados de Temperatura..."
-              placeholderTextColor="#999999"
-              value={datasetName}
-              onChangeText={setDatasetName}
-              editable={!loading}
-              returnKeyType="next"
-            />
-          </View>
-        )}
+        {/* Campo de nome — Sempre visível, fica cinza/bloqueado se houver dataset */}
+        <View style={{ marginBottom: 16 }}>
+          <Text style={[styles.inputLabel, { marginBottom: 6 }]}>Nome do dataset (opcional):</Text>
+          <TextInput
+            style={[
+              styles.textArea, 
+              { height: 48, paddingVertical: 12 },
+              (isManualDataset || hasArquivoAtivo) && styles.textAreaDisabled // Aplica o fundo cinza
+            ]}
+            placeholder={
+              (isManualDataset || hasArquivoAtivo) 
+                ? 'Ação Bloqueada.'
+                : 'Ex: Notas da Turma A...'
+            }
+            placeholderTextColor="#999999"
+            value={datasetName}
+            onChangeText={setDatasetName}
+            editable={!isManualDataset && !hasArquivoAtivo && !loading}
+            returnKeyType="next"
+          />
+        </View>
 
         {/* Área de texto com os valores */}
         <View style={styles.inputContainer}>
           <Text style={styles.inputLabel}>
             {hasArquivoAtivo
-              ? 'Bloqueado: Um arquivo CSV/XLSX já está ativo como fonte de dados.'
-              : 'Digite seus números separados por ESPAÇO ou ENTER. Use PONTO para decimais (Ex: 12.5):'}
+              ? 'Bloqueado: Um arquivo CSV/XLSX já está ativo como fonte.'
+              : isManualDataset
+              ? 'Bloqueado: Um dataset manual já foi salvo e está ativo.'
+              : 'Digite seus números separados por ESPAÇO, VÍRGULA ou ENTER. Use PONTO para decimais (Ex: 12.5):'}
           </Text>
           <TextInput
             style={[
@@ -142,10 +155,14 @@ const IngestaoManualScreen = ({ navigation }) => {
             ]}
             multiline
             numberOfLines={10}
+            showsVerticalScrollIndicator={true} // FIX: Exibe a barra de rolagem visualmente
+            scrollEnabled={true} // FIX: Força a habilidade de rolar no componente
             placeholder={
               hasArquivoAtivo
-                ? 'Remova o arquivo CSV/XLSX ativo para liberar...'
-                : 'Ex: 12  15.4  18.2  9  24.7'
+                ? 'Ação Bloqueada.'
+                : isManualDataset
+                ? 'Remova o dataset ativo abaixo para liberar nova inserção.'
+                : 'Ex: 12  15.4  18.2  9  24.7\n20, 31.5, 42'
             }
             placeholderTextColor="#999999"
             value={dataText}
@@ -177,7 +194,7 @@ const IngestaoManualScreen = ({ navigation }) => {
           </TouchableOpacity>
         )}
 
-        {/* Estado: dataset manual ativo — mostra card + botão remover */}
+        {/* Estado: dataset manual ativo — mostra card + botão remover na parte inferior */}
         {isManualDataset && (
           <>
             <TouchableOpacity

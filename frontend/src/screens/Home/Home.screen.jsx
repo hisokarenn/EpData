@@ -1,27 +1,17 @@
-import React from 'react';
-import { Text, View, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import React, { useState } from 'react';
+import { Text, View, ScrollView, TouchableOpacity, Modal } from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useDatasetController } from '../../hooks/useDatasetController.js';
 import styles from './Home.styles.js';
 
 const HomeScreen = ({ navigation }) => {
   const { datasetAtivo } = useDatasetController();
+  const [modalVisible, setModalVisible] = useState(false);
+  const [modalType, setModalType] = useState('menu'); // Pode ser 'menu' ou 'sobre'
 
   const handleOpenMenu = () => {
-    Alert.alert(
-      "Menu EpData",
-      "Escolha uma das opções abaixo:",
-      [
-        { text: "Sobre Nós", onPress: () => {} },
-        {
-          text: "Sair",
-          onPress: () => navigation.reset({ index: 0, routes: [{ name: 'Welcome' }] }),
-          style: "destructive"
-        },
-        { text: "Cancelar", style: "cancel" }
-      ],
-      { cancelable: true }
-    );
+    setModalType('menu'); // Garante que abra na tela de opções
+    setModalVisible(true);
   };
 
   return (
@@ -145,8 +135,84 @@ const HomeScreen = ({ navigation }) => {
           </TouchableOpacity>
 
         </View>
-
       </ScrollView>
+
+      {/* Pop-up Personalizado (Modal) */}
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+
+            {modalType === 'menu' ? (
+              /* --- CONTEÚDO DO MENU --- */
+              <>
+                <Text style={styles.modalTitle}>EpData</Text>
+                <Text style={styles.modalSubtitle}>Escolha uma das opções abaixo:</Text>
+
+                <TouchableOpacity style={styles.modalOptionBtn} onPress={() => setModalType('sobre')}>
+                  <View style={styles.modalIconBg}>
+                    <Feather name="info" size={20} color="#4A9F43" />
+                  </View>
+                  <Text style={styles.modalOptionText}>Sobre Nós</Text>
+                  <Feather name="chevron-right" size={20} color="#ccc" />
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.modalOptionBtn}
+                  onPress={() => {
+                    setModalVisible(false);
+                    navigation.reset({ index: 0, routes: [{ name: 'Welcome' }] });
+                  }}
+                >
+                  <View style={[styles.modalIconBg, { backgroundColor: '#FFEBEE' }]}>
+                    <Feather name="log-out" size={20} color="#D32F2F" />
+                  </View>
+                  <Text style={[styles.modalOptionText, { color: '#D32F2F' }]}>Sair</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.modalCancelBtn} onPress={() => setModalVisible(false)}>
+                  <Text style={styles.modalCancelText}>Cancelar</Text>
+                </TouchableOpacity>
+              </>
+            ) : (
+              /* --- CONTEÚDO DO SOBRE NÓS --- */
+              <>
+                <View style={styles.modalHeaderSobre}>
+                  <View style={styles.modalIconBgLarge}>
+                    <MaterialCommunityIcons name="account-group-outline" size={36} color="#4A9F43" />
+                  </View>
+                  <Text style={styles.modalTitle}>Sobre a Equipe</Text>
+                </View>
+
+                <Text style={styles.modalBodyText}>
+                  Olá, nós somos uma equipe de estudantes de Engenharia de Software da Universidade Federal do Amazonas (UFAM).
+                </Text>
+
+                <View style={styles.contactBox}>
+                  <View style={styles.contactRow}>
+                    <Feather name="mail" size={16} color="#40916C" />
+                    <Text style={styles.contactText}>contato@epdata.com</Text>
+                  </View>
+                  <View style={styles.contactRow}>
+                    <Feather name="phone" size={16} color="#40916C" />
+                    <Text style={styles.contactText}>(92) 99384-3405</Text>
+                  </View>
+                </View>
+
+                <TouchableOpacity style={styles.modalPrimaryBtn} onPress={() => setModalVisible(false)}>
+                  <Text style={styles.modalPrimaryBtnText}>Fechar</Text>
+                </TouchableOpacity>
+              </>
+            )}
+
+          </View>
+        </View>
+      </Modal>
+
     </View>
   );
 };

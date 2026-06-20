@@ -150,6 +150,127 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
     backgroundColor: '#ffffff',
   },
+  /* ── Estilos do Modal (Pop-up) ── */
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.45)', // Fundo escurecido semi-transparente
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 24,
+  },
+  modalContent: {
+    backgroundColor: '#ffffff',
+    borderRadius: 24,
+    padding: 24,
+    width: '100%',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    elevation: 10,
+  },
+  modalTitle: {
+    fontFamily: 'Poppins-Bold',
+    fontSize: 18,
+    color: '#1B4332',
+    textAlign: 'center',
+    marginBottom: 6,
+  },
+  modalSubtitle: {
+    fontFamily: 'Poppins-Regular',
+    fontSize: 13,
+    color: '#666',
+    textAlign: 'center',
+    marginBottom: 24,
+  },
+  modalOptionBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F8FDF8',
+    borderWidth: 1,
+    borderColor: '#E0F0DC',
+    borderRadius: 16,
+    padding: 12,
+    marginBottom: 12,
+  },
+  modalIconBg: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: '#E8F5E9',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  modalOptionText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 15,
+    color: '#333',
+    flex: 1,
+  },
+  modalCancelBtn: {
+    marginTop: 8,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  modalCancelText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 15,
+    color: '#888',
+  },
+  
+  /* ── Estilos Específicos da Aba "Sobre Nós" ── */
+  modalHeaderSobre: {
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  modalIconBgLarge: {
+    width: 64,
+    height: 64,
+    borderRadius: 20,
+    backgroundColor: '#E8F5E9',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  modalBodyText: {
+    fontFamily: 'Poppins-Regular',
+    fontSize: 14,
+    color: '#555',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: 20,
+  },
+  contactBox: {
+    backgroundColor: '#F4FAF3',
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#B7E4C7',
+    marginBottom: 24,
+    gap: 12,
+  },
+  contactRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  contactText: {
+    fontFamily: 'Poppins-SemiBold',
+    fontSize: 13,
+    color: '#2D6A4F',
+  },
+  modalPrimaryBtn: {
+    backgroundColor: '#4A9F43',
+    borderRadius: 14,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  modalPrimaryBtnText: {
+    fontFamily: 'Poppins-Bold',
+    fontSize: 15,
+    color: '#ffffff',
+  },
 });
 
 export default styles;

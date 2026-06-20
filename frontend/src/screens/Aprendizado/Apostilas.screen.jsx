@@ -38,19 +38,7 @@ const ApostilasScreen = ({ navigation }) => {
       }
 
 
-      /*
-        EXEMPLO:
-
-        ENV:
-        http://192.168.1.110:3000/api
-
-        arquivo:
-        /uploads/apostilas/aula1.pdf
-
-        resultado:
-        http://192.168.1.110:3000/uploads/apostilas/aula1.pdf
-      */
-
+    
       const baseUrl =
         apiUrl.replace('/api', '');
 
@@ -112,11 +100,6 @@ const ApostilasScreen = ({ navigation }) => {
         <TouchableOpacity
           style={styles.iconButton}
         >
-          <Feather
-            name="download-cloud"
-            size={20}
-            color="#4A9F43"
-          />
         </TouchableOpacity>
 
       </View>
