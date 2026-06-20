@@ -139,6 +139,17 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
     backgroundColor: '#ffffff',
   },
+    buttonIAGreenOutline: {
+    borderWidth: 1,
+    borderColor: '#4A9F43',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderRadius: 14,
+    paddingHorizontal: 20,
+    paddingVertical: 18,
+    backgroundColor: '#ffffff',
+  },
 });
 
 export default styles;

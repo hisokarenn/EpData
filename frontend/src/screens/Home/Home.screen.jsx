@@ -74,7 +74,7 @@ const HomeScreen = ({ navigation }) => {
             activeOpacity={0.8}
             onPress={() => navigation.navigate('IngestaoCSV')}
           >
-            <Text style={styles.buttonTextLight}>Adicionar arquivo csv ou xlsx</Text>
+            <Text style={styles.buttonTextLight}>Adicionar arquivo .csv ou .xlsx</Text>
             <Feather name="download" size={24} color="#ffffff" />
           </TouchableOpacity>
 
@@ -83,7 +83,7 @@ const HomeScreen = ({ navigation }) => {
             activeOpacity={0.8}
             onPress={() => navigation.navigate('IngestaoManual')}
           >
-            <Text style={styles.buttonTextLight}>Adicionar dados manualmente</Text>
+            <Text style={styles.buttonTextLight}>Adicionar Dados Manualmente</Text>
             <Feather name="edit-3" size={24} color="#ffffff" />
           </TouchableOpacity>
         </View>
@@ -99,7 +99,7 @@ const HomeScreen = ({ navigation }) => {
             activeOpacity={0.8}
             onPress={() => navigation.navigate('Calculadora')}
           >
-            <Text style={styles.buttonTextDark}>Estatística descritiva</Text>
+            <Text style={styles.buttonTextDark}>Estatística Descritiva</Text>
             <Text style={styles.calculoIconText}>123</Text>
           </TouchableOpacity>
         </View>
@@ -115,7 +115,7 @@ const HomeScreen = ({ navigation }) => {
             activeOpacity={0.8}
             onPress={() => navigation.navigate('AprendizadoAulas')}
           >
-            <Text style={styles.buttonTextAprender}>Assistir aulas</Text>
+            <Text style={styles.buttonTextAprender}>Assistir Aulas</Text>
             <MaterialCommunityIcons name="presentation" size={24} color="#A06A28" />
           </TouchableOpacity>
 
@@ -124,9 +124,26 @@ const HomeScreen = ({ navigation }) => {
             activeOpacity={0.8}
             onPress={() => navigation.navigate('AprendizadoApostilas')}
           >
-            <Text style={styles.buttonTextAprender}>Apostilas de estudos</Text>
+            <Text style={styles.buttonTextAprender}>Apostilas de Estudos</Text>
             <Feather name="book-open" size={24} color="#4A9F43" />
           </TouchableOpacity>
+        </View>
+
+        <View style={styles.sectionContainer}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Assistência</Text>
+            <View style={styles.sectionLine} />
+          </View>
+
+          <TouchableOpacity
+            style={styles.buttonIAGreenOutline}
+            activeOpacity={0.8}
+            onPress={() => navigation.navigate('AssistenteVirtual')}
+          >
+            <Text style={styles.buttonTextAprender}>Assistente Virtual</Text>
+            <MaterialCommunityIcons name="robot-outline" size={24} color="#4A9F43" />
+          </TouchableOpacity>
+
         </View>
 
       </ScrollView>
