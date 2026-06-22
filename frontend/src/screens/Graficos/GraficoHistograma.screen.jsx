@@ -16,10 +16,30 @@ import styles from './GraficoHistograma.styles.js';
 // o React Native não recorta overflow por padrão). Reservamos uma margem
 // de respiro ao redor do gráfico só para a captura absorver esse
 // "vazamento", sem alterar a escala/proporção do gráfico em si.
+//
+// RF09 (poucos dados): com poucas classes, a react-native-gifted-charts não
+// preenche o espaço disponível de forma confiável (ela tende a esticar pro
+// container inteiro e "jogar" as barras encostadas à esquerda, deixando um
+// vazio feio à direita) e tem um bug conhecido e sem correção oficial até
+// hoje — issue #734 do projeto — em que a área do eixo Y "vaza" para além
+// do width que a gente informa, cortando o último rótulo. Por isso:
+// 1) fixamos o width do gráfico calculado a partir da própria quantidade de
+//    dados (em vez de deixar a lib decidir), o que também permite que o
+//    nosso ScrollView/centralização funcionem de forma previsível;
+// 2) fixamos yAxisLabelWidth (em vez de deixar a lib calcular), e reservamos
+//    esse mesmo valor como respiro extra à direita, absorvendo o vazamento
+//    do bug #734 sem precisar "perseguir" o tamanho exato do eixo a cada
+//    dataset.
+const BAR_WIDTH = 42;
+const BAR_SPACING = 0;
+const CHART_SIDE_SPACING = 16;
+const Y_AXIS_LABEL_WIDTH = 36;
+
 const CHART_CAPTURE_PADDING = {
   paddingTop: 32,
   paddingBottom: 12,
-  paddingHorizontal: 12,
+  paddingLeft: 12,
+  paddingRight: 12 + Y_AXIS_LABEL_WIDTH,
 };
 
 const GraficoHistogramaScreen = ({ navigation }) => {
@@ -44,6 +64,16 @@ const GraficoHistogramaScreen = ({ navigation }) => {
       )
     };
   });
+
+  // Calculamos a largura exata a partir dos próprios dados (em vez de
+  // deixar a BarChart "auto-ajustar"), pra garantir que com poucas classes
+  // o gráfico fique do tamanho da sua própria informação — nem esticado
+  // ocupando a tela toda (feio, com vazio sobrando), nem cortado.
+  const histogramaChartWidth = dataHistograma.length > 0
+    ? dataHistograma.length * BAR_WIDTH
+      + (dataHistograma.length - 1) * BAR_SPACING
+      + CHART_SIDE_SPACING * 2
+    : 0;
 
   // Bug corrigido: a variável usada na aba OGIVA era "dataOgiva", que nunca
   // existia (só "data" estava declarada) — isso quebraria a tela ao trocar
@@ -180,10 +210,12 @@ const GraficoHistogramaScreen = ({ navigation }) => {
                         // largura total (nº de classes × barWidth), sem
                         // recortar nada para caber na tela.
                         disableScroll
-                        barWidth={42}
-                        spacing={0}
-                        initialSpacing={10}
-                        endSpacing={10}
+                        width={histogramaChartWidth}
+                        yAxisLabelWidth={Y_AXIS_LABEL_WIDTH}
+                        barWidth={BAR_WIDTH}
+                        spacing={BAR_SPACING}
+                        initialSpacing={CHART_SIDE_SPACING}
+                        endSpacing={CHART_SIDE_SPACING}
                         hideRules
                         xAxisThickness={2}
                         yAxisThickness={2}
@@ -233,6 +265,7 @@ const GraficoHistogramaScreen = ({ navigation }) => {
                       <LineChart
                         data={dataOgiva}
                         disableScroll
+                        yAxisLabelWidth={Y_AXIS_LABEL_WIDTH}
                         color={'#D4A373'}
                         thickness={3}
                         dataPointsColor={'#1B4332'}
@@ -265,13 +298,6 @@ const GraficoHistogramaScreen = ({ navigation }) => {
               </View>
             </View>
           )}
-        </View>
-
-        <View style={styles.infoFooter}>
-          <Feather name="database" size={14} color="#40916C" />
-          <Text style={styles.infoFooterText}>
-            Renderização automatizada pela regra de Sturges do motor matemático do servidor.
-          </Text>
         </View>
 
       </ScrollView>

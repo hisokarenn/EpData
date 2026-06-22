@@ -12,7 +12,8 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.karen.epdata"
+      "package": "com.karen.epdata",
+      "softwareKeyboardLayoutMode": "resize"
     },
     "plugins": [
       "expo-font"

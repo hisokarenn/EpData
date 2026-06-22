@@ -6,10 +6,8 @@ import { DatasetContext } from '../../context/DatasetContext.jsx';
 import DatasetApi from '../../api/endpoints/dataset.api.js';
 import styles from './Chatbot.styles.js';
 
-// FIX #5: renderiza markdown simples (bold, italic) como Text aninhados
 const renderFormattedText = (text) => {
   if (!text) return null;
-  // Split by **bold**, *italic*, then render
   const parts = [];
   let remaining = text;
   let key = 0;
@@ -133,16 +131,15 @@ const ChatbotScreen = ({ navigation }) => {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 60}
+      behavior="padding"
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
     >
-      {/* FIX #5: "Assistente Virtual" em vez de "Assistente IA" */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.navigate('HomeTab')}>
           <Feather name="arrow-left" size={24} color="#4A9F43" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Assistente Virtual</Text>
-        {/* FIX #11: ícone info abre popup descritivo */}
+
         <TouchableOpacity style={styles.iconButton} onPress={() => setShowInfoModal(true)}>
           <Feather name="info" size={20} color="#4A9F43" />
         </TouchableOpacity>
@@ -166,7 +163,7 @@ const ChatbotScreen = ({ navigation }) => {
             {msg.type === 'bot' && (
               <MaterialCommunityIcons name="robot" size={18} color="#4A9F43" style={{ marginBottom: 4 }} />
             )}
-            {/* FIX #5: renderiza markdown formatado */}
+
             <Text style={[msg.type === 'user' ? styles.userText : styles.botText]}>
               {renderFormattedText(msg.text)}
             </Text>
@@ -198,7 +195,6 @@ const ChatbotScreen = ({ navigation }) => {
         </TouchableOpacity>
       </View>
 
-      {/* FIX #11: Modal de informações do chatbot */}
       <Modal
         visible={showInfoModal}
         transparent

@@ -1,8 +1,11 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, TextInput, Alert, ActivityIndicator, Platform, } from 'react-native';
+import { 
+  View, Text, TouchableOpacity, ScrollView, TextInput, 
+  Alert, ActivityIndicator, Platform, KeyboardAvoidingView 
+} from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as Sharing from 'expo-sharing';
-import { File, Directory, Paths } from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import styles from './DatasetDetails.styles.js';
 import { API_URL } from '../../config/api.js';
 import { useDatasetController } from '../../hooks/useDatasetController.js';
@@ -58,7 +61,6 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
         return;
       }
 
-      // Bug 4: chama PUT via handleAtualizarDataset - atualiza o mesmo dataset (não cria novo)
       await handleAtualizarDataset(datasetId, nomeFinal, valoresTratados);
 
       Alert.alert(
@@ -72,7 +74,6 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
   };
 
   const handleCancelarEdicao = () => {
-    // Restaura valores originais ao cancelar
     if (dataset) {
       setDatasetName(dataset.label);
       setDataText(dataset.values.map(l => l[0]).join('\n'));
@@ -80,14 +81,9 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
     setEditMode(false);
   };
 
-  // Integração com a API nova e estável de expo-file-system (SDK 54+)
-  // OBS: a instância File NÃO possui método downloadAsync(). O download na API nova
-  // é feito pelo método ESTÁTICO File.downloadFileAsync(url, destinoDirOuFile).
   const handleExportarDoServidor = async (tipoFormato) => {
     if (!dataset) return;
     setExportando(true);
-
-    // Guardamos referência para poder limpar em caso de erro no meio do processo
     let arquivoBaixado = null;
 
     try {
@@ -99,18 +95,13 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
       const nomeBase = datasetName.trim().replace(/[^a-zA-Z0-9_-]/g, '_') || 'dataset';
       const fileName = `${nomeBase}_${Date.now()}.${tipoFormato.toLowerCase()}`;
 
-      // 1. Arquivo de destino dentro do diretório de documentos do app
       const arquivoDestino = new File(Paths.document, fileName);
-
-      // 2. Download via método estático da classe File (API nova).
-      //    Retorna a própria instância File apontando para o arquivo já salvo em disco.
       arquivoBaixado = await File.downloadFileAsync(downloadUrl, arquivoDestino);
 
       if (!arquivoBaixado || !arquivoBaixado.exists) {
         throw new Error('O servidor não retornou um arquivo válido para download.');
       }
 
-      // 3. Compartilhamos usando a uri do File retornado
       if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(arquivoBaixado.uri, {
           mimeType: tipoFormato === 'CSV' ? 'text/csv' : 'application/vnd.ms-excel',
@@ -120,14 +111,11 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
         Alert.alert('Sucesso', `${tipoFormato} salvo em: ${arquivoBaixado.uri}`);
       }
     } catch (error) {
-      // Se baixou algo parcial/inválido, tentamos limpar para não deixar lixo no documentDirectory
       try {
         if (arquivoBaixado?.exists) {
           arquivoBaixado.delete();
         }
-      } catch {
-        // ignora falha de limpeza, não é crítico
-      }
+      } catch {}
       Alert.alert('Erro ao exportar', error.message || 'Não foi possível baixar o artefato do servidor.');
       console.error(error);
     } finally {
@@ -152,8 +140,11 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
   }
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
+    <KeyboardAvoidingView 
+      style={styles.container} 
+      behavior="padding" 
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0} 
+    >
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Feather name="arrow-left" size={24} color="#4A9F43" />
@@ -179,9 +170,12 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
         )}
       </View>
 
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <ScrollView 
+        contentContainerStyle={styles.scrollContent} 
+        showsVerticalScrollIndicator={false}
+        nestedScrollEnabled={true} 
+      >
 
-        {/* Card de identidade do dataset */}
         <View style={styles.identityCard}>
           <View style={styles.identityIconArea}>
             <MaterialCommunityIcons name={sourceIcon} size={36} color="#4A9F43" />
@@ -211,7 +205,6 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
           </View>
         </View>
 
-        {/* Seção de valores */}
         <View style={styles.valuesSection}>
           <View style={styles.sectionHeaderRow}>
             <Text style={styles.sectionTitle}>Valores armazenados</Text>
@@ -223,20 +216,33 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
             )}
           </View>
 
-          <TextInput
-            multiline
-            editable={editMode}
-            value={dataText}
-            onChangeText={setDataText}
-            textAlignVertical="top"
-            keyboardType="default"
-            style={[
-              styles.dataInput,
-              editMode ? styles.dataInputEditable : styles.dataInputReadOnly
-            ]}
-            placeholder="Ex: 12 15.4 18.2 9 24.7"
-            placeholderTextColor="#aaa"
-          />
+          {/* FIX: Se for edição, mostra TextInput. Se for visualização, mostra ScrollView nativa */}
+          {editMode ? (
+            <TextInput
+              multiline
+              value={dataText}
+              onChangeText={setDataText}
+              textAlignVertical="top"
+              keyboardType="default"
+              showsVerticalScrollIndicator={true}
+              style={[styles.dataInput, styles.dataInputEditable]}
+              placeholder="Ex: 12 15.4 18.2 9 24.7"
+              placeholderTextColor="#aaa"
+            />
+          ) : (
+            <View style={[styles.dataInput, styles.dataInputReadOnly, { padding: 0 }]}>
+              <ScrollView 
+                nestedScrollEnabled={true} 
+                showsVerticalScrollIndicator={true}
+                contentContainerStyle={{ padding: 14 }}
+              >
+                <Text style={{ fontFamily: 'Poppins-Regular', fontSize: 13, color: '#444', lineHeight: 22 }}>
+                  {dataText || 'Nenhum valor armazenado.'}
+                </Text>
+              </ScrollView>
+            </View>
+          )}
+
           {editMode && (
             <Text style={styles.editHint}>
               ℹ️ Separe os valores por espaço, vírgula ou quebra de linha. Use ponto (.) para decimais.
@@ -244,7 +250,6 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
           )}
         </View>
 
-        {/* Ações de edição (somente MANUAL) */}
         {editMode && (
           <View style={styles.actionsGroup}>
             <TouchableOpacity
@@ -275,7 +280,6 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
           </View>
         )}
 
-        {/* Seção de exportação */}
         {!editMode && (
           <View style={styles.exportSection}>
             <View style={styles.sectionHeaderRow}>
@@ -287,7 +291,6 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
             </Text>
 
             <View style={styles.exportButtonsRow}>
-              {/* Bug 6: botão CSV funcional */}
               <TouchableOpacity
                 style={[styles.exportBtn, styles.exportBtnCSV, exportando && styles.btnDisabled]}
                 onPress={() => handleExportarDoServidor('CSV')}
@@ -299,7 +302,6 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
                 <Text style={styles.exportBtnExt}>.csv</Text>
               </TouchableOpacity>
 
-              {/* Bug 6: botão XLSX funcional */}
               <TouchableOpacity
                 style={[styles.exportBtn, styles.exportBtnXLSX, exportando && styles.btnDisabled]}
                 onPress={() => handleExportarDoServidor('XLSX')}
@@ -314,20 +316,8 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
           </View>
         )}
 
-        {/* Rodapé informativo */}
-        {!editMode && (
-          <View style={styles.footerInfo}>
-            <Feather name="info" size={13} color="#40916C" style={{ marginRight: 6 }} />
-            <Text style={styles.footerInfoText}>
-              {sourceType === 'MANUAL'
-                ? 'Toque no ícone de edição para modificar os valores deste dataset.'
-                : 'Datasets importados via arquivo não são editáveis diretamente.'}
-            </Text>
-          </View>
-        )}
-
       </ScrollView>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 

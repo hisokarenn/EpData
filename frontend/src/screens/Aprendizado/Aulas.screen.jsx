@@ -61,10 +61,6 @@ const AulasScreen = ({ navigation }) => {
         </TouchableOpacity>
 
         <Text style={styles.headerTitle}>Módulos e Aulas</Text>
-
-        <TouchableOpacity style={styles.iconButton}>
-          <Feather name="bookmark" size={20} color="#4A9F43" />
-        </TouchableOpacity>
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>

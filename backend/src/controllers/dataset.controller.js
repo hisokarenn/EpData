@@ -225,30 +225,6 @@ class DatasetController {
     }
   }
 
-  async exportArtifact(req, res, next) {
-    try {
-      const { formatType, dadosCalculados } = req.body;
-
-      if (!formatType || !dadosCalculados) {
-        return res.status(400).json({
-          error: true,
-          message: 'Parâmetros insuficientes para geração do artefato.'
-        });
-      }
-
-      const artefatoGerado = ConcreteExportCreator.processarExportacao(formatType, dadosCalculados);
-
-      return res.status(200).json({
-        success: true,
-        message: `Artefato estatístico gerado com sucesso via Factory Method.`,
-        artefato: artefatoGerado
-      });
-
-    } catch (error) {
-      return res.status(422).json({ error: true, message: error.message });
-    }
-  }
-
   async askAssistant(req, res, next) {
 
     console.log('BODY RECEBIDO:', req.body);
