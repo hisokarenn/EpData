@@ -1,0 +1,93 @@
+import { Router } from 'express';
+import multer from 'multer';
+import path from 'path';
+import DatasetController from '../controllers/dataset.controller.js';
+import ValidationMiddleware from '../middlewares/validation.middleware.js';
+import rateLimit from 'express-rate-limit';
+
+const router = Router();
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, './tmp/uploads/');
+  },
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    cb(null, `${file.fieldname}-${uniqueSuffix}${path.extname(file.originalname)}`);
+  }
+});
+
+const fileFilter = (req, file, cb) => {
+  const alloweds = ['.csv', '.xlsx'];
+  const ext = path.extname(file.originalname).toLowerCase();
+
+  if (alloweds.includes(ext)) {
+    cb(null, true);
+  } else {
+    cb(new Error('Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.'), false);
+  }
+};
+
+const upload = multer({
+  storage,
+  fileFilter,
+  limits: {
+    fileSize: 5 * 1024 * 1024
+  }
+});
+
+const assistantLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // Janela de 15 minutos
+  max: 20, // Limita cada IP a 20 perguntas por janela
+  message: {
+    error: true,
+    message: 'Segurança: Muitas requisições enviadas ao assistente. Tente novamente mais tarde.'
+  }
+});
+
+// ROTAS
+
+router.post('/manual', DatasetController.createManual);
+
+router.post('/upload', (req, res) => {
+
+  upload.single('file')(req, res, (error) => {
+
+    if (error?.code === 'LIMIT_FILE_SIZE') {
+      return res.status(400).json({
+        error: true,
+        message: 'Arquivo excede o limite de 5 MB.'
+      });
+    }
+
+    if (error) {
+      return res.status(400).json({
+        error: true,
+        message: error.message
+      });
+    }
+
+    return DatasetController.uploadFile(req, res);
+  });
+
+});
+
+router.get(
+ '/:id/ramos-folhas',
+ DatasetController.generateRamosFolhas
+);
+
+router.get('/:id/exportar', DatasetController.exportar);
+
+router.get('/:id', DatasetController.getById);
+
+router.put('/:id', DatasetController.update);
+
+router.post('/:id/calcular', ValidationMiddleware.validateCalculationParams, DatasetController.calculateStatistics);
+
+router.post('/assistente', assistantLimiter, DatasetController.askAssistant);
+
+router.get('/', DatasetController.getAll);
+
+router.delete('/:id', DatasetController.delete);
+
+export default router;

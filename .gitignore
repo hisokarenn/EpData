@@ -1,0 +1,61 @@
+# ==========================================
+# 1. ARQUIVOS GLOBAIS E DO SISTEMA OPERACIONAL
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.log
+*.pids
+*.seed
+*.pid.lock
+
+# ==========================================
+# 2. DEPENDÊNCIAS E PACOTES (Front e Back)
+# ==========================================
+node_modules/
+/jspm_packages/
+.npm
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# ==========================================
+# 3. VARIÁVEIS DE AMBIENTE (CRÍTICO - SEGURANÇA)
+# ==========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.example
+!.env.example
+
+# ==========================================
+# 4. ESPECÍFICO DO BACKEND (Node.js)
+# ==========================================
+backend/dist/
+backend/build/
+backend/out/
+backend/coverage/
+backend/.nyc_output/
+
+# ==========================================
+# 5. ESPECÍFICO DO FRONTEND (React Native / Expo)
+# ==========================================
+# Pastas geradas pelo Expo e pelo Metro Bundler
+frontend/.expo/
+frontend/.metro/
+frontend/dist/
+frontend/web-build/
+frontend/artifacts/
+
+# Builds nativos (Caso você use ou gere as pastas android/ios pelo Expo Prebuild)
+frontend/android/
+frontend/ios/
+
+# Arquivos de configuração local do Expo
+frontend/.expo-shared/
