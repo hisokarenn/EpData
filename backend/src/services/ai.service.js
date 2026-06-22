@@ -2,20 +2,15 @@ import { GoogleGenAI } from '@google/genai';
 
 class AiService {
   constructor() {
-    // Inicializa o SDK usando a chave de ambiente protegida
     this.ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-    // Usaremos o modelo flash por ser extremamente rápido e eficiente para texto
     this.modelName = 'gemini-2.5-flash';
   }
 
-
-  //Envia a dúvida do usuário para a IA injetando o contexto do dataset (RF11, RN06)
   async generateResponse(userQuestion, datasetContext = null) {
     if (!process.env.GEMINI_API_KEY) {
       throw new Error("Chave de API do Gemini não configurada no servidor.");
     }
 
-    // Engenharia de Prompt: Definindo a Persona e as Regras de Recusa Estritas (RN06)
     const systemInstruction = `
       Você é o Assistente Virtual do aplicativo EpData, um sistema voltado à educação e análise estatística.
       Seu objetivo é auxiliar estudantes e professores a entender conceitos de Probabilidade e Estatística Descritiva.
@@ -32,7 +27,6 @@ class AiService {
       8. Nunca estime frequências, classes, quartis ou percentis que não estejam presentes no contexto.
     `;
 
-    // Monta a base de dados em formato de texto para injetar na mente da IA
     let fullPrompt = "";
     if (datasetContext) {
 
@@ -67,13 +61,12 @@ class AiService {
       console.log(
         'Enviando requisição ao Gemini...'
       );
-      // Executa a chamada à API do Gemini passando as instruções de sistema isoladas
       const response = await this.ai.models.generateContent({
         model: this.modelName,
         contents: fullPrompt,
         config: {
           systemInstruction: systemInstruction,
-          temperature: 0.2 // Baixa temperatura para manter a IA focada e evitar alucinações
+          temperature: 0.2
         }
       });
 

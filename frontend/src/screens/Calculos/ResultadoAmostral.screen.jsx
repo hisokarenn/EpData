@@ -6,18 +6,12 @@ import { formatDecimal } from '../../utils/formatters.js';
 import styles from './ResultadoAmostral.styles.js';
 
 const ResultadoAmostralScreen = ({ navigation, route }) => {
-  // Captura se veio da árvore de Não Agrupados ou Agrupados
   const strategyType = route.params?.strategyType || 'NAO_AGRUPADOS';
   const isAgrupado = strategyType === 'AGRUPADOS';
-
-  // Consome os dados reais vindos do modelo através do seletor
   const { totalElementos, medidas } = useStatistics();
-
   const n = totalElementos;
   const media = medidas?.media || 0;
   const mediana = medidas?.mediana || 0;
-  
-  // Trata a moda caso o backend traga um array de modas ou uma string formatada
   const moda = Array.isArray(medidas?.moda) 
     ? medidas.moda.map(m => formatDecimal(m)).join(', ') 
     : medidas?.moda || "Amoldal";
@@ -28,7 +22,6 @@ const ResultadoAmostralScreen = ({ navigation, route }) => {
 
   return (
     <View style={styles.container}>
-      {/* Header Padronizado EpData */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Feather name="arrow-left" size={24} color="#4A9F43" />
@@ -41,7 +34,6 @@ const ResultadoAmostralScreen = ({ navigation, route }) => {
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         
-        {/* Bloco 1: Contexto e Justificativa Estatística */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Análise Amostral</Text>
@@ -62,7 +54,6 @@ const ResultadoAmostralScreen = ({ navigation, route }) => {
           </View>
         </View>
 
-        {/* Bloco 2: Medidas de Tendência Central */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Tendência Central</Text>
@@ -97,7 +88,6 @@ const ResultadoAmostralScreen = ({ navigation, route }) => {
           </View>
         </View>
 
-        {/* Bloco 3: Variabilidade Amostral (Foco no n - 1) */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Dispersão e Estimadores</Text>
@@ -130,7 +120,6 @@ const ResultadoAmostralScreen = ({ navigation, route }) => {
           </View>
         </View>
 
-        {/* Rodapé de Rigor Matemático */}
         <View style={styles.alertBox}>
           <Feather name="info" size={18} color="#40916C" />
           <Text style={styles.alertText}>

@@ -8,14 +8,10 @@ import styles from './ResultadoPopulacional.styles.js';
 const ResultadoPopulacionalScreen = ({ navigation, route }) => {
   const strategyType = route.params?.strategyType || 'NAO_AGRUPADOS';
   const isAgrupado = strategyType === 'AGRUPADOS';
-
-  // Consome os dados reais vindos do modelo populacional através do seletor
   const { totalElementos, medidas } = useStatistics();
-
   const N = totalElementos;
   const media = medidas?.media || 0;
   const mediana = medidas?.mediana || 0;
-  
   const moda = Array.isArray(medidas?.moda) 
     ? medidas.moda.map(m => formatDecimal(m)).join(', ') 
     : medidas?.moda || "Amodal";
@@ -26,7 +22,6 @@ const ResultadoPopulacionalScreen = ({ navigation, route }) => {
 
   return (
     <View style={styles.container}>
-      {/* Header Padronizado EpData */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Feather name="arrow-left" size={24} color="#4A9F43" />
@@ -39,7 +34,6 @@ const ResultadoPopulacionalScreen = ({ navigation, route }) => {
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         
-        {/* Bloco 1: Contexto e Justificativa Estatística */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Análise Populacional</Text>
@@ -60,7 +54,6 @@ const ResultadoPopulacionalScreen = ({ navigation, route }) => {
           </View>
         </View>
 
-        {/* Bloco 2: Medidas de Tendência Central */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Tendência Central</Text>
@@ -95,7 +88,6 @@ const ResultadoPopulacionalScreen = ({ navigation, route }) => {
           </View>
         </View>
 
-        {/* Bloco 3: Variabilidade Populacional (Foco no N de graus de liberdade livres) */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Dispersão e Parâmetros</Text>
@@ -128,7 +120,6 @@ const ResultadoPopulacionalScreen = ({ navigation, route }) => {
           </View>
         </View>
 
-        {/* Rodapé de Rigor Matemático */}
         <View style={styles.alertBox}>
           <Feather name="info" size={18} color="#40916C" />
           <Text style={styles.alertText}>

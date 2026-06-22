@@ -3,11 +3,9 @@ import fs from 'fs';
 import path from 'path';
 import os from 'os';
 
-// Configuração das pastas do projeto
 const PASTA_BACK = './backend';
-const PASTA_FRONT = './frontend'; // Substitua pelo nome exato da sua pasta do front (ex: './frontend')
+const PASTA_FRONT = './frontend'; 
 
-// Utilitário para colorir o terminal de forma multiplataforma
 const cores = {
   verde: (texto) => `\x1b[32m${texto}\x1b[0m`,
   vermelho: (texto) => `\x1b[31m${texto}\x1b[0m`,

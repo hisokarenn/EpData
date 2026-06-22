@@ -1,18 +1,7 @@
-// src/patterns/factory/chartExport.strategy.js
-//
-// Strategy Pattern: cada formato de exportação de gráfico (PNG/JPG/PDF) sabe
-// como transformar uma captura de tela (base64) em um arquivo final pronto
-// para salvar em disco. Espelha o mesmo padrão usado no backend
-// (export.product.js), mantendo a consistência arquitetural do projeto.
-
 import * as Print from 'expo-print';
 
-// RNF07: resolução mínima de 300 DPI. react-native-view-shot não tem opção
-// de "DPI" diretamente — a captura é controlada via width/height em pixels
-// físicos (ver chartExport.service.js), usando esta constante como alvo.
 export const MIN_DPI = 300;
 
-// Interface/Classe Base da Strategy
 export default class ChartExportStrategy {
   /**
    * @param {object} capture - { base64, width, height } resultado da captura da view
@@ -33,9 +22,6 @@ export default class ChartExportStrategy {
   }
 }
 
-// Estratégia concreta: PNG
-// A captura já é feita diretamente em PNG pelo serviço (ver chartExport.service.js),
-// então aqui só repassamos o base64 recebido.
 export class PngChartExportStrategy extends ChartExportStrategy {
   async gerar(capture) {
     return {
@@ -52,12 +38,6 @@ export class PngChartExportStrategy extends ChartExportStrategy {
   }
 }
 
-// Estratégia concreta: JPG
-// A captura já é feita diretamente em JPG pelo serviço, então aqui também
-// só repassamos o base64. Mantemos a classe separada (em vez de reaproveitar
-// a de PNG) porque cada formato é uma estratégia própria e independente —
-// isso facilita adicionar regras específicas de JPG no futuro (ex: marca d'água)
-// sem mexer no PNG.
 export class JpgChartExportStrategy extends ChartExportStrategy {
   async gerar(capture) {
     return {
@@ -74,18 +54,10 @@ export class JpgChartExportStrategy extends ChartExportStrategy {
   }
 }
 
-// Estratégia concreta: PDF
-// Monta um relatório simples em HTML (capa + imagem do gráfico + tabela de
-// frequências + medidas estatísticas) e usa expo-print para rasterizar
-// esse HTML em um PDF real, salvo localmente.
 export class PdfChartExportStrategy extends ChartExportStrategy {
   async gerar(capture, contexto = {}) {
     const html = this._montarHtml(capture, contexto);
     const resultado = await Print.printToFileAsync({ html, base64: true });
-
-    // printToFileAsync com base64:true normalmente já devolve o conteúdo
-    // pronto em resultado.base64. Como fallback (caso alguma plataforma não
-    // popule esse campo), lemos o arquivo gerado em resultado.uri diretamente.
     const base64Data = resultado.base64 || await this._lerComoBase64(resultado.uri);
 
     if (!base64Data) {
@@ -101,8 +73,6 @@ export class PdfChartExportStrategy extends ChartExportStrategy {
 
   async _lerComoBase64(uri) {
     if (!uri) return null;
-    // Import local para não obrigar o restante do app a depender de
-    // expo-file-system dentro desta strategy quando não for PDF.
     const { File } = await import('expo-file-system');
     const file = new File(uri);
     return file.base64Sync();

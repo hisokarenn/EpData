@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#76B672', // Tom de verde oficial do EpData
+    backgroundColor: '#76B672', 
   },
   greenSection: {
     flex: 3,
@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: 'Poppins-Bold',
-    fontSize: 26, // Reduzido proporcionalmente de 32 para 26 para acompanhar o padrão sutil do app
+    fontSize: 26, 
     color: '#ffffff',
     marginTop: 24,
     letterSpacing: 0.5,
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
   whiteSection: {
     flex: 2,
     backgroundColor: '#ffffff',
-    borderTopLeftRadius: 200, // Efeito oval curvado do Figma
+    borderTopLeftRadius: 200, 
     borderTopRightRadius: 200,
     alignItems: 'center',
     justifyContent: 'center',
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontFamily: 'Poppins-Bold',
     color: '#76B672',
-    fontSize: 15, // Reduzido de 18 para 15 para alinhar com os botões internos
+    fontSize: 15, 
     letterSpacing: 0.5,
   },
   buttonSair: {
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   sairText: {
     fontFamily: 'Poppins-Bold',
     color: '#8B0000',
-    fontSize: 14, // Reduzido de 16 para 14 para manter a hierarquia secundária limpa
+    fontSize: 14, 
     letterSpacing: 0.5,
   }
 });

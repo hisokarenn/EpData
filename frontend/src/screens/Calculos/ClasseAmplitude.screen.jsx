@@ -6,10 +6,7 @@ import { formatDecimal } from '../../utils/formatters.js';
 import styles from './ClasseAmplitude.styles.js';
 
 const ClasseAmplitudeScreen = ({ navigation }) => {
-  // FIX #1: Agora os dados são calculados antes de navegar (no Calculadora.screen.jsx)
-  // então aqui sempre há dados disponíveis
   const { totalElementos, medidas } = useStatistics();
-
   const n = totalElementos;
   const R = medidas?.amplitudeTotal || 0;
   const k = medidas?.numeroClasses || 0;

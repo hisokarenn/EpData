@@ -177,7 +177,6 @@ class DatasetController {
   async calculateStatistics(req, res, next) {
     try {
       const { id } = req.params;
-      // O front-end agora envia 'strategyType' (AGRUPADOS/NAO_AGRUPADOS) e 'isAmostra' (true/false)
       const { strategyType, isAmostra } = req.body;
 
       const dataset =
@@ -198,7 +197,6 @@ class DatasetController {
 
       let estrategia;
 
-      // Roteamento inteligente baseado na nova arquitetura de diretórios
       if (isAmostra) {
         estrategia = strategyType === 'AGRUPADOS'
           ? new AmostralAgrupado()
@@ -307,7 +305,6 @@ class DatasetController {
     try {
       const { id } = req.params;
 
-      // BLINDAGEM: Tenta capturar o formato de todas as fontes possíveis do HTTP
       const formatType = req.query.format || req.body.formatType || req.body.format;
 
       if (!formatType) {
@@ -316,7 +313,6 @@ class DatasetController {
 
       const arquivo = await DatasetService.exportarDataset(id, formatType);
 
-      // Injeta os headers HTTP para forçar o download limpo no aplicativo/browser
       res.setHeader('Content-Type', arquivo.mimeType);
       res.setHeader('Content-Disposition', `attachment; filename=${arquivo.nomeArquivo}`);
 

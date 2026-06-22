@@ -150,10 +150,9 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
     backgroundColor: '#ffffff',
   },
-  /* ── Estilos do Modal (Pop-up) ── */
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)', // Fundo escurecido semi-transparente
+    backgroundColor: 'rgba(0, 0, 0, 0.45)', 
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 24,
@@ -218,8 +217,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#888',
   },
-  
-  /* ── Estilos Específicos da Aba "Sobre Nós" ── */
   modalHeaderSobre: {
     alignItems: 'center',
     marginBottom: 16,

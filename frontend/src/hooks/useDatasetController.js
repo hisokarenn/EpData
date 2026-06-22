@@ -87,7 +87,6 @@ export const useDatasetController = () => {
         setDatasetAtivo(null);
         setResultadosCalculados(null);
       }
-      // CORREÇÃO BUG 7
       const historicoResponse = await DatasetApi.buscarHistorico();
       setHistoricoDatasets(historicoResponse?.datasets || historicoResponse || []);
     } catch (error) {
@@ -96,7 +95,7 @@ export const useDatasetController = () => {
     }
   };
 
-  const handleUploadArquivo = async (
+const handleUploadArquivo = async (
     fileUri,
     fileName,
     fileType,
@@ -115,39 +114,13 @@ export const useDatasetController = () => {
         type: fileType || 'application/octet-stream'
       });
 
-      /* const response = await fetch(
-         `${process.env.EXPO_PUBLIC_API_URL || 'http://192.168.1.110:3000/api'}/datasets/upload`,
-         {
-           method: 'POST',
-           body: formData
-         }
-       );
- 
-       const responseData = await response.json();*/
-
-      const url =
-        `${process.env.EXPO_PUBLIC_API_URL || 'http://192.168.1.110:3000/api'}/datasets/upload`;
-
-      console.log('URL UPLOAD:', url);
-
-      const response = await fetch(url, {
-        method: 'POST',
-        body: formData
+      const response = await axiosInstance.post('/datasets/upload', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
       });
 
-      const responseData = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          responseData?.message || 'Erro ao enviar arquivo.'
-        );
-      }
-
-      if (!response.ok) {
-        throw new Error(
-          responseData?.message || 'Erro ao enviar arquivo.'
-        );
-      }
+      const responseData = response.data;
 
       setDatasetAtivo({
         id: responseData.datasetSummary.id,
@@ -156,8 +129,7 @@ export const useDatasetController = () => {
         sourceType: 'CSV'
       });
 
-      const historicoResponse =
-        await DatasetApi.buscarHistorico();
+      const historicoResponse = await DatasetApi.buscarHistorico();
 
       setHistoricoDatasets(
         historicoResponse?.datasets ||
@@ -170,10 +142,9 @@ export const useDatasetController = () => {
     } catch (error) {
       console.error(error);
 
-      Alert.alert(
-        'Erro no Upload',
-        error.message || 'Falha ao enviar arquivo.'
-      );
+      const mensagemErro = error.response?.data?.message || error.message || 'Falha ao enviar arquivo.';
+
+      Alert.alert('Erro no Upload', mensagemErro);
     } finally {
       setLoading(false);
     }

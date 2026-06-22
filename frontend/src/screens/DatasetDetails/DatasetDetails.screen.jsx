@@ -216,7 +216,6 @@ const DatasetDetailsScreen = ({ navigation, route }) => {
             )}
           </View>
 
-          {/* FIX: Se for edição, mostra TextInput. Se for visualização, mostra ScrollView nativa */}
           {editMode ? (
             <TextInput
               multiline

@@ -11,7 +11,6 @@ export const DatasetProvider = ({ children }) => {
 
   useEffect(() => {
     DatasetApi.buscarHistorico()
-      // CORREÇÃO BUG 7: backend retorna { success, datasets: [...] }
       .then(dados => setHistoricoDatasets(dados?.datasets || dados || []))
       .catch(err => console.error("Erro ao carregar histórico inicial:", err));
   }, []);

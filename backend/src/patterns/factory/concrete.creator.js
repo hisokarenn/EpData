@@ -3,7 +3,7 @@ import HistogramaProduct from './histograma.product.js';
 import RelatorioPdfProduct from './relatorio-pdf.product.js';
 
 class ConcreteExportCreator extends ExportCreator {
-  // CORREÇÃO BUG 6: suporta todos os formatos que o frontend envia (PNG, JPG, PDF)
+
   criarExport(formatType) {
     switch (formatType.toUpperCase()) {
       case 'PNG':

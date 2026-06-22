@@ -55,7 +55,7 @@ const AppTabs = () => {
 
       <Tab.Screen
         name="AssistenteTab"
-        component={ChatbotScreen}  // CORREÇÃO: usa ChatbotScreen real, não dummy
+        component={ChatbotScreen} 
         options={{
           tabBarLabel: 'Assistente',
           tabBarIcon: ({ color, size }) => (

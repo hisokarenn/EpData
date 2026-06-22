@@ -14,11 +14,7 @@ const IngestaoManualScreen = ({ navigation }) => {
   const [dataText, setDataText] = useState('');
   const [datasetName, setDatasetName] = useState('');
   const { datasetAtivo, loading, handleIngestaoManual, handleRemoverDataset } = useDatasetController();
-
-  // Dataset manual próprio desta tela já salvo
   const isManualDataset = datasetAtivo?.sourceType === 'MANUAL';
-
-  // Existe arquivo CSV/XLSX ativo — bloqueia esta tela
   const hasArquivoAtivo =
     datasetAtivo?.sourceType === 'CSV' || datasetAtivo?.sourceType === 'XLSX';
 
@@ -88,14 +84,12 @@ const IngestaoManualScreen = ({ navigation }) => {
         <View style={{ width: 40 }} />
       </View>
 
-      {/* FIX: nestedScrollEnabled permite que o scroll do TextInput funcione dentro do ScrollView no Android */}
       <ScrollView 
         contentContainerStyle={styles.scrollContent} 
         showsVerticalScrollIndicator={false}
         nestedScrollEnabled={true} 
       >
 
-        {/* Aviso quando há arquivo CSV/XLSX ativo */}
         {hasArquivoAtivo && (
           <View style={{
             backgroundColor: '#FFF8E1',
@@ -117,14 +111,13 @@ const IngestaoManualScreen = ({ navigation }) => {
           </View>
         )}
 
-        {/* Campo de nome — Sempre visível, fica cinza/bloqueado se houver dataset */}
         <View style={{ marginBottom: 16 }}>
           <Text style={[styles.inputLabel, { marginBottom: 6 }]}>Nome do dataset (opcional):</Text>
           <TextInput
             style={[
               styles.textArea, 
               { height: 48, paddingVertical: 12 },
-              (isManualDataset || hasArquivoAtivo) && styles.textAreaDisabled // Aplica o fundo cinza
+              (isManualDataset || hasArquivoAtivo) && styles.textAreaDisabled 
             ]}
             placeholder={
               (isManualDataset || hasArquivoAtivo) 
@@ -139,7 +132,6 @@ const IngestaoManualScreen = ({ navigation }) => {
           />
         </View>
 
-        {/* Área de texto com os valores */}
         <View style={styles.inputContainer}>
           <Text style={styles.inputLabel}>
             {hasArquivoAtivo
@@ -155,8 +147,8 @@ const IngestaoManualScreen = ({ navigation }) => {
             ]}
             multiline
             numberOfLines={10}
-            showsVerticalScrollIndicator={true} // FIX: Exibe a barra de rolagem visualmente
-            scrollEnabled={true} // FIX: Força a habilidade de rolar no componente
+            showsVerticalScrollIndicator={true} 
+            scrollEnabled={true} 
             placeholder={
               hasArquivoAtivo
                 ? 'Ação Bloqueada.'
@@ -173,7 +165,6 @@ const IngestaoManualScreen = ({ navigation }) => {
           />
         </View>
 
-        {/* Estado: nenhum dataset ativo — mostra botão salvar */}
         {!isManualDataset && (
           <TouchableOpacity
             style={[styles.buttonSalvar, hasArquivoAtivo && { backgroundColor: '#cccccc' }]}
@@ -194,7 +185,6 @@ const IngestaoManualScreen = ({ navigation }) => {
           </TouchableOpacity>
         )}
 
-        {/* Estado: dataset manual ativo — mostra card + botão remover na parte inferior */}
         {isManualDataset && (
           <>
             <TouchableOpacity

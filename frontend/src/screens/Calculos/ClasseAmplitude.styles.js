@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: '#333333',
     textAlign: 'center',
-    marginRight: 40, // Compensa o botão de voltar para centralizar
+    marginRight: 40, 
   },
   scrollContent: {
     paddingHorizontal: 24,

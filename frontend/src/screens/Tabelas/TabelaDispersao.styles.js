@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   },
   tableHeaderRow: {
     flexDirection: 'row',
-    backgroundColor: '#1B4332', // Diferenciação visual para dispersão
+    backgroundColor: '#1B4332', 
     borderRadius: 8,
     paddingVertical: 12,
   },
