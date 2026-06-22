@@ -7,8 +7,6 @@ import styles from './TabelaDistribuicao.styles.js';
 
 const TabelaDistribuicaoScreen = ({ navigation }) => {
   const { tabelaFrequencias, totalElementos } = useStatistics();
-
-  // Sumarização dinâmica total do fr % (deve aproximar ou fechar em 100%)
   const totalFr = tabelaFrequencias.reduce((acc, curr) => acc + (curr.fr || 0), 0);
 
   return (

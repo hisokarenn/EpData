@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-
 import { useDatasetController } from '../../hooks/useDatasetController.js';
 import { getRamosFolhas } from '../../services/dataset.service.js';
-
 import styles from './RamosEFolhas.styles.js';
-
 
 const RamosEFolhasScreen = ({ navigation }) => {
 

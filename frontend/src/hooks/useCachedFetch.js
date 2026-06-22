@@ -24,6 +24,5 @@ export const useCachedFetch = (url) => {
     fetchData();
   }, [fetchData]);
 
-  // Retorna os dados, o estado de carregamento e uma função para recarregar (refetch)
   return { data, loading, error, refetch: fetchData };
 };

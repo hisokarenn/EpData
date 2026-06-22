@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     flex: 1,
     fontFamily: 'Poppins-Bold',
-    fontSize: 18, // Mantido em 18 (Padrão de Header unificado)
+    fontSize: 18, 
     color: '#333333',
   },
   headerIcons: {
@@ -35,10 +35,10 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 24,
     paddingTop: 20,
-    paddingBottom: 100, // Evita que a barra inferior cubra os últimos botões
+    paddingBottom: 100, 
   },
   activeDatasetCard: {
-    backgroundColor: '#D8F3DC', // Verde bem claro do Figma
+    backgroundColor: '#D8F3DC', 
     borderRadius: 16,
     padding: 18,
     borderWidth: 1,
@@ -47,19 +47,19 @@ const styles = StyleSheet.create({
   },
   datasetLabel: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 11, // Reduzido de 13 para 11
+    fontSize: 11, 
     color: '#40916C',
     marginBottom: 6,
   },
   datasetName: {
     fontFamily: 'Poppins-Bold',
-    fontSize: 14, // Reduzido de 16 para 14
+    fontSize: 14, 
     color: '#1B4332',
     marginBottom: 4,
   },
   datasetMeta: {
     fontFamily: 'Poppins-Regular',
-    fontSize: 11, // Reduzido de 12 para 11
+    fontSize: 11, 
     color: '#52B788',
   },
   rowToggle: {
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
   toggleText: {
     fontFamily: 'Poppins-Bold',
-    fontSize: 14, // Reduzido de 15 para 14
+    fontSize: 14, 
     color: '#333333',
   },
   inputAmostra: {
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingHorizontal: 16,
     paddingVertical: 12,
-    fontSize: 13, // Reduzido de 14 para 13
+    fontSize: 13, 
     backgroundColor: '#fafafa',
     color: '#333333',
     marginBottom: 24,
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontFamily: 'Poppins-Bold',
-    fontSize: 14, // Reduzido de 15 para 14
+    fontSize: 14, 
     color: '#333333',
     marginRight: 12,
   },
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#D4A373', // Outline bronze/bege
+    borderColor: '#D4A373', 
     borderRadius: 14,
     paddingVertical: 18,
     paddingHorizontal: 20,
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#76B672', // Outline verde das tabelas
+    borderColor: '#76B672', 
     borderRadius: 14,
     paddingVertical: 18,
     paddingHorizontal: 20,
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#A8DADC', // Outline azul dos gráficos
+    borderColor: '#A8DADC', 
     borderRadius: 14,
     paddingVertical: 18,
     paddingHorizontal: 20,
@@ -142,17 +142,17 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 14, // Reduzido de 15 para 14
+    fontSize: 14,
     color: '#4A4A4A',
   },
   title: {
-    fontFamily: 'Poppins-Bold', // Para títulos bem destacados
-    fontSize: 20, // Reduzido de 24 para 20
+    fontFamily: 'Poppins-Bold', 
+    fontSize: 20, 
     color: '#ffffff',
   },
   textRegular: {
-    fontFamily: 'Poppins-Regular', // Para textos comuns e descrições
-    fontSize: 13, // Reduzido de 14 para 13
+    fontFamily: 'Poppins-Regular', 
+    fontSize: 13, 
   }
 });
 

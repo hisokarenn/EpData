@@ -8,7 +8,6 @@ export const useStatistics = () => {
     throw new Error('useStatistics deve ser usado dentro de um DatasetProvider');
   }
 
-  // CORREÇÃO BUG 3: era 'resultadosCalculated' (typo), correto é 'resultadosCalculados'
   const { resultadosCalculados, datasetAtivo } = context;
 
   const getTabelaFrequencias = () => {
@@ -39,6 +38,6 @@ export const useStatistics = () => {
     tabelaFrequencias: getTabelaFrequencias(),
     medidas: getMedidasDescritivas(),
     ramosEFolhas: getDiagramaRamosFolhas(),
-    resultadosCalculados // expõe o objeto completo também
+    resultadosCalculados
   };
 };

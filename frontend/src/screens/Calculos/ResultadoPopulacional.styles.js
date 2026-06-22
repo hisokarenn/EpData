@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   formulaCard: {
-    backgroundColor: '#D4A373', // Tom bronze/bege das opções
+    backgroundColor: '#D4A373',
     borderRadius: 16,
     padding: 18,
     alignItems: 'center',
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   formulaCardDarkGreen: {
-    backgroundColor: '#1B4332', // Tom verde escuro focado
+    backgroundColor: '#1B4332', 
     borderRadius: 16,
     padding: 18,
     alignItems: 'center',
@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
   },
   resultCard: {
     flex: 0.48,
-    backgroundColor: '#FAF7F0', // Creme suave
+    backgroundColor: '#FAF7F0', 
     borderRadius: 14,
     padding: 14,
     borderWidth: 1,
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   },
   resultCardGreen: {
     flex: 0.48,
-    backgroundColor: '#D8F3DC', // Verde claro
+    backgroundColor: '#D8F3DC',
     borderRadius: 14,
     padding: 14,
     borderWidth: 1,

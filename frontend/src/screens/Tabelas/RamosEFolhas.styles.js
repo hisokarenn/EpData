@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E0E0E0',
   },
   diagramWrapper: {
-    backgroundColor: '#FAF7F0', // Tom creme sutil do EpData
+    backgroundColor: '#FAF7F0', 
     borderRadius: 16,
     borderWidth: 1,
     borderColor: '#E8C581',
@@ -91,12 +91,12 @@ const styles = StyleSheet.create({
   ramoValue: {
     fontFamily: 'Poppins-Bold',
     fontSize: 18,
-    color: '#1B4332', // Contraste forte no Ramo
+    color: '#1B4332', 
   },
   verticalDivider: {
     width: 2,
     height: 32,
-    backgroundColor: '#76B672', // Traço vertical clássico do diagrama
+    backgroundColor: '#76B672',
   },
   folhasContainer: {
     flex: 1,
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Regular',
     fontSize: 16,
     color: '#555555',
-    letterSpacing: 1, // Reforça o distanciamento uniforme entre os números
+    letterSpacing: 1, 
   },
   explanationBox: {
     backgroundColor: '#F8F9FA',

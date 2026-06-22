@@ -9,8 +9,6 @@ const LIMITE_TAMANHO_MB = 5;
 
 const IngestaoCSVScreen = ({ navigation }) => {
   const { datasetAtivo, loading, handleUploadArquivo, handleRemoverDataset } = useDatasetController();
-
-  // Bug 3: tela CSV só reage a datasets do tipo CSV/XLSX – ignora MANUAL completamente
   const isManualDataset = datasetAtivo?.sourceType === 'MANUAL';
   const isImportedDataset =
     datasetAtivo?.sourceType === 'CSV' ||
@@ -104,7 +102,6 @@ const IngestaoCSVScreen = ({ navigation }) => {
     return `${datasetAtivo.linhas} linhas encontradas`;
   };
 
-  // Bug 3: uploadBox desabilitado somente se há dataset CSV/XLSX ativo OU manual ativo
   const uploadBloqueado = isImportedDataset || isManualDataset;
 
   return (
@@ -119,7 +116,6 @@ const IngestaoCSVScreen = ({ navigation }) => {
 
       <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 60 }} showsVerticalScrollIndicator={false}>
 
-        {/* Bug 3: box de upload só desabilitado por dataset CSV ativo, não manual */}
         <TouchableOpacity
           style={[styles.uploadBox, uploadBloqueado && styles.uploadBoxDisabled]}
           onPress={handlePickDocument}
@@ -146,7 +142,6 @@ const IngestaoCSVScreen = ({ navigation }) => {
           </Text>
         </TouchableOpacity>
 
-        {/* Bug 3: card de dataset ativo só aparece quando sourceType é CSV ou XLSX */}
         {isImportedDataset && (
           <View style={styles.activeDatasetCard}>
             <View style={styles.fileIconWrapper}>
@@ -167,7 +162,6 @@ const IngestaoCSVScreen = ({ navigation }) => {
           </View>
         )}
 
-        {/* Aviso se manual ativo */}
         {isManualDataset && (
           <View style={{ backgroundColor: '#FFF8E1', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#FFD54F', marginTop: 8 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>

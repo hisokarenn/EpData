@@ -41,7 +41,6 @@ const CalculadoraScreen = ({ navigation }) => {
     }
   };
 
-  // Verifica se tem dataset antes de qualquer ação
   const checkDatasetOrAlert = (callback) => {
     if (!datasetAtivo) {
       setShowNoDatasetModal(true);
@@ -61,13 +60,11 @@ const CalculadoraScreen = ({ navigation }) => {
     }, isAmostra);
   };
 
-  // FIX #1: ClasseAmplitude agora calcula antes de navegar se necessário
   const handleClasseAmplitude = () => {
     if (!datasetAtivo) {
       setShowNoDatasetModal(true);
       return;
     }
-    // Se não há resultados, executa cálculo NAO_AGRUPADOS primeiro para popular os dados
     if (!resultadosCalculados) {
       handleExecutarCalculos('NAO_AGRUPADOS', () => {
         navigation.navigate('ClasseAmplitude');
@@ -100,7 +97,6 @@ const CalculadoraScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      {/* FIX #11: Removido ícones de lupa e perfil do header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.navigate('MainApp', { screen: 'HomeTab' })}>
           <Feather name="arrow-left" size={24} color="#4A9F43" />
@@ -111,7 +107,6 @@ const CalculadoraScreen = ({ navigation }) => {
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
 
-        {/* FIX #6: Card branco sem dataset, verde com dataset */}
         <View style={[
           styles.activeDatasetCard,
           !datasetAtivo && { backgroundColor: '#ffffff', borderColor: '#cccccc' }
@@ -162,7 +157,6 @@ const CalculadoraScreen = ({ navigation }) => {
             <View style={styles.sectionLine} />
           </View>
 
-          {/* FIX #1: ClasseAmplitude agora carrega dados automaticamente */}
           <TouchableOpacity
             style={[styles.buttonOption, { borderColor: '#4A9F43', backgroundColor: '#F4FAF3', marginBottom: 16 }]}
             onPress={handleClasseAmplitude}
@@ -173,8 +167,7 @@ const CalculadoraScreen = ({ navigation }) => {
             </Text>
             {loading ? <ActivityIndicator size="small" color="#4A9F43" /> : <Feather name="layers" size={18} color="#4A9F43" />}
           </TouchableOpacity>
-
-          {/* FIX #8: Botão principal não fica amarelo, apenas o submenu fica destacado */}
+          
           <TouchableOpacity
             style={[styles.buttonOption]}
             onPress={() => {
@@ -220,7 +213,6 @@ const CalculadoraScreen = ({ navigation }) => {
           )}
         </View>
 
-        {/* FIX #2: Tabelas só disponíveis após cálculos */}
         <View style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Tabelas</Text>
@@ -295,7 +287,6 @@ const CalculadoraScreen = ({ navigation }) => {
 
       </ScrollView>
 
-      {/* FIX #4: Modal quando não há dataset */}
       <Modal
         visible={showNoDatasetModal}
         transparent

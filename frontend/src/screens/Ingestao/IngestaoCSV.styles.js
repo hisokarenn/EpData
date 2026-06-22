@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   },
   activeDatasetCard: {
     width: '100%',
-    backgroundColor: '#D8F3DC', // Verde claro oficial do EpData
+    backgroundColor: '#D8F3DC', 
     borderRadius: 16,
     padding: 16,
     borderWidth: 1,

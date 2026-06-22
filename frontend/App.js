@@ -4,7 +4,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppRoutes from './src/routes/app.routes.jsx';
 import { DatasetProvider } from './src/context/DatasetContext.jsx'; 
 
-// Importações necessárias para a fonte Poppins
 import { 
   useFonts, 
   Poppins_400Regular, 
@@ -13,7 +12,6 @@ import {
 } from '@expo-google-fonts/poppins';
 import * as SplashScreen from 'expo-splash-screen';
 
-// Mantém a tela de splash nativa visível enquanto as fontes carregam
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
@@ -23,7 +21,6 @@ export default function App() {
     'Poppins-Bold': Poppins_700Bold,
   });
 
-  // Aguarda as fontes carregarem completamente
   React.useEffect(() => {
     if (fontsLoaded) {
       SplashScreen.hideAsync();

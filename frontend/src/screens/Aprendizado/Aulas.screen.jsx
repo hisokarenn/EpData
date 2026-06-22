@@ -2,13 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Linking } from 'react-native';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useCachedFetch } from '../../hooks/useCachedFetch.js'; // Importa o otimizador do MVC
+import { useCachedFetch } from '../../hooks/useCachedFetch.js'; 
 import styles from './Aulas.styles.js';
 
 const AulasScreen = ({ navigation }) => {
-  // Consome dinamicamente os dados reais da API do backend
   const { data: modulos, loading, error } = useCachedFetch('/aprendizado/aulas');
-
   const [aulaSelecionada, setAulaSelecionada] = useState(null);
 
   useEffect(() => {

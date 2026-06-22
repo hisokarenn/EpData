@@ -7,16 +7,15 @@ import styles from './Home.styles.js';
 const HomeScreen = ({ navigation }) => {
   const { datasetAtivo } = useDatasetController();
   const [modalVisible, setModalVisible] = useState(false);
-  const [modalType, setModalType] = useState('menu'); // Pode ser 'menu' ou 'sobre'
+  const [modalType, setModalType] = useState('menu'); 
 
   const handleOpenMenu = () => {
-    setModalType('menu'); // Garante que abra na tela de opções
+    setModalType('menu'); 
     setModalVisible(true);
   };
 
   return (
     <View style={styles.container}>
-      {/* FIX #9: ícone de menu à esquerda antes do nome */}
       <View style={styles.header}>
         <TouchableOpacity
           activeOpacity={0.6}
@@ -31,7 +30,6 @@ const HomeScreen = ({ navigation }) => {
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
 
-        {/* FIX #6: Card branco sem dataset, verde com dataset */}
         <View style={[
           styles.alertCard,
           datasetAtivo && { backgroundColor: '#D8F3DC', borderColor: '#76B672' }
@@ -137,7 +135,6 @@ const HomeScreen = ({ navigation }) => {
         </View>
       </ScrollView>
 
-      {/* Pop-up Personalizado (Modal) */}
       <Modal
         animationType="fade"
         transparent={true}
@@ -148,7 +145,6 @@ const HomeScreen = ({ navigation }) => {
           <View style={styles.modalContent}>
 
             {modalType === 'menu' ? (
-              /* --- CONTEÚDO DO MENU --- */
               <>
                 <Text style={styles.modalTitle}>EpData</Text>
                 <Text style={styles.modalSubtitle}>Escolha uma das opções abaixo:</Text>
@@ -179,7 +175,6 @@ const HomeScreen = ({ navigation }) => {
                 </TouchableOpacity>
               </>
             ) : (
-              /* --- CONTEÚDO DO SOBRE NÓS --- */
               <>
                 <View style={styles.modalHeaderSobre}>
                   <View style={styles.modalIconBgLarge}>

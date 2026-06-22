@@ -1,10 +1,5 @@
 import EstatisticaStrategy from '../estatistica.strategy.js';
 
-/**
- * Estratégia: Dados Amostrais Agrupados em Classes
- * Recebe a matrix crua do banco (N linhas x 1 coluna com valores numéricos),
- * aplica Sturges para montar as classes e calcula com divisor (n-1) de Bessel.
- */
 class AmostralAgrupado extends EstatisticaStrategy {
   executar(matrixDados) {
     // 1. Achatar a matrix em vetor de valores brutos

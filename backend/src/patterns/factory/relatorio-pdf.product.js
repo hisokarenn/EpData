@@ -6,7 +6,6 @@ class RelatorioPdfProduct extends ExportProduct {
     const nomeDataset = dadosCalculados?.nomeDataset || 'EpData';
     const matrizFrequencias = dadosCalculados?.matrizFrequencias || [];
 
-    // Gera relatório como CSV estruturado (exportação funcional sem dependência de lib PDF)
     const dataAtual = new Date().toLocaleString('pt-BR');
     let csvContent = `Relatório Estatístico EpData\n`;
     csvContent += `Dataset:,${nomeDataset}\n`;

@@ -14,18 +14,16 @@ class DatabaseSingleton {
     DatabaseSingleton.instance = this;
   }
 
-  // Retorna estritamente a conexão ativa do banco de dados
   async getInstance() {
     if (!this.db) {
       await this.init();
     }
-    return this.db; // Retorna a conexão aberta do SQLite direto!
+    return this.db; 
   }
 
-  // Inicializa a conexão física de forma segura contra concorrência
   async init() {
     if (this.db) return this.db;
-    if (this.isInitializing) return; // Evita múltiplas chamadas simultâneas no boot
+    if (this.isInitializing) return; 
 
     this.isInitializing = true;
 

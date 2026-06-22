@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     flex: 1,
     fontFamily: 'Poppins-Bold',
-    fontSize: 18, // Tamanho padrão estabelecido para títulos de topo
+    fontSize: 18, 
     color: '#333333',
   },
   iconButton: {
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
   },
   videoCard: {
     width: '100%',
-    backgroundColor: '#1B4332', // Tom verde escuro fechado para focar no conteúdo
+    backgroundColor: '#1B4332',
     borderRadius: 16,
     padding: 24,
     alignItems: 'center',
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   },
   aulaItemWatched: {
     borderColor: '#76B672',
-    backgroundColor: '#F4FBF4', // Fundo sutilmente esverdeado para indicar progresso concluído
+    backgroundColor: '#F4FBF4', 
   },
   aulaInfo: {
     flexDirection: 'row',
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   },
   aulaTitle: {
     fontFamily: 'Poppins-SemiBold',
-    fontSize: 14, // Fonte estável padrão para sub-itens
+    fontSize: 14, 
     color: '#444444',
     lineHeight: 18,
   },

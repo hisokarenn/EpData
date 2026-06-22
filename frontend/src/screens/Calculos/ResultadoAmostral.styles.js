@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   formulaCard: {
-    backgroundColor: '#D4A373', // Tom bronze/bege característico de EpData
+    backgroundColor: '#D4A373', 
     borderRadius: 16,
     padding: 18,
     alignItems: 'center',
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   formulaCardDarkGreen: {
-    backgroundColor: '#1B4332', // Identidade verde profunda para dispersão
+    backgroundColor: '#1B4332', 
     borderRadius: 16,
     padding: 18,
     alignItems: 'center',

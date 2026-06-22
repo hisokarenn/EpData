@@ -12,7 +12,6 @@ class HistogramaProduct extends ExportProduct {
     const nomeDataset = dadosCalculados?.nomeDataset || 'Dataset';
     const graficoSelecionado = dadosCalculados?.graficoSelecionado || 'HISTOGRAMA';
 
-    // Gera um CSV com os dados do gráfico (histograma ou ogiva) como exportação real
     let csvContent = '';
     if (graficoSelecionado === 'HISTOGRAMA') {
       csvContent = 'Classe,Limite_Inferior,Limite_Superior,Frequencia_Absoluta,Frequencia_Relativa,Frequencia_Acumulada\n';
@@ -26,7 +25,6 @@ class HistogramaProduct extends ExportProduct {
       });
     }
 
-    // Converte CSV para base64
     const base64Data = Buffer.from(csvContent, 'utf-8').toString('base64');
 
     return {

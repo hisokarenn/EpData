@@ -64,7 +64,6 @@ class DatasetApi {
     return response.data;
   }
 
-  // Exporta artefato via Factory Method (POST /api/datasets/exportar)
   async exportarArtefato(formatType, dadosCalculados) {
     const response = await axiosInstance.post('/datasets/exportar', { formatType, dadosCalculados });
     return response.data;

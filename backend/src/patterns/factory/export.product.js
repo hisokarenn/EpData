@@ -13,7 +13,6 @@ export default class ExportProduct {
   }
 }
 
-// Produto Concreto 1: CSV
 export class CsvExportProduct extends ExportProduct {
   async format(values) {
     return values.join('\n');
@@ -26,7 +25,6 @@ export class CsvExportProduct extends ExportProduct {
   }
 }
 
-// Produto Concreto 2: XLSX
 export class XlsxExportProduct extends ExportProduct {
   async format(values) {
     const workbook = new ExcelJS.Workbook();
@@ -40,7 +38,6 @@ export class XlsxExportProduct extends ExportProduct {
       worksheet.addRow({ valor });
     });
 
-    // writeBuffer() retorna um Buffer/ArrayBuffer com o .xlsx completo e válido
     const buffer = await workbook.xlsx.writeBuffer();
     return Buffer.from(buffer);
   }

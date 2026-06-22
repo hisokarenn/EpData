@@ -7,9 +7,6 @@ import styles from './TabelaDispersao.styles.js';
 
 const TabelaDispersaoScreen = ({ navigation }) => {
   const { tabelaFrequencias, totalElementos } = useStatistics();
-
-  // Calcula os somatórios dinamicamente baseado nos dados que vieram do backend
-  // xi = ponto médio da classe -> (LI + LS) / 2
   const totalXiFi = tabelaFrequencias.reduce((acc, curr) => acc + ((curr.xi || 0) * (curr.fi || 0)), 0);
   const totalXi2Fi = tabelaFrequencias.reduce((acc, curr) => acc + ((curr.xi2 || 0) * (curr.fi || 0)), 0);
 

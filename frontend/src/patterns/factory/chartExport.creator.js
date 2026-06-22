@@ -1,9 +1,3 @@
-// src/patterns/factory/chartExport.creator.js
-//
-// Factory Method: escolhe a Strategy concreta certa (PNG/JPG/PDF) dado o
-// formato solicitado, espelhando o mesmo padrão do ExportCreator do backend
-// (src/patterns/factory/export.creator.js).
-
 import {
   PngChartExportStrategy,
   JpgChartExportStrategy,
@@ -11,9 +5,6 @@ import {
 } from './chartExport.strategy.js';
 
 export default class ChartExportCreator {
-  /**
-   * Factory Method Clássico
-   */
   factoryMethod(formatType) {
     switch (formatType.toUpperCase()) {
       case 'PNG':

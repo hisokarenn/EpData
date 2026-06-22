@@ -3,7 +3,6 @@ import EstatisticaStrategy from '../estatistica.strategy.js';
 class RamosFolhasStrategy extends EstatisticaStrategy {
 
     executar(dados) {
-
         const valoresOriginais = dados
             .flatMap(linha => linha)
             .map(Number)
@@ -11,9 +10,6 @@ class RamosFolhasStrategy extends EstatisticaStrategy {
 
 
         const totalElementos = valoresOriginais.length;
-
-
-        // LIMITAÇÃO VISUAL DO DIAGRAMA
         const limiteVisualizacao = 20;
 
 
@@ -22,36 +18,24 @@ class RamosFolhasStrategy extends EstatisticaStrategy {
             .sort((a, b) => a - b);
 
         console.log("TOTAL DATASET:", totalElementos);
-
         console.log(
             "VALORES USADOS NO DIAGRAMA:",
             valores
         );
-
         const ramosFolhas = {};
-
-
         valores.forEach(valor => {
-
             const texto = valor.toString();
-
             let ramo;
             let folha;
-
 
             if (texto.includes(".")) {
 
                 const partes = texto.split(".");
-
                 ramo = Number(partes[0]);
-
-                // primeira casa decimal
                 folha = Number(partes[1][0]);
 
 
             } else {
-
-
                 if (texto.length === 1) {
 
                     ramo = 0;
@@ -67,22 +51,11 @@ class RamosFolhasStrategy extends EstatisticaStrategy {
 
             }
 
-
-
             if (!ramosFolhas[ramo]) {
-
                 ramosFolhas[ramo] = [];
-
             }
-
-
             ramosFolhas[ramo].push(folha);
-
-
         });
-
-
-
         return {
 
             diagramaRamosFolhas:
@@ -108,15 +81,9 @@ class RamosFolhasStrategy extends EstatisticaStrategy {
 
                 amostra:
                     totalElementos > limiteVisualizacao
-
             }
-
         };
-
-
     }
-
 }
-
 
 export default RamosFolhasStrategy;

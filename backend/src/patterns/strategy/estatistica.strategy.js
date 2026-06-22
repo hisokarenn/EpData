@@ -1,6 +1,3 @@
-/**
- * Interface/Classe Abstrata para as Estratégias de Cálculo Estatístico (RNF04)
- */
 class EstatisticaStrategy {
   /**
    * Método obrigatório que todas as estratégias devem implementar

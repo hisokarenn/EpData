@@ -6,8 +6,6 @@ import ValidationMiddleware from '../middlewares/validation.middleware.js';
 import rateLimit from 'express-rate-limit';
 
 const router = Router();
-
-// Configuração do armazenamento temporário para suportar grandes volumes (RNF02)
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, './tmp/uploads/');
@@ -18,7 +16,6 @@ const storage = multer.diskStorage({
   }
 });
 
-// Filtro estrito para formatos aceitos (RN01)
 const fileFilter = (req, file, cb) => {
   const alloweds = ['.csv', '.xlsx'];
   const ext = path.extname(file.originalname).toLowerCase();
@@ -92,7 +89,5 @@ router.post('/assistente', assistantLimiter, DatasetController.askAssistant);
 router.get('/', DatasetController.getAll);
 
 router.delete('/:id', DatasetController.delete);
-
-
 
 export default router;

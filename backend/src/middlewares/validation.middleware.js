@@ -1,10 +1,8 @@
 //Middleware para validação prévia de requisições do EpData (RN02)
 class ValidationMiddleware {
-//Valida o corpo da requisição para o cálculo estatístico
-// Localize o método validateCalculationParams e altere para:
   validateCalculationParams(req, res, next) {
     const { strategyType } = req.body;
-    const allowedStrategies = ['NAO_AGRUPADOS', 'AGRUPADOS']; // Chaves limpas e oficiais
+    const allowedStrategies = ['NAO_AGRUPADOS', 'AGRUPADOS']; 
 
     if (!strategyType) {
       return res.status(400).json({
@@ -22,7 +20,6 @@ class ValidationMiddleware {
     next();
   }
 
-  //Valida os parâmetros do Factory Method de exportação
   validateExportParams(req, res, next) {
     const { formatType, dadosCalculados } = req.body;
 
