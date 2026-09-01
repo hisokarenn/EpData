@@ -1,4 +1,4 @@
-import { exec, spawn } from 'child_process';
+import { spawn, execSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
@@ -11,6 +11,7 @@ const cores = {
   vermelho: (texto) => `\x1b[31m${texto}\x1b[0m`,
   amarelo: (texto) => `\x1b[33m${texto}\x1b[0m`,
   azul: (texto) => `\x1b[34m${texto}\x1b[0m`,
+  ciano: (texto) => `\x1b[36m${texto}\x1b[0m`,
 };
 
 console.log(cores.azul('=================================================='));
@@ -18,86 +19,108 @@ console.log(cores.azul('       EpData - Inicializador Universal MVC       '));
 console.log(cores.azul('==================================================\n'));
 
 // =====================================================================
-// 1. VERIFICAÇÃO DE DEPENDÊNCIAS (node_modules)
+// FUNÇÕES AUXILIARES
 // =====================================================================
-console.log(cores.amarelo('[1/3] Verificando integridade das pastas...'));
 
-if (!fs.existsSync(PASTA_BACK)) {
-  console.log(cores.vermelho(`❌ ERRO: A pasta do back-end ('${PASTA_BACK}') não foi encontrada.`));
-  process.exit(1);
-}
-
-if (!fs.existsSync(PASTA_FRONT)) {
-  // Tenta buscar com a grafia padrão minúscula caso mude
-  const pastaFrontReal = fs.existsSync('./frontend') ? './frontend' : './frontend';
-  if (!fs.existsSync(pastaFrontReal)) {
-    console.log(cores.vermelho(`❌ ERRO: A pasta do front-end não foi encontrada.`));
-    process.exit(1);
+// Descobre o IP local da máquina na rede Wi-Fi/Cabo
+function obterIPLocal() {
+  const interfaces = os.networkInterfaces();
+  for (const nomeInterface of Object.keys(interfaces)) {
+    for (const iface of interfaces[nomeInterface]) {
+      // Ignora IPs internos (localhost) e pega apenas IPv4
+      if (iface.family === 'IPv4' && !iface.internal) {
+        return iface.address;
+      }
+    }
   }
+  return '10.0.2.2'; // Fallback para o IP do Emulador Android caso não ache rede
 }
-
-// Checa node_modules do Back
-if (!fs.existsSync(path.join(PASTA_BACK, 'node_modules'))) {
-  console.log(cores.vermelho('❌ ERRO: As dependências do BACK-END não estão instaladas.'));
-  console.log(cores.amarelo(`💡 RESOLUÇÃO: Execute 'cd ${PASTA_BACK} && npm install' primeiro.\n`));
-  process.exit(1);
-}
-
-// Checa node_modules do Front
-const caminhoFrontModules = fs.existsSync('./frontend') ? './frontend/node_modules' : './frontend/node_modules';
-if (!fs.existsSync(caminhoFrontModules)) {
-  console.log(cores.vermelho('❌ ERRO: As dependências do FRONT-END não estão instaladas.'));
-  console.log(cores.amarelo("💡 RESOLUÇÃO: Execute 'cd frontend && npm install' primeiro.\n"));
-  process.exit(1);
-}
-
-console.log(cores.verde('✔ Pastas e dependências validadas com sucesso.'));
-
 // =====================================================================
-// 2. INICIALIZAÇÃO DO BACK-END (Node.js API)
+// 1. VERIFICAÇÃO E INSTALAÇÃO DE DEPENDÊNCIAS
 // =====================================================================
-console.log(cores.amarelo('\n[2/3] Ligando o Servidor API Back-end...'));
+console.log(cores.amarelo('[1/4] Verificando integridade e dependências...'));
 
-// Detecta se o sistema é Windows para ajustar o comando de execução
 const isWindows = os.platform() === 'win32';
 const comandoNpm = isWindows ? 'npm.cmd' : 'npm';
 
-// Inicia o processo do backend de forma assíncrona e isolada
+// Verifica e instala Back-end
+if (!fs.existsSync(path.join(PASTA_BACK, 'node_modules'))) {
+  console.log(cores.ciano('📦 Dependências do Back-end ausentes. Instalando agora... (Isso pode levar alguns minutos)'));
+  execSync(`${comandoNpm} install`, { cwd: PASTA_BACK, stdio: 'inherit' });
+  console.log(cores.verde('✔ Dependências do Back-end instaladas!'));
+}
+
+// Verifica e instala Front-end
+if (!fs.existsSync(path.join(PASTA_FRONT, 'node_modules'))) {
+  console.log(cores.ciano('\n📦 Dependências do Front-end ausentes. Instalando agora... (Isso pode levar alguns minutos)'));
+  execSync(`${comandoNpm} install`, { cwd: PASTA_FRONT, stdio: 'inherit' });
+  console.log(cores.verde('✔ Dependências do Front-end instaladas!'));
+}
+
+console.log(cores.verde('\n✔ Pastas e dependências validadas com sucesso.'));
+
+// =====================================================================
+// 2. CONFIGURAÇÃO AUTOMÁTICA DOS ARQUIVOS .ENV
+// =====================================================================
+console.log(cores.amarelo('\n[2/4] Verificando variáveis de ambiente (.env)...'));
+
+const envBackPath = path.join(PASTA_BACK, '.env');
+const envFrontPath = path.join(PASTA_FRONT, '.env');
+
+// Cria .env do Back-end se não existir
+if (!fs.existsSync(envBackPath)) {
+  const envBackContent = `GEMINI_API_KEY=COLOQUE_SUA_CHAVE_AQUI\n`;
+  fs.writeFileSync(envBackPath, envBackContent);
+  console.log(cores.vermelho('⚠️  ARQUIVO .env DO BACK-END CRIADO!'));
+  console.log(cores.amarelo('👉 LEMBRETE: Vá na pasta backend/.env e coloque sua chave real do Gemini.\n'));
+} else {
+  console.log(cores.verde('✔ .env do Back-end encontrado.'));
+}
+
+// Cria .env do Front-end se não existir
+if (!fs.existsSync(envFrontPath)) {
+  const ipLocal = obterIPLocal();
+  const envFrontContent = `EXPO_PUBLIC_API_URL=http://${ipLocal}:3000/api\n`;
+  fs.writeFileSync(envFrontPath, envFrontContent);
+  console.log(cores.ciano(`🔧 ARQUIVO .env DO FRONT-END CRIADO! IP detectado: ${ipLocal}`));
+} else {
+  console.log(cores.verde('✔ .env do Front-end encontrado.'));
+}
+
+// =====================================================================
+// 3. INICIALIZAÇÃO DO BACK-END (Node.js API)
+// =====================================================================
+console.log(cores.amarelo('\n[3/4] Ligando o Servidor API Back-end...'));
+
 const backendProcess = spawn(comandoNpm, ['start'], {
   cwd: PASTA_BACK,
-  stdio: 'ignore', // Roda silenciosamente em segundo plano
+  stdio: 'ignore',
   shell: true
 });
 
-// Captura se o processo do backend morrer logo no início por erro de porta travada
 backendProcess.on('error', (err) => {
   console.log(cores.vermelho('❌ ERRO: Falha crítica ao tentar subir o servidor do back-end.'));
   process.exit(1);
 });
 
-// Aguarda 3 segundos para garantir que a porta 3000 do servidor suba com sucesso
+// Aguarda 3 segundos para garantir que a porta suba
 setTimeout(() => {
   console.log(cores.verde('✔ Servidor Back-end online e sincronizado.'));
   inicializarFrontend();
 }, 3000);
 
 // =====================================================================
-// 3. INICIALIZAÇÃO DO FRONT-END (React Native / Expo Go)
+// 4. INICIALIZAÇÃO DO FRONT-END (React Native / Expo Go)
 // =====================================================================
 function inicializarFrontend() {
-  console.log(cores.amarelo('\n[3/3] Inicializando o Metro Bundler do Expo Go...'));
+  console.log(cores.amarelo('\n[4/4] Inicializando o Metro Bundler do Expo Go...'));
   
-  const pastaFrontReal = fs.existsSync('./frontend') ? './frontend' : './frontend';
-
-  // Abre o front-end repassando os inputs/outputs direto para o terminal atual
   const frontendProcess = spawn(comandoNpm, ['run', 'start', '--', '-c'], {
-    cwd: pastaFrontReal,
-    stdio: 'inherit', // Herda o terminal para exibir o QR Code do Expo perfeitamente
+    cwd: PASTA_FRONT,
+    stdio: 'inherit',
     shell: true
   });
 
-  // Gerenciamento de encerramento do processo (Ctrl + C)
-  // Garante que se o usuário fechar o Expo, o processo do backend em background seja derrubado junto
   const encerrarSistemas = () => {
     console.log(cores.amarelo('\n\n👋 Desligando servidores e liberando portas do sistema...'));
     backendProcess.kill();
