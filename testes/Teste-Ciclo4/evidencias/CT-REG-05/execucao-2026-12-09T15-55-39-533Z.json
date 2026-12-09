@@ -1,0 +1,387 @@
+{
+  "caso": "CT-REG-05",
+  "titulo": "Conjunto de ouro de cálculos",
+  "requisitos": "RF06, RNF04",
+  "prioridade": "Alta",
+  "massa_de_dados": "D01, D11, D12, D13, D14, D15, D16",
+  "resultado_esperado": "Todos os resultados iguais aos esperados, na regra de arredondamento adotada (4 casas).",
+  "inicio": "2026-12-09T15:55:39.533Z",
+  "fim": "2026-12-09T15:55:39.613Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "build_commit": "697e0df",
+    "node": "v24.19.0",
+    "servidor": "Linux 7.0.0-44-generic x64",
+    "dispositivo": "Nenhum (execução automática por API e inspeção do código do app)"
+  },
+  "passos": [
+    {
+      "descricao": "D01: dataset criado com N = 8",
+      "esperado": null,
+      "observado": "HTTP 201, N = 8",
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D01 (CT-FUN-22, CT-FUN-30) – medidas populacionais",
+      "esperado": {
+        "media": "5.0000",
+        "mediana": "4.5000",
+        "moda": [
+          "4.0000"
+        ],
+        "variancia": "4.0000",
+        "desvioPadrao": "2.0000"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "5.0000",
+          "mediana": "4.5000",
+          "moda": "4.0000",
+          "variancia": "4.0000",
+          "desvioPadrao": "2.0000"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D01 (CT-FUN-22, CT-FUN-30) – medidas amostrais",
+      "esperado": {
+        "media": "5.0000",
+        "mediana": "4.5000",
+        "moda": [
+          "4.0000"
+        ],
+        "variancia": "4.5714",
+        "desvioPadrao": "2.1381"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "5.0000",
+          "mediana": "4.5000",
+          "moda": "4.0000",
+          "variancia": "4.5714",
+          "desvioPadrao": "2.1381"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D11: dataset criado com N = 5",
+      "esperado": null,
+      "observado": "HTTP 201, N = 5",
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D11 (CT-FUN-23, CT-FUN-30, CT-FUN-33) – medidas populacionais",
+      "esperado": {
+        "media": "5.0000",
+        "mediana": "5.0000",
+        "moda": "sem moda",
+        "variancia": "8.0000",
+        "desvioPadrao": "2.8284"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "5.0000",
+          "mediana": "5.0000",
+          "moda": "Amodal",
+          "variancia": "8.0000",
+          "desvioPadrao": "2.8284"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D11 (CT-FUN-23, CT-FUN-30, CT-FUN-33) – medidas amostrais",
+      "esperado": {
+        "media": "5.0000",
+        "mediana": "5.0000",
+        "moda": "sem moda",
+        "variancia": "10.0000",
+        "desvioPadrao": "3.1623"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "5.0000",
+          "mediana": "5.0000",
+          "moda": "Amodal",
+          "variancia": "10.0000",
+          "desvioPadrao": "3.1623"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D12: dataset criado com N = 5",
+      "esperado": null,
+      "observado": "HTTP 201, N = 5",
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D12 (CT-FUN-29, CT-FUN-31) – medidas populacionais",
+      "esperado": {
+        "media": "3.3000",
+        "mediana": "2.2500",
+        "moda": "sem moda",
+        "variancia": "24.5850",
+        "desvioPadrao": "4.9583"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "3.3000",
+          "mediana": "2.2500",
+          "moda": "Amodal",
+          "variancia": "24.5850",
+          "desvioPadrao": "4.9583"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D12 (CT-FUN-29, CT-FUN-31) – medidas amostrais",
+      "esperado": {
+        "media": "3.3000",
+        "mediana": "2.2500",
+        "moda": "sem moda",
+        "variancia": "30.7312",
+        "desvioPadrao": "5.5436"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "3.3000",
+          "mediana": "2.2500",
+          "moda": "Amodal",
+          "variancia": "30.7312",
+          "desvioPadrao": "5.5436"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D13: dataset criado com N = 6",
+      "esperado": null,
+      "observado": "HTTP 201, N = 6",
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D13 (CT-FUN-25) – medidas populacionais",
+      "esperado": {
+        "media": "2.5000",
+        "mediana": "2.5000",
+        "moda": [
+          "2.0000",
+          "3.0000"
+        ],
+        "variancia": "0.9167",
+        "desvioPadrao": "0.9574"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "2.5000",
+          "mediana": "2.5000",
+          "moda": "2.0000, 3.0000",
+          "variancia": "0.9167",
+          "desvioPadrao": "0.9574"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D13 (CT-FUN-25) – medidas amostrais",
+      "esperado": {
+        "media": "2.5000",
+        "mediana": "2.5000",
+        "moda": [
+          "2.0000",
+          "3.0000"
+        ],
+        "variancia": "1.1000",
+        "desvioPadrao": "1.0488"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "2.5000",
+          "mediana": "2.5000",
+          "moda": "2.0000, 3.0000",
+          "variancia": "1.1000",
+          "desvioPadrao": "1.0488"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D14: dataset criado com N = 5",
+      "esperado": null,
+      "observado": "HTTP 201, N = 5",
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D14 (CT-FUN-25) – medidas populacionais",
+      "esperado": {
+        "media": "3.0000",
+        "mediana": "3.0000",
+        "moda": "sem moda",
+        "variancia": "2.0000",
+        "desvioPadrao": "1.4142"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "3.0000",
+          "mediana": "3.0000",
+          "moda": "Amodal",
+          "variancia": "2.0000",
+          "desvioPadrao": "1.4142"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D14 (CT-FUN-25) – medidas amostrais",
+      "esperado": {
+        "media": "3.0000",
+        "mediana": "3.0000",
+        "moda": "sem moda",
+        "variancia": "2.5000",
+        "desvioPadrao": "1.5811"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "3.0000",
+          "mediana": "3.0000",
+          "moda": "Amodal",
+          "variancia": "2.5000",
+          "desvioPadrao": "1.5811"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D15: dataset criado com N = 4",
+      "esperado": null,
+      "observado": "HTTP 201, N = 4",
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D15 (CT-FUN-26) – medidas populacionais",
+      "esperado": {
+        "media": "5.0000",
+        "mediana": "5.0000",
+        "moda": [
+          "5.0000"
+        ],
+        "variancia": "0.0000",
+        "desvioPadrao": "0.0000"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "5.0000",
+          "mediana": "5.0000",
+          "moda": "5.0000",
+          "variancia": "0.0000",
+          "desvioPadrao": "0.0000"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D15 (CT-FUN-26) – medidas amostrais",
+      "esperado": {
+        "media": "5.0000",
+        "mediana": "5.0000",
+        "moda": [
+          "5.0000"
+        ],
+        "variancia": "0.0000",
+        "desvioPadrao": "0.0000"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "5.0000",
+          "mediana": "5.0000",
+          "moda": "5.0000",
+          "variancia": "0.0000",
+          "desvioPadrao": "0.0000"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D16: dataset criado com N = 4",
+      "esperado": null,
+      "observado": "HTTP 201, N = 4",
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D16 (CT-FUN-28) – medidas populacionais",
+      "esperado": {
+        "media": "1000000010.0000",
+        "mediana": "1000000010.0000",
+        "moda": "sem moda",
+        "variancia": "22.5000",
+        "desvioPadrao": "4.7434"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "1000000010.0000",
+          "mediana": "1000000010.0000",
+          "moda": "Amodal",
+          "variancia": "22.5000",
+          "desvioPadrao": "4.7434"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "D16 (CT-FUN-28) – medidas amostrais",
+      "esperado": {
+        "media": "1000000010.0000",
+        "mediana": "1000000010.0000",
+        "moda": "sem moda",
+        "variancia": "30.0000",
+        "desvioPadrao": "5.4772"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "1000000010.0000",
+          "mediana": "1000000010.0000",
+          "moda": "Amodal",
+          "variancia": "30.0000",
+          "desvioPadrao": "5.4772"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    }
+  ],
+  "status": "Aprovado",
+  "resultado_obtido": "70 comparações em 7 conjuntos, todas iguais ao esperado.",
+  "defeitos": [],
+  "observacoes": []
+}

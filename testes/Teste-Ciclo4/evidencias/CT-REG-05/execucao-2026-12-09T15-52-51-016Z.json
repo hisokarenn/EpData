@@ -1,0 +1,29 @@
+{
+  "caso": "CT-REG-05",
+  "titulo": "Conjunto de ouro de cálculos",
+  "requisitos": "RF06, RNF04",
+  "prioridade": "Alta",
+  "massa_de_dados": "D01, D11, D12, D13, D14, D15, D16",
+  "resultado_esperado": "Todos os resultados iguais aos esperados, na regra de arredondamento adotada (4 casas).",
+  "inicio": "2026-12-09T15:52:51.016Z",
+  "fim": "2026-12-09T15:52:51.028Z",
+  "ambiente": {
+    "api": "http://localhost:3000/api",
+    "build_commit": "697e0df",
+    "node": "v24.19.0",
+    "servidor": "Linux 7.0.0-44-generic x64",
+    "dispositivo": "Nenhum (execução automática por API e inspeção do código do app)"
+  },
+  "passos": [
+    {
+      "descricao": "Pré-condição: servidor da build candidata respondendo",
+      "esperado": null,
+      "observado": "BLOQUEADO: servidor indisponível em http://localhost:3000/api (ECONNREFUSED)",
+      "status": "Bloqueado"
+    }
+  ],
+  "status": "Bloqueado",
+  "resultado_obtido": "",
+  "defeitos": [],
+  "observacoes": []
+}

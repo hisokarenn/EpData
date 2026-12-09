@@ -1,0 +1,1793 @@
+{
+  "build": "697e0df (branch ciclo4-Teste; código do app idêntico ao da build 8289705 do Ciclo 1)",
+  "executor": "Karen (Test Lead) – execução automatizada (Jest + Newman)",
+  "dispositivo": "Nenhum (API e inspeção do código do app)",
+  "rede": "Loopback (backend local em http://localhost:3999/api)",
+  "totais": {
+    "total": 8,
+    "aprovados": 1,
+    "reprovados": 4,
+    "bloqueados": 3,
+    "executados": 5,
+    "pass_rate": 0.2,
+    "alta": {
+      "total": 7,
+      "aprovados": 1,
+      "reprovados": 4,
+      "bloqueados": 2
+    }
+  },
+  "casos": [
+    {
+      "caso": "CT-REG-01",
+      "titulo": "Fluxo completo com arquivo CSV",
+      "requisitos": "RF02, RF03, RF04, RF06, RF07, RN01, RN02, RN03",
+      "prioridade": "Alta",
+      "itens": "IT-02, IT-03, IT-05, IT-06",
+      "tipo_projetado": "Manual/Automático",
+      "tipo": "Automatizado (Jest)",
+      "massa_de_dados": "D02 sem a linha de cabeçalho (D02-sem-cabecalho.csv)",
+      "data_hora": "2026-12-09 11h54",
+      "inicio": "2026-12-09T15:54:41.518Z",
+      "fim": "2026-12-09T15:54:41.562Z",
+      "status": "Reprovado",
+      "resultado_esperado": "Valores iguais aos esperados (média 50,5000; mediana 50,5000; variância 833,2500; desvio padrão 28,8661); amostra com 25 valores; fórmulas exibidas; nenhuma falha.",
+      "resultado_obtido": "Passo 1: aceito, N = 100 · Passo 2: média 50.5000, mediana 50.5000, moda Amodal, σ² 833.2500, σ 28.8661 · Passo 3: tela \"25 elementos\", cálculo com n = 100 (esperado 25) · Passo 4: fórmulas ausentes: mediana, moda, desvio padrão",
+      "obtido_curto": "D02 sem cabeçalho aceito (N = 100); população 50.5000 / 50.5000 / 833.2500 / 28.8661; amostra: tela \"25 elementos\", cálculo com n = 100; fórmulas só de média e variância",
+      "defeitos": [
+        "DEF-02",
+        "DEF-06"
+      ],
+      "observacoes": [
+        "Massa: D02-sem-cabecalho.csv (= D02.csv sem a linha \"valores\", ver massa-de-dados/catalogo.json), usada porque o arquivo original é recusado pelo DEF-01. Divergência em relação ao projeto: dado de entrada sem cabeçalho. Diagnóstico: D02.csv original → HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceit (DEF-01 continua aberto)."
+      ],
+      "divergencia": "Executado por script (mesmas requisições e mesmo código de parse/formatação do app), sem dispositivo; fórmulas verificadas por inspeção das telas. Entrada D02 sem a linha de cabeçalho (o original é recusado pelo DEF-01).",
+      "evidencia": "evidencias/CT-REG-01/execucao-2026-12-09T15-54-41-518Z.json; captura evidencias/capturas-terminal/TR1.png",
+      "capturas": [
+        {
+          "arquivo": "TR1.png",
+          "descricao": "npm test -- CT-REG-01: Reprovado (amostra com n = 100; fórmulas ausentes)"
+        }
+      ],
+      "passos": [
+        {
+          "descricao": "Importar D02 (sem cabeçalho)",
+          "status": "Aprovado",
+          "esperado": "aceito, N = 100",
+          "observado": "HTTP 200: Arquivo importado com sucesso."
+        },
+        {
+          "descricao": "Conferir os cálculos populacionais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "50.5000",
+            "mediana": "50.5000",
+            "moda": "sem moda",
+            "variancia": "833.2500",
+            "desvioPadrao": "28.8661"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "50.5000",
+              "mediana": "50.5000",
+              "moda": "Amodal",
+              "variancia": "833.2500",
+              "desvioPadrao": "28.8661"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "Extrair a amostra: n = 25",
+          "status": "Reprovado",
+          "esperado": "n = 25",
+          "observado": {
+            "texto_na_tela": "amostra de 25 elementos (Math.round(linhasAtuais * 0.25))",
+            "n_usado_no_calculo": 100
+          }
+        },
+        {
+          "descricao": "Conferir os cálculos amostrais sobre a amostra extraída",
+          "status": "Reprovado",
+          "esperado": "medidas calculadas sobre os 25 valores da amostra",
+          "observado": "o cálculo amostral usa os 100 valores do dataset inteiro (só troca o divisor para n − 1): média 50.5000, s² 841.6667"
+        },
+        {
+          "descricao": "Conferir as fórmulas dos resultados (média, mediana, moda, variância, desvio padrão)",
+          "status": "Reprovado",
+          "esperado": null,
+          "observado": {
+            "presentes": [
+              "média",
+              "variância"
+            ],
+            "ausentes": [
+              "mediana",
+              "moda",
+              "desvio padrão"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "caso": "CT-REG-02",
+      "titulo": "Fluxo completo com arquivo XLSX",
+      "requisitos": "RF02, RF03, RF04, RF06, RF07, RN01, RN02, RN03",
+      "prioridade": "Alta",
+      "itens": "IT-02, IT-03, IT-05, IT-06",
+      "tipo_projetado": "Manual/Automático",
+      "tipo": "Automatizado (Jest)",
+      "massa_de_dados": "D03 sem a linha de cabeçalho (D03-sem-cabecalho.xlsx)",
+      "data_hora": "2026-12-09 11h55",
+      "inicio": "2026-12-09T15:55:02.824Z",
+      "fim": "2026-12-09T15:55:02.872Z",
+      "status": "Reprovado",
+      "resultado_esperado": "Resultados idênticos aos do CT-REG-01 (mesmos valores esperados, amostra com 25 valores, fórmulas exibidas).",
+      "resultado_obtido": "Passo 1: aceito, N = 100 · Passo 2: média 50.5000, mediana 50.5000, moda Amodal, σ² 833.2500, σ 28.8661 · Passo 3: tela \"25 elementos\", cálculo com n = 100 (esperado 25) · Passo 4: fórmulas ausentes: mediana, moda, desvio padrão",
+      "obtido_curto": "D03 sem cabeçalho aceito (N = 100, valores 1 a 100); resultados iguais aos do CT-REG-01; mesma falha na amostra e nas fórmulas",
+      "defeitos": [
+        "DEF-02",
+        "DEF-06"
+      ],
+      "observacoes": [
+        "Massa: D03-sem-cabecalho.xlsx (= D03.xlsx sem a linha \"valores\", ver massa-de-dados/catalogo.json), usada porque o arquivo original é recusado pelo DEF-01. Divergência em relação ao projeto: dado de entrada sem cabeçalho. Diagnóstico: D03.xlsx original → HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores' na linha 1. O si (DEF-01 continua aberto)."
+      ],
+      "divergencia": "Como no CT-REG-01, com D03 sem a linha de cabeçalho.",
+      "evidencia": "evidencias/CT-REG-02/execucao-2026-12-09T15-55-02-824Z.json; captura evidencias/capturas-terminal/TR2.png",
+      "capturas": [
+        {
+          "arquivo": "TR2.png",
+          "descricao": "npm test -- CT-REG-02: Reprovado (amostra com n = 100; fórmulas ausentes)"
+        }
+      ],
+      "passos": [
+        {
+          "descricao": "Importar D03 (sem cabeçalho)",
+          "status": "Aprovado",
+          "esperado": "aceito, N = 100",
+          "observado": "HTTP 200: Arquivo importado com sucesso."
+        },
+        {
+          "descricao": "Conferir os cálculos populacionais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "50.5000",
+            "mediana": "50.5000",
+            "moda": "sem moda",
+            "variancia": "833.2500",
+            "desvioPadrao": "28.8661"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "50.5000",
+              "mediana": "50.5000",
+              "moda": "Amodal",
+              "variancia": "833.2500",
+              "desvioPadrao": "28.8661"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "Extrair a amostra: n = 25",
+          "status": "Reprovado",
+          "esperado": "n = 25",
+          "observado": {
+            "texto_na_tela": "amostra de 25 elementos (Math.round(linhasAtuais * 0.25))",
+            "n_usado_no_calculo": 100
+          }
+        },
+        {
+          "descricao": "Conferir os cálculos amostrais sobre a amostra extraída",
+          "status": "Reprovado",
+          "esperado": "medidas calculadas sobre os 25 valores da amostra",
+          "observado": "o cálculo amostral usa os 100 valores do dataset inteiro (só troca o divisor para n − 1): média 50.5000, s² 841.6667"
+        },
+        {
+          "descricao": "Conferir as fórmulas dos resultados (média, mediana, moda, variância, desvio padrão)",
+          "status": "Reprovado",
+          "esperado": null,
+          "observado": {
+            "presentes": [
+              "média",
+              "variância"
+            ],
+            "ausentes": [
+              "mediana",
+              "moda",
+              "desvio padrão"
+            ]
+          }
+        },
+        {
+          "descricao": "Dataset idêntico ao do CT-REG-01 (valores 1 a 100)",
+          "status": "Aprovado",
+          "esperado": null,
+          "observado": "100 valores"
+        }
+      ]
+    },
+    {
+      "caso": "CT-REG-03",
+      "titulo": "Fluxo completo com entrada manual",
+      "requisitos": "RF01, RF04, RF06, RF07, RN01, RN03",
+      "prioridade": "Alta",
+      "itens": "IT-01, IT-03, IT-05, IT-06",
+      "tipo_projetado": "Manual/Automático",
+      "tipo": "Automatizado (Jest)",
+      "massa_de_dados": "D01",
+      "data_hora": "2026-12-09 11h55",
+      "inicio": "2026-12-09T15:55:17.546Z",
+      "fim": "2026-12-09T15:55:17.581Z",
+      "status": "Reprovado",
+      "resultado_esperado": "Valores iguais aos esperados (média 5,0000; mediana 4,5000; moda 4; variância 4,0000; desvio padrão 2,0000); amostra com 2 valores; fórmulas exibidas.",
+      "resultado_obtido": "Passo 1: aceito, N = 8 · Passo 2: média 5.0000, mediana 4.5000, moda 4.0000, σ² 4.0000, σ 2.0000 · Passo 3: tela \"2 elementos\", cálculo com n = 8 (esperado 2) · Passo 4: fórmulas ausentes: mediana, moda, desvio padrão",
+      "obtido_curto": "D01 aceito (N = 8); 5.0000 / 4.5000 / 4.0000 / 4.0000 / 2.0000; amostra: tela \"2 elementos\", cálculo com n = 8; fórmulas só de média e variância",
+      "defeitos": [
+        "DEF-02",
+        "DEF-06"
+      ],
+      "observacoes": [],
+      "divergencia": "Executado por script, sem dispositivo; a entrada passa pela mesma função de parse do app.",
+      "evidencia": "evidencias/CT-REG-03/execucao-2026-12-09T15-55-17-546Z.json; captura evidencias/capturas-terminal/TR3.png",
+      "capturas": [
+        {
+          "arquivo": "TR3.png",
+          "descricao": "npm test -- CT-REG-03: Reprovado (amostra com n = 8; fórmulas ausentes)"
+        }
+      ],
+      "passos": [
+        {
+          "descricao": "Inserir D01",
+          "status": "Aprovado",
+          "esperado": "aceito, N = 8",
+          "observado": "HTTP 201, N = 8"
+        },
+        {
+          "descricao": "Conferir os cálculos populacionais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "5.0000",
+            "mediana": "4.5000",
+            "moda": [
+              "4.0000"
+            ],
+            "variancia": "4.0000",
+            "desvioPadrao": "2.0000"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "5.0000",
+              "mediana": "4.5000",
+              "moda": "4.0000",
+              "variancia": "4.0000",
+              "desvioPadrao": "2.0000"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "Extrair a amostra: n = 2",
+          "status": "Reprovado",
+          "esperado": "n = 2",
+          "observado": {
+            "texto_na_tela": "amostra de 2 elementos (Math.round(linhasAtuais * 0.25))",
+            "n_usado_no_calculo": 8
+          }
+        },
+        {
+          "descricao": "Conferir os cálculos amostrais sobre a amostra extraída",
+          "status": "Reprovado",
+          "esperado": "medidas calculadas sobre os 2 valores da amostra",
+          "observado": "o cálculo amostral usa os 8 valores do dataset inteiro (só troca o divisor para n − 1): média 5.0000, s² 4.5714"
+        },
+        {
+          "descricao": "Conferir as fórmulas dos resultados (média, mediana, moda, variância, desvio padrão)",
+          "status": "Reprovado",
+          "esperado": null,
+          "observado": {
+            "presentes": [
+              "média",
+              "variância"
+            ],
+            "ausentes": [
+              "mediana",
+              "moda",
+              "desvio padrão"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "caso": "CT-REG-04",
+      "titulo": "Matriz de rejeição de dados inválidos",
+      "requisitos": "RF01, RF02, RF03, RN01, RN02",
+      "prioridade": "Alta",
+      "itens": "IT-01, IT-02",
+      "tipo_projetado": "Manual/Automático",
+      "tipo": "Automatizado (Jest + Newman)",
+      "massa_de_dados": "D04, D05 e D06 sem a linha de cabeçalho; D07a a D07c; D08a a D08d; entrada manual \"abc\"",
+      "data_hora": "2026-12-09 11h55",
+      "inicio": "2026-12-09T15:55:27.264Z",
+      "fim": "2026-12-09T15:55:27.631Z",
+      "status": "Reprovado",
+      "resultado_esperado": "Todas as entradas são rejeitadas com mensagem do motivo; nenhum dataset criado.",
+      "resultado_obtido": "Falharam: 01 – D04 – células vazias [sem cabeçalho]: Rejeitado (HTTP 4xx), Nenhum dataset criado na resposta, Mensagem cita o motivo: células vazias (HTTP 200 \"Arquivo importado com sucesso.\") | 12 – Nenhum dataset criado (contagem final): Quantidade de datasets igual à inicial (HTTP 200 \"\")",
+      "obtido_curto": "Newman: 42 asserções, 4 falhas – D04 sem cabeçalho aceito com N = 97 (e por isso a contagem final de datasets mudou); D05, D06, D07a–c, D08a–d e \"abc\" rejeitados com mensagem do motivo",
+      "defeitos": [
+        "DEF-04"
+      ],
+      "observacoes": [
+        "Relatórios do Newman: resultados/newman/junit-newman-reg04.xml e newman-reg04.json (42 asserções, 4 falhas).",
+        "Massa: D04, D05 e D06 sem a linha \"valores\" (massa-de-dados/catalogo.json), como no CT-FUN-10 e 11 do Ciclo 1; com o cabeçalho, a recusa acontece pelo cabeçalho (DEF-01) e o motivo testado não é verificado. Divergência em relação ao projeto: dado de entrada sem cabeçalho.",
+        "Diagnóstico com os arquivos originais: D04.csv original → HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sis | D05.csv original → HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sis | D06.csv original → HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sis."
+      ],
+      "divergencia": "Passo 1 conforme o projeto (Newman), contra o servidor local em vez do staging; D04, D05 e D06 sem a linha de cabeçalho. Passo 2 (manual, Android e iOS) não executado.",
+      "evidencia": "evidencias/CT-REG-04/execucao-2026-12-09T15-55-27-264Z.json; captura evidencias/capturas-terminal/TR4.png; captura evidencias/capturas-terminal/newman.png; captura evidencias/capturas-terminal/newman(2).png; captura evidencias/capturas-terminal/newman(3).png; resultados/newman/newman-reg04.json (Newman dentro do caso); resultados/newman/junit-newman-reg04.xml (Newman pela linha de comando, 11h59)",
+      "capturas": [
+        {
+          "arquivo": "TR4.png",
+          "descricao": "npm test -- CT-REG-04: Reprovado (D04 aceito; contagem final de datasets; passo 2 manual bloqueado)"
+        },
+        {
+          "arquivo": "newman.png",
+          "descricao": "npm run newman (1/3): requisições 00 a 04 – D04 aceito com HTTP 200 (asserções 1 a 3 falham); D05, D06 e D07a rejeitados"
+        },
+        {
+          "arquivo": "newman(2).png",
+          "descricao": "npm run newman (2/3): requisições 05 a 11 – D07b, D07c, D08a a D08d e \"abc\" rejeitados com a mensagem do motivo"
+        },
+        {
+          "arquivo": "newman(3).png",
+          "descricao": "npm run newman (3/3): contagem final (asserção 4 falha) e totais – 13 requisições, 42 asserções, 4 falhas"
+        }
+      ],
+      "passos": [
+        {
+          "descricao": "Newman: 00 – Contagem inicial de datasets",
+          "status": "Aprovado",
+          "esperado": "Servidor responde",
+          "observado": {
+            "http": 200,
+            "mensagem": "",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 01 – D04 – células vazias [sem cabeçalho]",
+          "status": "Reprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: células vazias",
+          "observado": {
+            "http": 200,
+            "mensagem": "Arquivo importado com sucesso.",
+            "asserts_falhos": [
+              "Rejeitado (HTTP 4xx)",
+              "Nenhum dataset criado na resposta",
+              "Mensagem cita o motivo: células vazias"
+            ]
+          }
+        },
+        {
+          "descricao": "Newman: 02 – D05 – valores nulos (NaN, null, NA) [sem cabeçalho]",
+          "status": "Aprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: valores nulos",
+          "observado": {
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'NaN'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 03 – D06 – valores não numéricos (12a, abc, 1O0) [sem cabeçalho]",
+          "status": "Aprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: valor não numérico",
+          "observado": {
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: '12a'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 04 – D07a – só colunas de texto",
+          "status": "Aprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta",
+          "observado": {
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'nome'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 05 – D07b – arquivo vazio",
+          "status": "Aprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta",
+          "observado": {
+            "http": 422,
+            "mensagem": "A base enviada não possui dados suficientes para análise estatística.",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 06 – D07c – só cabeçalho",
+          "status": "Aprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta",
+          "observado": {
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 07 – D08a – .txt",
+          "status": "Aprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: formatos aceitos .csv e .xlsx",
+          "observado": {
+            "http": 400,
+            "mensagem": "Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 08 – D08b – .pdf",
+          "status": "Aprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: formatos aceitos .csv e .xlsx",
+          "observado": {
+            "http": 400,
+            "mensagem": "Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 09 – D08c – .xls",
+          "status": "Aprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: formatos aceitos .csv e .xlsx",
+          "observado": {
+            "http": 400,
+            "mensagem": "Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 10 – D08d – .json",
+          "status": "Aprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: formatos aceitos .csv e .xlsx",
+          "observado": {
+            "http": 400,
+            "mensagem": "Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 11 – Entrada manual \"abc\"",
+          "status": "Aprovado",
+          "esperado": "Rejeitado (HTTP 4xx); Mensagem cita o valor inválido; Nenhum dataset criado na resposta",
+          "observado": {
+            "http": 400,
+            "mensagem": "O valor 'abc' não é um número válido.",
+            "asserts_falhos": []
+          }
+        },
+        {
+          "descricao": "Newman: 12 – Nenhum dataset criado (contagem final)",
+          "status": "Reprovado",
+          "esperado": "Quantidade de datasets igual à inicial",
+          "observado": {
+            "http": 200,
+            "mensagem": "",
+            "asserts_falhos": [
+              "Quantidade de datasets igual à inicial"
+            ]
+          }
+        },
+        {
+          "descricao": "App: entrada manual \"abc\" rejeitada antes do envio, com mensagem",
+          "status": "Aprovado",
+          "esperado": null,
+          "observado": "A inserção aceita apenas números inteiros e decimais. Certifique-se de usar espaços ou quebras de linha para separá-los e ponto para decimais (Ex: 10.5)."
+        },
+        {
+          "descricao": "Passo 2: repetir manualmente um arquivo de cada tipo pelo aplicativo (Android e iOS)",
+          "status": "Bloqueado",
+          "esperado": null,
+          "observado": "passo manual (PT-01); não faz parte da execução automática. Registrar à parte quando executado no dispositivo."
+        }
+      ]
+    },
+    {
+      "caso": "CT-REG-05",
+      "titulo": "Conjunto de ouro de cálculos",
+      "requisitos": "RF06, RNF04",
+      "prioridade": "Alta",
+      "itens": "IT-05",
+      "tipo_projetado": "Automático",
+      "tipo": "Automatizado (Jest)",
+      "massa_de_dados": "D01, D11, D12, D13, D14, D15, D16",
+      "data_hora": "2026-12-09 11h55",
+      "inicio": "2026-12-09T15:55:39.533Z",
+      "fim": "2026-12-09T15:55:39.613Z",
+      "status": "Aprovado",
+      "resultado_esperado": "Todos os resultados iguais aos esperados, na regra de arredondamento adotada (4 casas).",
+      "resultado_obtido": "70 comparações em 7 conjuntos, todas iguais ao esperado.",
+      "obtido_curto": "70 comparações (D01, D11 a D16, populacional e amostral): todas iguais ao esperado",
+      "defeitos": [],
+      "observacoes": [],
+      "divergencia": "Nenhuma: caso automático executado como projetado (Jest contra o servidor da build).",
+      "evidencia": "evidencias/CT-REG-05/execucao-2026-12-09T15-55-39-533Z.json; captura evidencias/capturas-terminal/TR5.png",
+      "capturas": [
+        {
+          "arquivo": "TR5.png",
+          "descricao": "npm test -- CT-REG-05: Aprovado"
+        }
+      ],
+      "passos": [
+        {
+          "descricao": "D01: dataset criado com N = 8",
+          "status": "Aprovado",
+          "esperado": null,
+          "observado": "HTTP 201, N = 8"
+        },
+        {
+          "descricao": "D01 (CT-FUN-22, CT-FUN-30) – medidas populacionais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "5.0000",
+            "mediana": "4.5000",
+            "moda": [
+              "4.0000"
+            ],
+            "variancia": "4.0000",
+            "desvioPadrao": "2.0000"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "5.0000",
+              "mediana": "4.5000",
+              "moda": "4.0000",
+              "variancia": "4.0000",
+              "desvioPadrao": "2.0000"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D01 (CT-FUN-22, CT-FUN-30) – medidas amostrais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "5.0000",
+            "mediana": "4.5000",
+            "moda": [
+              "4.0000"
+            ],
+            "variancia": "4.5714",
+            "desvioPadrao": "2.1381"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "5.0000",
+              "mediana": "4.5000",
+              "moda": "4.0000",
+              "variancia": "4.5714",
+              "desvioPadrao": "2.1381"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D11: dataset criado com N = 5",
+          "status": "Aprovado",
+          "esperado": null,
+          "observado": "HTTP 201, N = 5"
+        },
+        {
+          "descricao": "D11 (CT-FUN-23, CT-FUN-30, CT-FUN-33) – medidas populacionais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "5.0000",
+            "mediana": "5.0000",
+            "moda": "sem moda",
+            "variancia": "8.0000",
+            "desvioPadrao": "2.8284"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "5.0000",
+              "mediana": "5.0000",
+              "moda": "Amodal",
+              "variancia": "8.0000",
+              "desvioPadrao": "2.8284"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D11 (CT-FUN-23, CT-FUN-30, CT-FUN-33) – medidas amostrais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "5.0000",
+            "mediana": "5.0000",
+            "moda": "sem moda",
+            "variancia": "10.0000",
+            "desvioPadrao": "3.1623"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "5.0000",
+              "mediana": "5.0000",
+              "moda": "Amodal",
+              "variancia": "10.0000",
+              "desvioPadrao": "3.1623"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D12: dataset criado com N = 5",
+          "status": "Aprovado",
+          "esperado": null,
+          "observado": "HTTP 201, N = 5"
+        },
+        {
+          "descricao": "D12 (CT-FUN-29, CT-FUN-31) – medidas populacionais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "3.3000",
+            "mediana": "2.2500",
+            "moda": "sem moda",
+            "variancia": "24.5850",
+            "desvioPadrao": "4.9583"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "3.3000",
+              "mediana": "2.2500",
+              "moda": "Amodal",
+              "variancia": "24.5850",
+              "desvioPadrao": "4.9583"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D12 (CT-FUN-29, CT-FUN-31) – medidas amostrais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "3.3000",
+            "mediana": "2.2500",
+            "moda": "sem moda",
+            "variancia": "30.7312",
+            "desvioPadrao": "5.5436"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "3.3000",
+              "mediana": "2.2500",
+              "moda": "Amodal",
+              "variancia": "30.7312",
+              "desvioPadrao": "5.5436"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D13: dataset criado com N = 6",
+          "status": "Aprovado",
+          "esperado": null,
+          "observado": "HTTP 201, N = 6"
+        },
+        {
+          "descricao": "D13 (CT-FUN-25) – medidas populacionais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "2.5000",
+            "mediana": "2.5000",
+            "moda": [
+              "2.0000",
+              "3.0000"
+            ],
+            "variancia": "0.9167",
+            "desvioPadrao": "0.9574"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "2.5000",
+              "mediana": "2.5000",
+              "moda": "2.0000, 3.0000",
+              "variancia": "0.9167",
+              "desvioPadrao": "0.9574"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D13 (CT-FUN-25) – medidas amostrais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "2.5000",
+            "mediana": "2.5000",
+            "moda": [
+              "2.0000",
+              "3.0000"
+            ],
+            "variancia": "1.1000",
+            "desvioPadrao": "1.0488"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "2.5000",
+              "mediana": "2.5000",
+              "moda": "2.0000, 3.0000",
+              "variancia": "1.1000",
+              "desvioPadrao": "1.0488"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D14: dataset criado com N = 5",
+          "status": "Aprovado",
+          "esperado": null,
+          "observado": "HTTP 201, N = 5"
+        },
+        {
+          "descricao": "D14 (CT-FUN-25) – medidas populacionais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "3.0000",
+            "mediana": "3.0000",
+            "moda": "sem moda",
+            "variancia": "2.0000",
+            "desvioPadrao": "1.4142"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "3.0000",
+              "mediana": "3.0000",
+              "moda": "Amodal",
+              "variancia": "2.0000",
+              "desvioPadrao": "1.4142"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D14 (CT-FUN-25) – medidas amostrais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "3.0000",
+            "mediana": "3.0000",
+            "moda": "sem moda",
+            "variancia": "2.5000",
+            "desvioPadrao": "1.5811"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "3.0000",
+              "mediana": "3.0000",
+              "moda": "Amodal",
+              "variancia": "2.5000",
+              "desvioPadrao": "1.5811"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D15: dataset criado com N = 4",
+          "status": "Aprovado",
+          "esperado": null,
+          "observado": "HTTP 201, N = 4"
+        },
+        {
+          "descricao": "D15 (CT-FUN-26) – medidas populacionais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "5.0000",
+            "mediana": "5.0000",
+            "moda": [
+              "5.0000"
+            ],
+            "variancia": "0.0000",
+            "desvioPadrao": "0.0000"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "5.0000",
+              "mediana": "5.0000",
+              "moda": "5.0000",
+              "variancia": "0.0000",
+              "desvioPadrao": "0.0000"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D15 (CT-FUN-26) – medidas amostrais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "5.0000",
+            "mediana": "5.0000",
+            "moda": [
+              "5.0000"
+            ],
+            "variancia": "0.0000",
+            "desvioPadrao": "0.0000"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "5.0000",
+              "mediana": "5.0000",
+              "moda": "5.0000",
+              "variancia": "0.0000",
+              "desvioPadrao": "0.0000"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D16: dataset criado com N = 4",
+          "status": "Aprovado",
+          "esperado": null,
+          "observado": "HTTP 201, N = 4"
+        },
+        {
+          "descricao": "D16 (CT-FUN-28) – medidas populacionais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "1000000010.0000",
+            "mediana": "1000000010.0000",
+            "moda": "sem moda",
+            "variancia": "22.5000",
+            "desvioPadrao": "4.7434"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "1000000010.0000",
+              "mediana": "1000000010.0000",
+              "moda": "Amodal",
+              "variancia": "22.5000",
+              "desvioPadrao": "4.7434"
+            },
+            "divergencias": []
+          }
+        },
+        {
+          "descricao": "D16 (CT-FUN-28) – medidas amostrais",
+          "status": "Aprovado",
+          "esperado": {
+            "media": "1000000010.0000",
+            "mediana": "1000000010.0000",
+            "moda": "sem moda",
+            "variancia": "30.0000",
+            "desvioPadrao": "5.4772"
+          },
+          "observado": {
+            "http": 200,
+            "exibido": {
+              "media": "1000000010.0000",
+              "mediana": "1000000010.0000",
+              "moda": "Amodal",
+              "variancia": "30.0000",
+              "desvioPadrao": "5.4772"
+            },
+            "divergencias": []
+          }
+        }
+      ]
+    },
+    {
+      "caso": "CT-REG-06",
+      "titulo": "Reteste de defeitos corrigidos e vizinhança",
+      "requisitos": "Requisitos dos defeitos reexaminados",
+      "prioridade": "Alta",
+      "itens": "—",
+      "tipo_projetado": "Manual/Automático",
+      "tipo": "Automatizado (Jest): verificação da pré-condição",
+      "massa_de_dados": "Casos de origem de cada defeito e dois casos relacionados",
+      "data_hora": "2026-12-09 11h55",
+      "inicio": "2026-12-09T15:55:51.874Z",
+      "fim": "2026-12-09T15:55:51.877Z",
+      "status": "Bloqueado",
+      "resultado_esperado": "Defeito não reproduzido; casos relacionados aprovados; situação atualizada (Fechado ou Reaberto).",
+      "resultado_obtido": "Não executado: 0 de 8 defeitos com situação \"Resolvido\".",
+      "obtido_curto": "Não executado: 0 de 8 defeitos \"Resolvido\"; código do app sem alteração desde o Ciclo 1",
+      "defeitos": [],
+      "observacoes": [
+        "Situação dos defeitos (resultados/defeitos.md do Ciclo 1): DEF-01 Novo; DEF-02 Novo; DEF-03 Novo; DEF-04 Novo; DEF-05 Novo; DEF-06 Novo; DEF-07 Novo; DEF-08 Novo.",
+        "Código do app (backend/src, frontend/src, app.json) alterado desde a build do Ciclo 1 (8289705): nenhuma alteração.",
+        "Reteste previsto por defeito (origem + 2 relacionados): DEF-01 → CT-FUN-06, CT-FUN-07, CT-REG-01; DEF-02 → CT-FUN-15, CT-FUN-16, CT-FUN-18; DEF-03 → CT-FUN-17, CT-FUN-15, CT-REG-03; DEF-04 → CT-FUN-09, CT-FUN-10, CT-REG-04; DEF-05 → CT-FUN-27, CT-FUN-26, CT-REG-05; DEF-06 → CT-FUN-32, CT-FUN-33, CT-REG-01; DEF-07 → CT-FUN-37, CT-FUN-34, CT-REG-07; DEF-08 → CT-FUN-13, CT-FUN-14, CT-FUN-06."
+      ],
+      "divergencia": "Pré-condição não atendida: nenhum defeito \"Resolvido\".",
+      "evidencia": "evidencias/CT-REG-06/execucao-2026-12-09T15-55-51-874Z.json; captura evidencias/capturas-terminal/TR6.png",
+      "capturas": [
+        {
+          "arquivo": "TR6.png",
+          "descricao": "npm test -- CT-REG-06: Bloqueado (nenhum defeito \"Resolvido\")"
+        }
+      ],
+      "passos": [
+        {
+          "descricao": "Pré-condição: lista de defeitos com situação \"Resolvido\" e build correspondente",
+          "status": "Bloqueado",
+          "esperado": null,
+          "observado": "nenhum dos 8 defeitos está \"Resolvido\" e o código do app não mudou desde a build do Ciclo 1; não há correção para retestar."
+        }
+      ]
+    },
+    {
+      "caso": "CT-REG-07",
+      "titulo": "Teste rápido de compatibilidade (smoke)",
+      "requisitos": "RNF06, RF06",
+      "prioridade": "Alta",
+      "itens": "IT-10",
+      "tipo_projetado": "Manual/Automático",
+      "tipo": "Automatizado (inspeção da build); dispositivos indisponíveis",
+      "massa_de_dados": "D01",
+      "data_hora": "2026-12-09 11h56",
+      "inicio": "2026-12-09T15:56:03.050Z",
+      "fim": "2026-12-09T15:56:03.050Z",
+      "status": "Bloqueado",
+      "resultado_esperado": "Fluxo do CT-REG-03 concluído em DV-01, DV-02, DV-04 e DV-05 com os mesmos resultados.",
+      "resultado_obtido": "Não executado nos dispositivos (DV-01, DV-02, DV-04, DV-05 indisponíveis para a execução automática).",
+      "obtido_curto": "Não executado nos dispositivos; build com minSdk 24 e iOS 15.1 (DV-04 em iOS 15.0 não instalaria)",
+      "defeitos": [
+        "DEF-07"
+      ],
+      "observacoes": [
+        "Configuração da build: minSdk 24 (Android 11 = API 30, instala); deployment target iOS 15.1 — acima de iOS 15.0, então a build não instalaria no DV-04 se ele estiver em 15.0 (DEF-07)."
+      ],
+      "divergencia": "Dispositivos DV-01, DV-02, DV-04 e DV-05 indisponíveis; só a configuração da build foi verificada.",
+      "evidencia": "evidencias/CT-REG-07/execucao-2026-12-09T15-56-03-050Z.json; captura evidencias/capturas-terminal/TR7.png",
+      "capturas": [
+        {
+          "arquivo": "TR7.png",
+          "descricao": "npm test -- CT-REG-07: Bloqueado (DV-01, DV-02, DV-04 e DV-05 indisponíveis)"
+        }
+      ],
+      "passos": [
+        {
+          "descricao": "DV-01 (Android 11): instalar a build e executar o fluxo do CT-REG-03",
+          "status": "Bloqueado",
+          "esperado": null,
+          "observado": "exige o dispositivo físico; não executado nesta rodada automática. Executar pelo roteiro manual (PT-01) e registrar à parte."
+        },
+        {
+          "descricao": "DV-02 (Android recente): instalar a build e executar o fluxo do CT-REG-03",
+          "status": "Bloqueado",
+          "esperado": null,
+          "observado": "exige o dispositivo físico; não executado nesta rodada automática. Executar pelo roteiro manual (PT-01) e registrar à parte."
+        },
+        {
+          "descricao": "DV-04 (iOS 15): instalar a build e executar o fluxo do CT-REG-03",
+          "status": "Bloqueado",
+          "esperado": null,
+          "observado": "exige o dispositivo físico; não executado nesta rodada automática. Executar pelo roteiro manual (PT-01) e registrar à parte."
+        },
+        {
+          "descricao": "DV-05 (iOS recente): instalar a build e executar o fluxo do CT-REG-03",
+          "status": "Bloqueado",
+          "esperado": null,
+          "observado": "exige o dispositivo físico; não executado nesta rodada automática. Executar pelo roteiro manual (PT-01) e registrar à parte."
+        }
+      ]
+    },
+    {
+      "caso": "CT-REG-08",
+      "titulo": "Regressão de desempenho",
+      "requisitos": "RNF02",
+      "prioridade": "Média",
+      "itens": "IT-07",
+      "tipo_projetado": "Automático",
+      "tipo": "Automatizado (Jest)",
+      "massa_de_dados": "D19 sem a linha de cabeçalho (D19-sem-cabecalho.csv)",
+      "data_hora": "2026-12-09 11h56",
+      "inicio": "2026-12-09T15:56:12.977Z",
+      "fim": "2026-12-09T15:56:19.451Z",
+      "status": "Bloqueado",
+      "resultado_esperado": "Média de até 120% da linha de base do Ciclo 3 e nunca acima de 120 s; resultados corretos (média 50,5000; variância 833,2500).",
+      "resultado_obtido": "Tempos: 2.13 s, 1.83 s, 1.86 s (média 1.94 s); resultados corretos; sem linha de base do Ciclo 3.",
+      "obtido_curto": "3 execuções corretas: 2,13 s, 1,83 s, 1,86 s (média 1,94 s, máximo 2,13 s); sem linha de base para o critério de 120%",
+      "defeitos": [],
+      "observacoes": [
+        "Massa: D19-sem-cabecalho.csv (= D19.csv sem a linha \"valores\", massa-de-dados/catalogo.json), usada porque o original é recusado pelo DEF-01. Divergência em relação ao projeto: dado de entrada sem cabeçalho.",
+        "Diagnóstico com o D19 original: HTTP 422 em 0.63 s: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceit (DEF-01 continua aberto).",
+        "Divergência de ambiente: medição no servidor local (loopback), sem dispositivo e sem Wi-Fi; o tempo não inclui a rede nem a renderização no app.",
+        "Fora do escopo do caso: com o D19 (cada valor de 1 a 100 repetido 17.000 vezes) a moda exibida lista os 100 valores; o catálogo da massa espera \"sem moda\". O CT-REG-08 verifica só média e variância, então isto não altera o status; fica para triagem (mesmo critério de moda do CT-FUN-25)."
+      ],
+      "divergencia": "Medido no servidor local (loopback), sem Wi-Fi e sem dispositivo; D19 sem a linha de cabeçalho; sem linha de base do Ciclo 3.",
+      "evidencia": "evidencias/CT-REG-08/execucao-2026-12-09T15-56-12-977Z.json; captura evidencias/capturas-terminal/TR8.png; resultados/automacao/junit-CT-REG-08.xml",
+      "capturas": [
+        {
+          "arquivo": "TR8.png",
+          "descricao": "npm test -- CT-REG-08: Bloqueado (linha de base do CT-INT-06 inexistente); 3 medições aprovadas"
+        }
+      ],
+      "passos": [
+        {
+          "descricao": "Execução 1: importar D19 (sem cabeçalho) e exibir resultados corretos em até 120 s",
+          "status": "Aprovado",
+          "esperado": "≤ 120 s; N = 1700000; média 50.5000; σ² 833.2500",
+          "observado": {
+            "tempo_s": 2.13,
+            "http": 200,
+            "mensagem": "Arquivo importado com sucesso.",
+            "N": 1700000,
+            "exibido": {
+              "media": "50.5000",
+              "mediana": "50.5000",
+              "moda": "1.0000, 2.0000, 3.0000, 4.0000, 5.0000, 6.0000, 7.0000, 8.0000, 9.0000, 10.0000, 11.0000, 12.0000, 13.0000, 14.0000, 15.0000, 16.0000, 17.0000, 18.0000, 19.0000, 20.0000, 21.0000, 22.0000, 23.0000, 24.0000, 25.0000, 26.0000, 27.0000, 28.0000, 29.0000, 30.0000, 31.0000, 32.0000, 33.0000, 34.0000, 35.0000, 36.0000, 37.0000, 38.0000, 39.0000, 40.0000, 41.0000, 42.0000, 43.0000, 44.0000, 45.0000, 46.0000, 47.0000, 48.0000, 49.0000, 50.0000, 51.0000, 52.0000, 53.0000, 54.0000, 55.0000, 56.0000, 57.0000, 58.0000, 59.0000, 60.0000, 61.0000, 62.0000, 63.0000, 64.0000, 65.0000, 66.0000, 67.0000, 68.0000, 69.0000, 70.0000, 71.0000, 72.0000, 73.0000, 74.0000, 75.0000, 76.0000, 77.0000, 78.0000, 79.0000, 80.0000, 81.0000, 82.0000, 83.0000, 84.0000, 85.0000, 86.0000, 87.0000, 88.0000, 89.0000, 90.0000, 91.0000, 92.0000, 93.0000, 94.0000, 95.0000, 96.0000, 97.0000, 98.0000, 99.0000, 100.0000",
+              "variancia": "833.2500",
+              "desvioPadrao": "28.8661"
+            }
+          }
+        },
+        {
+          "descricao": "Execução 2: importar D19 (sem cabeçalho) e exibir resultados corretos em até 120 s",
+          "status": "Aprovado",
+          "esperado": "≤ 120 s; N = 1700000; média 50.5000; σ² 833.2500",
+          "observado": {
+            "tempo_s": 1.83,
+            "http": 200,
+            "mensagem": "Arquivo importado com sucesso.",
+            "N": 1700000,
+            "exibido": {
+              "media": "50.5000",
+              "mediana": "50.5000",
+              "moda": "1.0000, 2.0000, 3.0000, 4.0000, 5.0000, 6.0000, 7.0000, 8.0000, 9.0000, 10.0000, 11.0000, 12.0000, 13.0000, 14.0000, 15.0000, 16.0000, 17.0000, 18.0000, 19.0000, 20.0000, 21.0000, 22.0000, 23.0000, 24.0000, 25.0000, 26.0000, 27.0000, 28.0000, 29.0000, 30.0000, 31.0000, 32.0000, 33.0000, 34.0000, 35.0000, 36.0000, 37.0000, 38.0000, 39.0000, 40.0000, 41.0000, 42.0000, 43.0000, 44.0000, 45.0000, 46.0000, 47.0000, 48.0000, 49.0000, 50.0000, 51.0000, 52.0000, 53.0000, 54.0000, 55.0000, 56.0000, 57.0000, 58.0000, 59.0000, 60.0000, 61.0000, 62.0000, 63.0000, 64.0000, 65.0000, 66.0000, 67.0000, 68.0000, 69.0000, 70.0000, 71.0000, 72.0000, 73.0000, 74.0000, 75.0000, 76.0000, 77.0000, 78.0000, 79.0000, 80.0000, 81.0000, 82.0000, 83.0000, 84.0000, 85.0000, 86.0000, 87.0000, 88.0000, 89.0000, 90.0000, 91.0000, 92.0000, 93.0000, 94.0000, 95.0000, 96.0000, 97.0000, 98.0000, 99.0000, 100.0000",
+              "variancia": "833.2500",
+              "desvioPadrao": "28.8661"
+            }
+          }
+        },
+        {
+          "descricao": "Execução 3: importar D19 (sem cabeçalho) e exibir resultados corretos em até 120 s",
+          "status": "Aprovado",
+          "esperado": "≤ 120 s; N = 1700000; média 50.5000; σ² 833.2500",
+          "observado": {
+            "tempo_s": 1.86,
+            "http": 200,
+            "mensagem": "Arquivo importado com sucesso.",
+            "N": 1700000,
+            "exibido": {
+              "media": "50.5000",
+              "mediana": "50.5000",
+              "moda": "1.0000, 2.0000, 3.0000, 4.0000, 5.0000, 6.0000, 7.0000, 8.0000, 9.0000, 10.0000, 11.0000, 12.0000, 13.0000, 14.0000, 15.0000, 16.0000, 17.0000, 18.0000, 19.0000, 20.0000, 21.0000, 22.0000, 23.0000, 24.0000, 25.0000, 26.0000, 27.0000, 28.0000, 29.0000, 30.0000, 31.0000, 32.0000, 33.0000, 34.0000, 35.0000, 36.0000, 37.0000, 38.0000, 39.0000, 40.0000, 41.0000, 42.0000, 43.0000, 44.0000, 45.0000, 46.0000, 47.0000, 48.0000, 49.0000, 50.0000, 51.0000, 52.0000, 53.0000, 54.0000, 55.0000, 56.0000, 57.0000, 58.0000, 59.0000, 60.0000, 61.0000, 62.0000, 63.0000, 64.0000, 65.0000, 66.0000, 67.0000, 68.0000, 69.0000, 70.0000, 71.0000, 72.0000, 73.0000, 74.0000, 75.0000, 76.0000, 77.0000, 78.0000, 79.0000, 80.0000, 81.0000, 82.0000, 83.0000, 84.0000, 85.0000, 86.0000, 87.0000, 88.0000, 89.0000, 90.0000, 91.0000, 92.0000, 93.0000, 94.0000, 95.0000, 96.0000, 97.0000, 98.0000, 99.0000, 100.0000",
+              "variancia": "833.2500",
+              "desvioPadrao": "28.8661"
+            }
+          }
+        },
+        {
+          "descricao": "Comparar a média com a linha de base do CT-INT-06 (Ciclo 3)",
+          "status": "Bloqueado",
+          "esperado": null,
+          "observado": "linha de base inexistente: não há evidência do CT-INT-06 no repositório (Ciclo 3 não executado/registrado)."
+        }
+      ],
+      "tempos": [
+        2.13,
+        1.83,
+        1.86
+      ]
+    },
+    {
+      "caso": "CT-FUN-16",
+      "titulo": "Amostra sem reposição",
+      "requisitos": "RF04, RN03",
+      "prioridade": "Alta",
+      "itens": "IT-03",
+      "tipo_projetado": "Automático",
+      "tipo": "Automatizado (Jest, script do Ciclo 1) – suíte de regressão 4.4.1",
+      "massa_de_dados": "D01, D02",
+      "data_hora": "2026-12-09 11h56",
+      "inicio": "2026-12-09T15:56:37.620Z",
+      "fim": "2026-12-09T15:56:38.633Z",
+      "status": "Reprovado",
+      "resultado_esperado": "Nenhuma amostra de D02 com valor repetido (25 valores distintos); em D01 nenhum valor acima da sua frequência no dataset (n = 2).",
+      "resultado_obtido": "Amostra 1 de D02: esperado 25 valores distintos (n = ⌈0,25 × 100⌉); obtido n = 100 com 100 distintos (fonte: POST /datasets/{id}/calcular (isAmostra=true)). | D01 (N = 8): esperado n = 2 e nenhum valor acima da sua frequência no dataset; obtido n = {\"8\":500} e 0 violação(ões) de frequência.",
+      "obtido_curto": "D02: n = 100 (esperado 25); D01: n = 8 nas 500 extrações (esperado 2), sem violação de frequência",
+      "defeitos": [
+        "DEF-02"
+      ],
+      "observacoes": [],
+      "divergencia": "Nenhuma: script Jest do Ciclo 1 reexecutado contra a build candidata, com a evidência gravada no Ciclo 4.",
+      "evidencia": "evidencias/suite/CT-FUN-16/execucao-2026-12-09T15-56-37-620Z.json; captura evidencias/capturas-terminal/suite CT-FUN-16.png; resultados/automacao/junit-suite-CT-FUN-16.xml",
+      "capturas": [
+        {
+          "arquivo": "suite CT-FUN-16.png",
+          "descricao": "npm run suite:ct-fun-16: Reprovado (D02 n = 100; D01 n = 8 nas 500 amostras)"
+        }
+      ],
+      "passos": [
+        {
+          "descricao": "Pré-condição: servidor de staging ativo e datasets D02 e D01 criados",
+          "status": "Aprovado",
+          "esperado": null,
+          "observado": {
+            "servidor": {
+              "url": "http://localhost:3999/api",
+              "status": 200
+            },
+            "datasets": {
+              "D02": "e133fa81-9d7c-4c3d-8600-2eb97f2abb13",
+              "D01": "058c708e-1cd6-49f3-be01-5b9196edbc3e"
+            }
+          }
+        },
+        {
+          "descricao": "Passo 1: com D02, extrair 20 amostras e conferir 25 valores distintos em cada",
+          "status": "Reprovado",
+          "esperado": null,
+          "observado": "Amostra 1 de D02: esperado 25 valores distintos (n = ⌈0,25 × 100⌉); obtido n = 100 com 100 distintos (fonte: POST /datasets/{id}/calcular (isAmostra=true))."
+        },
+        {
+          "descricao": "Passos 2 e 3: com D01, extrair 500 amostras e comparar frequências com o dataset",
+          "status": "Reprovado",
+          "esperado": null,
+          "observado": "D01 (N = 8): esperado n = 2 e nenhum valor acima da sua frequência no dataset; obtido n = {\"8\":500} e 0 violação(ões) de frequência."
+        }
+      ]
+    }
+  ],
+  "historico": [
+    {
+      "caso": "CT-REG-04",
+      "data_hora": "2026-12-09 10h58",
+      "inicio": "2026-12-09T14:58:17.847Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "1ª rodada: bases originais, com cabeçalho",
+      "evidencia": "evidencias/CT-REG-04/execucao-2026-12-09T14-58-17-847Z.json"
+    },
+    {
+      "caso": "CT-REG-08",
+      "data_hora": "2026-12-09 10h58",
+      "inicio": "2026-12-09T14:58:18.344Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "1ª rodada: bases originais, com cabeçalho",
+      "evidencia": "evidencias/CT-REG-08/execucao-2026-12-09T14-58-18-344Z.json"
+    },
+    {
+      "caso": "CT-REG-07",
+      "data_hora": "2026-12-09 10h58",
+      "inicio": "2026-12-09T14:58:26.442Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "1ª rodada: bases originais, com cabeçalho",
+      "evidencia": "evidencias/CT-REG-07/execucao-2026-12-09T14-58-26-442Z.json"
+    },
+    {
+      "caso": "CT-REG-03",
+      "data_hora": "2026-12-09 10h58",
+      "inicio": "2026-12-09T14:58:26.507Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "1ª rodada: bases originais, com cabeçalho",
+      "evidencia": "evidencias/CT-REG-03/execucao-2026-12-09T14-58-26-507Z.json"
+    },
+    {
+      "caso": "CT-REG-06",
+      "data_hora": "2026-12-09 10h58",
+      "inicio": "2026-12-09T14:58:26.588Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "1ª rodada: bases originais, com cabeçalho",
+      "evidencia": "evidencias/CT-REG-06/execucao-2026-12-09T14-58-26-588Z.json"
+    },
+    {
+      "caso": "CT-REG-05",
+      "data_hora": "2026-12-09 10h58",
+      "inicio": "2026-12-09T14:58:26.654Z",
+      "status": "Aprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "1ª rodada: bases originais, com cabeçalho",
+      "evidencia": "evidencias/CT-REG-05/execucao-2026-12-09T14-58-26-654Z.json"
+    },
+    {
+      "caso": "CT-REG-01",
+      "data_hora": "2026-12-09 10h58",
+      "inicio": "2026-12-09T14:58:26.775Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "1ª rodada: bases originais, com cabeçalho",
+      "evidencia": "evidencias/CT-REG-01/execucao-2026-12-09T14-58-26-775Z.json"
+    },
+    {
+      "caso": "CT-REG-02",
+      "data_hora": "2026-12-09 10h58",
+      "inicio": "2026-12-09T14:58:26.853Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "1ª rodada: bases originais, com cabeçalho",
+      "evidencia": "evidencias/CT-REG-02/execucao-2026-12-09T14-58-26-853Z.json"
+    },
+    {
+      "caso": "CT-FUN-16",
+      "data_hora": "2026-12-09 11h04",
+      "inicio": "2026-12-09T15:04:31.666Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/suite/CT-FUN-16/execucao-2026-12-09T15-04-31-666Z.json"
+    },
+    {
+      "caso": "CT-REG-08",
+      "data_hora": "2026-12-09 11h12",
+      "inicio": "2026-12-09T15:12:35.181Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-08/execucao-2026-12-09T15-12-35-181Z.json"
+    },
+    {
+      "caso": "CT-REG-04",
+      "data_hora": "2026-12-09 11h12",
+      "inicio": "2026-12-09T15:12:42.215Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-04/execucao-2026-12-09T15-12-42-215Z.json"
+    },
+    {
+      "caso": "CT-REG-02",
+      "data_hora": "2026-12-09 11h12",
+      "inicio": "2026-12-09T15:12:42.669Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-02/execucao-2026-12-09T15-12-42-669Z.json"
+    },
+    {
+      "caso": "CT-REG-03",
+      "data_hora": "2026-12-09 11h12",
+      "inicio": "2026-12-09T15:12:42.773Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-03/execucao-2026-12-09T15-12-42-773Z.json"
+    },
+    {
+      "caso": "CT-REG-01",
+      "data_hora": "2026-12-09 11h12",
+      "inicio": "2026-12-09T15:12:42.860Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-01/execucao-2026-12-09T15-12-42-860Z.json"
+    },
+    {
+      "caso": "CT-REG-07",
+      "data_hora": "2026-12-09 11h12",
+      "inicio": "2026-12-09T15:12:42.948Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-07/execucao-2026-12-09T15-12-42-948Z.json"
+    },
+    {
+      "caso": "CT-REG-06",
+      "data_hora": "2026-12-09 11h12",
+      "inicio": "2026-12-09T15:12:43.017Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-06/execucao-2026-12-09T15-12-43-017Z.json"
+    },
+    {
+      "caso": "CT-REG-05",
+      "data_hora": "2026-12-09 11h12",
+      "inicio": "2026-12-09T15:12:43.087Z",
+      "status": "Aprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-05/execucao-2026-12-09T15-12-43-087Z.json"
+    },
+    {
+      "caso": "CT-FUN-16",
+      "data_hora": "2026-12-09 11h12",
+      "inicio": "2026-12-09T15:12:43.862Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/suite/CT-FUN-16/execucao-2026-12-09T15-12-43-862Z.json"
+    },
+    {
+      "caso": "CT-REG-08",
+      "data_hora": "2026-12-09 11h47",
+      "inicio": "2026-12-09T15:47:42.455Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-08/execucao-2026-12-09T15-47-42-455Z.json"
+    },
+    {
+      "caso": "CT-REG-04",
+      "data_hora": "2026-12-09 11h47",
+      "inicio": "2026-12-09T15:47:49.413Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-04/execucao-2026-12-09T15-47-49-413Z.json"
+    },
+    {
+      "caso": "CT-REG-02",
+      "data_hora": "2026-12-09 11h47",
+      "inicio": "2026-12-09T15:47:49.871Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-02/execucao-2026-12-09T15-47-49-871Z.json"
+    },
+    {
+      "caso": "CT-REG-01",
+      "data_hora": "2026-12-09 11h47",
+      "inicio": "2026-12-09T15:47:49.974Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-01/execucao-2026-12-09T15-47-49-974Z.json"
+    },
+    {
+      "caso": "CT-REG-03",
+      "data_hora": "2026-12-09 11h47",
+      "inicio": "2026-12-09T15:47:50.064Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-03/execucao-2026-12-09T15-47-50-064Z.json"
+    },
+    {
+      "caso": "CT-REG-06",
+      "data_hora": "2026-12-09 11h47",
+      "inicio": "2026-12-09T15:47:50.142Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-06/execucao-2026-12-09T15-47-50-142Z.json"
+    },
+    {
+      "caso": "CT-REG-07",
+      "data_hora": "2026-12-09 11h47",
+      "inicio": "2026-12-09T15:47:50.209Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-07/execucao-2026-12-09T15-47-50-209Z.json"
+    },
+    {
+      "caso": "CT-REG-05",
+      "data_hora": "2026-12-09 11h47",
+      "inicio": "2026-12-09T15:47:50.274Z",
+      "status": "Aprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-05/execucao-2026-12-09T15-47-50-274Z.json"
+    },
+    {
+      "caso": "CT-REG-01",
+      "data_hora": "2026-12-09 11h48",
+      "inicio": "2026-12-09T15:48:22.032Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3000/api",
+      "classificacao": "Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste)",
+      "evidencia": "evidencias/CT-REG-01/execucao-2026-12-09T15-48-22-032Z.json"
+    },
+    {
+      "caso": "CT-REG-01",
+      "data_hora": "2026-12-09 11h48",
+      "inicio": "2026-12-09T15:48:32.697Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3000/api",
+      "classificacao": "Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste)",
+      "evidencia": "evidencias/CT-REG-01/execucao-2026-12-09T15-48-32-697Z.json"
+    },
+    {
+      "caso": "CT-REG-02",
+      "data_hora": "2026-12-09 11h49",
+      "inicio": "2026-12-09T15:49:49.439Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3000/api",
+      "classificacao": "Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste)",
+      "evidencia": "evidencias/CT-REG-02/execucao-2026-12-09T15-49-49-439Z.json"
+    },
+    {
+      "caso": "CT-REG-03",
+      "data_hora": "2026-12-09 11h50",
+      "inicio": "2026-12-09T15:50:04.964Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3000/api",
+      "classificacao": "Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste)",
+      "evidencia": "evidencias/CT-REG-03/execucao-2026-12-09T15-50-04-964Z.json"
+    },
+    {
+      "caso": "CT-REG-04",
+      "data_hora": "2026-12-09 11h50",
+      "inicio": "2026-12-09T15:50:20.224Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3000/api",
+      "classificacao": "Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste)",
+      "evidencia": "evidencias/CT-REG-04/execucao-2026-12-09T15-50-20-224Z.json"
+    },
+    {
+      "caso": "CT-REG-05",
+      "data_hora": "2026-12-09 11h51",
+      "inicio": "2026-12-09T15:51:23.755Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3000/api",
+      "classificacao": "Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste)",
+      "evidencia": "evidencias/CT-REG-05/execucao-2026-12-09T15-51-23-755Z.json"
+    },
+    {
+      "caso": "CT-REG-06",
+      "data_hora": "2026-12-09 11h51",
+      "inicio": "2026-12-09T15:51:40.956Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3000/api",
+      "classificacao": "Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste)",
+      "evidencia": "evidencias/CT-REG-06/execucao-2026-12-09T15-51-40-956Z.json"
+    },
+    {
+      "caso": "CT-REG-07",
+      "data_hora": "2026-12-09 11h51",
+      "inicio": "2026-12-09T15:51:56.714Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3000/api",
+      "classificacao": "Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste)",
+      "evidencia": "evidencias/CT-REG-07/execucao-2026-12-09T15-51-56-714Z.json"
+    },
+    {
+      "caso": "CT-REG-08",
+      "data_hora": "2026-12-09 11h52",
+      "inicio": "2026-12-09T15:52:12.533Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3000/api",
+      "classificacao": "Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste)",
+      "evidencia": "evidencias/CT-REG-08/execucao-2026-12-09T15-52-12-533Z.json"
+    },
+    {
+      "caso": "CT-REG-05",
+      "data_hora": "2026-12-09 11h52",
+      "inicio": "2026-12-09T15:52:51.016Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3000/api",
+      "classificacao": "Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste)",
+      "evidencia": "evidencias/CT-REG-05/execucao-2026-12-09T15-52-51-016Z.json"
+    },
+    {
+      "caso": "CT-REG-05",
+      "data_hora": "2026-12-09 11h53",
+      "inicio": "2026-12-09T15:53:18.448Z",
+      "status": "Aprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-05/execucao-2026-12-09T15-53-18-448Z.json"
+    },
+    {
+      "caso": "CT-REG-05",
+      "data_hora": "2026-12-09 11h54",
+      "inicio": "2026-12-09T15:54:37.978Z",
+      "status": "Aprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Repetição anterior (mesmo resultado da oficial)",
+      "evidencia": "evidencias/CT-REG-05/execucao-2026-12-09T15-54-37-978Z.json"
+    },
+    {
+      "caso": "CT-REG-01",
+      "data_hora": "2026-12-09 11h54",
+      "inicio": "2026-12-09T15:54:41.518Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Oficial (com captura de tela)",
+      "evidencia": "evidencias/CT-REG-01/execucao-2026-12-09T15-54-41-518Z.json"
+    },
+    {
+      "caso": "CT-REG-02",
+      "data_hora": "2026-12-09 11h55",
+      "inicio": "2026-12-09T15:55:02.824Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Oficial (com captura de tela)",
+      "evidencia": "evidencias/CT-REG-02/execucao-2026-12-09T15-55-02-824Z.json"
+    },
+    {
+      "caso": "CT-REG-03",
+      "data_hora": "2026-12-09 11h55",
+      "inicio": "2026-12-09T15:55:17.546Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Oficial (com captura de tela)",
+      "evidencia": "evidencias/CT-REG-03/execucao-2026-12-09T15-55-17-546Z.json"
+    },
+    {
+      "caso": "CT-REG-04",
+      "data_hora": "2026-12-09 11h55",
+      "inicio": "2026-12-09T15:55:27.264Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Oficial (com captura de tela)",
+      "evidencia": "evidencias/CT-REG-04/execucao-2026-12-09T15-55-27-264Z.json"
+    },
+    {
+      "caso": "CT-REG-05",
+      "data_hora": "2026-12-09 11h55",
+      "inicio": "2026-12-09T15:55:39.533Z",
+      "status": "Aprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Oficial (com captura de tela)",
+      "evidencia": "evidencias/CT-REG-05/execucao-2026-12-09T15-55-39-533Z.json"
+    },
+    {
+      "caso": "CT-REG-06",
+      "data_hora": "2026-12-09 11h55",
+      "inicio": "2026-12-09T15:55:51.874Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Oficial (com captura de tela)",
+      "evidencia": "evidencias/CT-REG-06/execucao-2026-12-09T15-55-51-874Z.json"
+    },
+    {
+      "caso": "CT-REG-07",
+      "data_hora": "2026-12-09 11h56",
+      "inicio": "2026-12-09T15:56:03.050Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Oficial (com captura de tela)",
+      "evidencia": "evidencias/CT-REG-07/execucao-2026-12-09T15-56-03-050Z.json"
+    },
+    {
+      "caso": "CT-REG-08",
+      "data_hora": "2026-12-09 11h56",
+      "inicio": "2026-12-09T15:56:12.977Z",
+      "status": "Bloqueado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Oficial (com captura de tela)",
+      "evidencia": "evidencias/CT-REG-08/execucao-2026-12-09T15-56-12-977Z.json"
+    },
+    {
+      "caso": "CT-FUN-16",
+      "data_hora": "2026-12-09 11h56",
+      "inicio": "2026-12-09T15:56:37.620Z",
+      "status": "Reprovado",
+      "api": "http://localhost:3999/api",
+      "classificacao": "Oficial (com captura de tela)",
+      "evidencia": "evidencias/suite/CT-FUN-16/execucao-2026-12-09T15-56-37-620Z.json"
+    }
+  ],
+  "primeira_rodada": [
+    {
+      "caso": "CT-REG-01",
+      "status": "Reprovado",
+      "defeitos": [
+        "DEF-02",
+        "DEF-06"
+      ],
+      "data_hora": "2026-12-09 10h58",
+      "evidencia": "evidencias/CT-REG-01/execucao-2026-12-09T14-58-26-775Z.json; captura evidencias/capturas-terminal/TR1.png",
+      "resultado_obtido": "Passo 1: falhou (HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.) · Passo 2: média 50.5000, mediana 50.5000, moda Amodal, σ² 833.2500, σ 28.8661 · Passo 3: tela \"25 elementos\", cálculo com n = 100 (esperado 25) · Passo 4: fórmulas ausentes: mediana, moda, desvio padrão"
+    },
+    {
+      "caso": "CT-REG-02",
+      "status": "Reprovado",
+      "defeitos": [
+        "DEF-02",
+        "DEF-06"
+      ],
+      "data_hora": "2026-12-09 10h58",
+      "evidencia": "evidencias/CT-REG-02/execucao-2026-12-09T14-58-26-853Z.json; captura evidencias/capturas-terminal/TR2.png",
+      "resultado_obtido": "Passo 1: falhou (HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores' na linha 1. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.) · Passo 2: média 50.5000, mediana 50.5000, moda Amodal, σ² 833.2500, σ 28.8661 · Passo 3: tela \"25 elementos\", cálculo com n = 100 (esperado 25) · Passo 4: fórmulas ausentes: mediana, moda, desvio padrão"
+    },
+    {
+      "caso": "CT-REG-03",
+      "status": "Reprovado",
+      "defeitos": [
+        "DEF-02",
+        "DEF-06"
+      ],
+      "data_hora": "2026-12-09 10h58",
+      "evidencia": "evidencias/CT-REG-03/execucao-2026-12-09T14-58-26-507Z.json; captura evidencias/capturas-terminal/TR3.png",
+      "resultado_obtido": "Passo 1: aceito, N = 8 · Passo 2: média 5.0000, mediana 4.5000, moda 4.0000, σ² 4.0000, σ 2.0000 · Passo 3: tela \"2 elementos\", cálculo com n = 8 (esperado 2) · Passo 4: fórmulas ausentes: mediana, moda, desvio padrão"
+    },
+    {
+      "caso": "CT-REG-04",
+      "status": "Reprovado",
+      "defeitos": [
+        "DEF-01",
+        "DEF-04"
+      ],
+      "data_hora": "2026-12-09 10h58",
+      "evidencia": "evidencias/CT-REG-04/execucao-2026-12-09T14-58-17-847Z.json; captura evidencias/capturas-terminal/TR4.png; captura evidencias/capturas-terminal/newman.png; captura evidencias/capturas-terminal/newman(2).png; captura evidencias/capturas-terminal/newman(3).png; resultados/newman/newman-reg04.json (Newman dentro do caso); resultados/newman/junit-newman-reg04.xml (Newman pela linha de comando, 11h59)",
+      "resultado_obtido": "Falharam: 01 – D04 – células vazias: Mensagem cita o motivo: células vazias (HTTP 422 \"Base de dados não tratada detectada. Valor inválido encontra\") | 02 – D05 – valores nulos (NaN, null, NA): Mensagem cita o motivo: valores nulos (HTTP 422 \"Base de dados não tratada detectada. Valor inválido encontra\") | 03 – D06 – valores não numéricos (12a, abc, 1O0): Mensagem cita o motivo: valor não numérico (HTTP 422 \"Base de dados não tratada detectada. Valor inválido encontra\")"
+    },
+    {
+      "caso": "CT-REG-05",
+      "status": "Aprovado",
+      "defeitos": [],
+      "data_hora": "2026-12-09 10h58",
+      "evidencia": "evidencias/CT-REG-05/execucao-2026-12-09T14-58-26-654Z.json; captura evidencias/capturas-terminal/TR5.png",
+      "resultado_obtido": "70 comparações em 7 conjuntos, todas iguais ao esperado."
+    },
+    {
+      "caso": "CT-REG-06",
+      "status": "Bloqueado",
+      "defeitos": [],
+      "data_hora": "2026-12-09 10h58",
+      "evidencia": "evidencias/CT-REG-06/execucao-2026-12-09T14-58-26-588Z.json; captura evidencias/capturas-terminal/TR6.png",
+      "resultado_obtido": "Não executado: 0 de 8 defeitos com situação \"Resolvido\"."
+    },
+    {
+      "caso": "CT-REG-07",
+      "status": "Bloqueado",
+      "defeitos": [
+        "DEF-07"
+      ],
+      "data_hora": "2026-12-09 10h58",
+      "evidencia": "evidencias/CT-REG-07/execucao-2026-12-09T14-58-26-442Z.json; captura evidencias/capturas-terminal/TR7.png",
+      "resultado_obtido": "Não executado nos dispositivos (DV-01, DV-02, DV-04, DV-05 indisponíveis para a execução automática)."
+    },
+    {
+      "caso": "CT-REG-08",
+      "status": "Reprovado",
+      "defeitos": [
+        "DEF-01"
+      ],
+      "data_hora": "2026-12-09 10h58",
+      "evidencia": "evidencias/CT-REG-08/execucao-2026-12-09T14-58-18-344Z.json; captura evidencias/capturas-terminal/TR8.png; resultados/automacao/junit-CT-REG-08.xml",
+      "resultado_obtido": "Tempos: 0.66 s, 0.64 s, 0.64 s (média 0.65 s); resultados iniciais não exibidos; sem linha de base do Ciclo 3."
+    }
+  ],
+  "defeitos": [
+    {
+      "id": "DEF-01",
+      "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+      "Severidade": "S2 – Alta",
+      "Requisitos": "RF02, RF03, RN01",
+      "Casos": "CT-FUN-06, CT-FUN-07, CT-FUN-09, CT-FUN-13, CT-FUN-14, CT-FUN-34, CT-FUN-35, CT-FUN-36. Nos CT-FUN-10 e 11 o arquivo só pôde ser testado sem a linha de cabeçalho (casos aprovados assim).",
+      "Build / commit": "`8289705` · Samsung Galaxy A51, Android 13 (Expo Go) e servidor local Node v24.19.0",
+      "Descrição": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+      "Como reproduzir": "No app: Importar → \"Selecionar arquivo CSV ou XLSX\" → D02.csv (cabeçalho \"valores\" + 1..100) → \"Erro no Upload – Base de dados não tratada detectada. Valor inválido encontrado: 'valores'\". Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100 (confirmado no celular e pela API).",
+      "Local provável": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)",
+      "Evidência": "Capturas: [CT-FUN-06 (D02.csv)](https://drive.google.com/file/d/1DzkAkdZGYqTFRzaY4L69VxJunkusifQN/view), [CT-FUN-07 (D03.xlsx)](https://drive.google.com/file/d/1xv2wq8KOPvYTCNr_rlisrV2tnlJetl__/view), [CT-FUN-09 (D04)](https://drive.google.com/file/d/1mOl0O93PxlueAw3qjnmx_9dICldeiHOY/view), [CT-FUN-10 (D05, 1ª tentativa)](https://drive.google.com/file/d/1lQ5fK_lN5R9lLo7GMaBJksH9RFyfaecB/view), [CT-FUN-11 (D06, 1ª tentativa)](https://drive.google.com/file/d/12MMkJrbM-iomvunC1grDTzTRjIeog10R/view), [CT-FUN-13 (D09)](https://drive.google.com/file/d/1rpIiVURc-7jBd55hkQT6YmT7fi7cq62T/view). JSON da API: evidencias/CT-FUN-06/, 07/, 09/, 10/, 11/, 13/, 14/",
+      "ciclo4": {
+        "situacao": "Reproduzido",
+        "casos": "CT-REG-01, CT-REG-02, CT-REG-04, CT-REG-08 (diagnóstico com o arquivo original)",
+        "obs": "Os arquivos originais com a linha \"valores\" (D02, D03, D04, D05, D06, D19) continuam recusados com HTTP 422 \"Valor inválido encontrado: 'valores'\". Para não bloquear os fluxos, a rodada válida usou as variantes sem cabeçalho; o defeito aparece no diagnóstico de cada caso."
+      }
+    },
+    {
+      "id": "DEF-02",
+      "titulo": "Amostragem aleatória simples (RF04) não implementada",
+      "Severidade": "S1 – Crítica",
+      "Requisitos": "RF04, RN03, RF06",
+      "Casos": "CT-FUN-15, CT-FUN-16, CT-FUN-17, CT-FUN-18, CT-FUN-19, CT-FUN-24",
+      "Build / commit": "`8289705` · Samsung Galaxy A51, Android 13 (Expo Go) e servidor local Node v24.19.0",
+      "Descrição": "Não existe extração de amostra. Com \"Deseja retirar amostra?\" ligado, a Calculadora só mostra \"Coleta ativa: Calculando sobre uma amostra de 25 elementos (25% do total)\": os valores sorteados não aparecem em nenhuma tela (observado no celular nos CT-FUN-15, 18 e 24). Pela API, o interruptor só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro (n = 100). É um resultado estatístico incorreto sem aviso (critério S1).",
+      "Como reproduzir": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+      "Local provável": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)",
+      "Evidência": "Capturas do Jest: [CT-FUN-16](https://drive.google.com/file/d/1W6f0zHSUQeiM0XN7y9KLo6_JKf_7HhU8/view) (execucao-2026-12-09T00-03-59-036Z.json) e [CT-FUN-19](https://drive.google.com/file/d/1Jr3aH7CxZ8N1NbEAlNdRH_hkM6Q3BMI7/view) (execucao-2026-12-09T00-05-23-998Z.json); [CT-FUN-17](https://drive.google.com/file/d/16g2KCrjLJSk4bYUaO5MBQu2cThZmR0Yp/view) (mensagem de coleta ativa). Registro da testadora nos CT-FUN-15, 18 e 24. JSON da API: evidencias/CT-FUN-15/, 17/, 18/, 24/",
+      "ciclo4": {
+        "situacao": "Reproduzido",
+        "casos": "CT-REG-01, CT-REG-02, CT-REG-03, CT-FUN-16 (suíte)",
+        "obs": "Com \"amostra\" ligada, o cálculo usa o dataset inteiro: n = 100 no D02/D03 (esperado 25) e n = 8 no D01 (esperado 2). No CT-FUN-16, n = 100 e n = 8 em todas as extrações."
+      }
+    },
+    {
+      "id": "DEF-03",
+      "titulo": "Tamanho da amostra exibido com arredondamento comum em vez de ⌈0,25 × N⌉",
+      "Severidade": "S3 – Média",
+      "Requisitos": "RF04, RN03",
+      "Casos": "CT-FUN-17, CT-FUN-27",
+      "Build / commit": "`8289705` · Samsung Galaxy A51, Android 13 (Expo Go) e servidor local Node v24.19.0",
+      "Descrição": "A Calculadora mostra Math.round(0,25 × N): N = 1 → 0 e N = 5 → 1, quando o esperado é 1 e 2 (mínimo 1).",
+      "Como reproduzir": "Inserir um único valor manualmente, ligar \"Deseja retirar amostra?\" → \"Coleta ativa: Calculando sobre uma amostra de 0 elementos (25% do total).\" (observado no celular).",
+      "Local provável": "frontend/src/screens/Calculadora/Calculadora.screen.jsx (tamanhoAmostraCalculado)",
+      "Evidência": "[Captura CT-FUN-17](https://drive.google.com/file/d/16g2KCrjLJSk4bYUaO5MBQu2cThZmR0Yp/view); evidencias/CT-FUN-17/",
+      "ciclo4": {
+        "situacao": "Não exercitado",
+        "casos": "—",
+        "obs": "Os casos do Ciclo 4 usam N = 100 e N = 8, em que Math.round e ⌈0,25 × N⌉ dão o mesmo n (25 e 2). Nenhum caso do Ciclo 4 tem N = 1 ou N = 5."
+      }
+    },
+    {
+      "id": "DEF-04",
+      "titulo": "Células vazias são ignoradas em silêncio na importação",
+      "Severidade": "S2 – Alta",
+      "Requisitos": "RF03, RN02",
+      "Casos": "CT-FUN-09",
+      "Build / commit": "`8289705` · Samsung Galaxy A51, Android 13 (Expo Go) e servidor local Node v24.19.0",
+      "Descrição": "Encontrado ao isolar a causa do CT-FUN-09: sem o cabeçalho, o D04 (3 células vazias) é aceito com N = 97 e nenhum aviso. A validação aceita dado inválido (critério S2). Hoje fica mascarado pelo DEF-01.",
+      "Como reproduzir": "Importar D04.csv sem a 1ª linha → HTTP 200, N = 97.",
+      "Local provável": "backend/src/services/dataset.service.js (if (!valorString) continue)",
+      "Evidência": "[Captura CT-FUN-09](https://drive.google.com/file/d/1mOl0O93PxlueAw3qjnmx_9dICldeiHOY/view) (rejeição mascarada pelo cabeçalho); diagnóstico sem cabeçalho em evidencias/CT-FUN-09/execucao-api-*.json",
+      "ciclo4": {
+        "situacao": "Reproduzido",
+        "casos": "CT-REG-04",
+        "obs": "D04 sem cabeçalho aceito com HTTP 200 e N = 97; as 3 células vazias foram ignoradas sem aviso e um dataset foi criado."
+      }
+    },
+    {
+      "id": "DEF-05",
+      "titulo": "Medidas incorretas com um único valor (N = 1)",
+      "Severidade": "S1 – Crítica",
+      "Requisitos": "RF06",
+      "Casos": "CT-FUN-27",
+      "Build / commit": "`8289705` · Samsung Galaxy A51, Android 13 (Expo Go) e servidor local Node v24.19.0",
+      "Descrição": "Com D17 = 42 a moda aparece como \"Amodal\" (esperado 42), e a variância e o desvio padrão amostrais aparecem como 0,0000 em vez de \"indisponível\" (hipótese AT-06). Resultado estatístico incorreto sem aviso.",
+      "Como reproduzir": "Inserir 42, calcular populacional e amostral.",
+      "Local provável": "backend/src/patterns/strategy/dados-*/…nao-agrupado.js (moda só quando maxFreq > 1; variância = 0 quando n = 1)",
+      "Evidência": "[Captura CT-FUN-27](https://drive.google.com/file/d/11LY6jsVVmeGIvSsGFAsWH816IlSWzscv/view) (moda \"Amodal\", σ² 0.0000); evidencias/CT-FUN-27/",
+      "ciclo4": {
+        "situacao": "Não exercitado",
+        "casos": "—",
+        "obs": "O conjunto de ouro do CT-REG-05 (D01, D11 a D16) não inclui N = 1 (D17)."
+      }
+    },
+    {
+      "id": "DEF-06",
+      "titulo": "Mediana, moda e desvio padrão exibidos sem fórmula",
+      "Severidade": "S3 – Média",
+      "Requisitos": "RF07",
+      "Casos": "CT-FUN-32",
+      "Build / commit": "`8289705` · Samsung Galaxy A51, Android 13 (Expo Go) e servidor local Node v24.19.0",
+      "Descrição": "As telas de resultado mostram fórmulas só para média e variância; mediana, moda e desvio padrão aparecem sem fórmula.",
+      "Como reproduzir": "Carregar D01 → Calculadora → Não agrupados → Dados populacionais.",
+      "Local provável": "frontend/src/screens/Calculos/ResultadoPopulacional.screen.jsx e ResultadoAmostral.screen.jsx",
+      "Evidência": "[Captura do resultado populacional de D01](https://drive.google.com/file/d/1KBPBJfEBqctdx9YnxoCs2TMHCeL0Kice/view) (fórmula só em média e variância); evidencias/CT-FUN-32/",
+      "ciclo4": {
+        "situacao": "Reproduzido",
+        "casos": "CT-REG-01, CT-REG-02, CT-REG-03",
+        "obs": "Inspeção das telas de resultado: fórmulas presentes só para média e variância; ausentes para mediana, moda e desvio padrão."
+      }
+    },
+    {
+      "id": "DEF-07",
+      "titulo": "Versões mínimas de SO diferentes do RNF06",
+      "Severidade": "S2 – Alta",
+      "Requisitos": "RNF06",
+      "Casos": "CT-FUN-37",
+      "Build / commit": "`8289705` · Samsung Galaxy A51, Android 13 (Expo Go) e servidor local Node v24.19.0",
+      "Descrição": "O projeto Expo não declara mínimos; valem os padrões do Expo SDK 54 / React Native 0.81: minSdk 24 (Android 7) e iOS 15.1. Android 7–10 são aceitos e iPhones com iOS 15.0 não instalam o app.",
+      "Como reproduzir": "Ver frontend/app.json (sem expo-build-properties) e node_modules/react-native (minSdk 24; min_ios_version_supported 15.1).",
+      "Local provável": "frontend/app.json",
+      "Evidência": "evidencias/CT-FUN-37/",
+      "ciclo4": {
+        "situacao": "Confirmado por inspeção",
+        "casos": "CT-REG-07",
+        "obs": "A build continua com minSdk 24 e deployment target iOS 15.1; o DV-04 (iOS 15) não instalaria a build se estiver em 15.0."
+      }
+    },
+    {
+      "id": "DEF-08",
+      "titulo": "Arquivo com várias colunas: sem escolha de coluna e colunas misturadas",
+      "Severidade": "S2 – Alta",
+      "Requisitos": "RF02, RN01, RN02",
+      "Casos": "CT-FUN-13, CT-FUN-14",
+      "Build / commit": "`8289705` · Samsung Galaxy A51, Android 13 (Expo Go) e servidor local Node v24.19.0",
+      "Descrição": "O D09 é rejeitado por causa da coluna de texto \"id\", e não há como escolher \"idade\" ou \"nota\" (hipótese AT-04). Isolando a causa no CT-FUN-14: sem cabeçalho, o D10a é aceito como uma lista única [3.5, 10, 4.25, 20, 6, 30], misturando x e y. O D10b (decimal com vírgula e \";\") é rejeitado.",
+      "Como reproduzir": "Importar D09.csv → 422 \"Valor inválido encontrado: 'id'\".",
+      "Local provável": "backend/src/services/dataset.service.js (todas as colunas achatadas em headers = [col_0])",
+      "Evidência": "[Captura CT-FUN-13 (D09, 'id')](https://drive.google.com/file/d/1rpIiVURc-7jBd55hkQT6YmT7fi7cq62T/view); evidencias/CT-FUN-13/, evidencias/CT-FUN-14/",
+      "ciclo4": {
+        "situacao": "Não exercitado",
+        "casos": "—",
+        "obs": "Os casos do Ciclo 4 não usam arquivos com várias colunas (D09, D10)."
+      }
+    }
+  ]
+}

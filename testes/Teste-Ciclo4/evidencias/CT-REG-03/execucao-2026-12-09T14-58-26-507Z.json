@@ -1,0 +1,87 @@
+{
+  "caso": "CT-REG-03",
+  "titulo": "Fluxo completo com entrada manual",
+  "requisitos": "RF01, RF04, RF06, RF07, RN01, RN03",
+  "prioridade": "Alta",
+  "massa_de_dados": "D01",
+  "resultado_esperado": "Valores iguais aos esperados (média 5,0000; mediana 4,5000; moda 4; variância 4,0000; desvio padrão 2,0000); amostra com 2 valores; fórmulas exibidas.",
+  "inicio": "2026-12-09T14:58:26.507Z",
+  "fim": "2026-12-09T14:58:26.526Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "build_commit": "697e0df",
+    "node": "v24.19.0",
+    "servidor": "Linux 7.0.0-44-generic x64",
+    "dispositivo": "Nenhum (execução automática por API e inspeção do código do app)"
+  },
+  "passos": [
+    {
+      "descricao": "Inserir D01",
+      "esperado": "aceito, N = 8",
+      "observado": "HTTP 201, N = 8",
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Conferir os cálculos populacionais",
+      "esperado": {
+        "media": "5.0000",
+        "mediana": "4.5000",
+        "moda": [
+          "4.0000"
+        ],
+        "variancia": "4.0000",
+        "desvioPadrao": "2.0000"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "5.0000",
+          "mediana": "4.5000",
+          "moda": "4.0000",
+          "variancia": "4.0000",
+          "desvioPadrao": "2.0000"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Extrair a amostra: n = 2",
+      "esperado": "n = 2",
+      "observado": {
+        "texto_na_tela": "amostra de 2 elementos (Math.round(linhasAtuais * 0.25))",
+        "n_usado_no_calculo": 8
+      },
+      "status": "Reprovado"
+    },
+    {
+      "descricao": "Conferir os cálculos amostrais sobre a amostra extraída",
+      "esperado": "medidas calculadas sobre os 2 valores da amostra",
+      "observado": "o cálculo amostral usa os 8 valores do dataset inteiro (só troca o divisor para n − 1): média 5.0000, s² 4.5714",
+      "status": "Reprovado"
+    },
+    {
+      "descricao": "Conferir as fórmulas dos resultados (média, mediana, moda, variância, desvio padrão)",
+      "esperado": null,
+      "observado": {
+        "presentes": [
+          "média",
+          "variância"
+        ],
+        "ausentes": [
+          "mediana",
+          "moda",
+          "desvio padrão"
+        ]
+      },
+      "status": "Reprovado"
+    }
+  ],
+  "status": "Reprovado",
+  "resultado_obtido": "Passo 1: aceito, N = 8 · Passo 2: média 5.0000, mediana 4.5000, moda 4.0000, σ² 4.0000, σ 2.0000 · Passo 3: tela \"2 elementos\", cálculo com n = 8 (esperado 2) · Passo 4: fórmulas ausentes: mediana, moda, desvio padrão",
+  "defeitos": [
+    "DEF-02",
+    "DEF-06"
+  ],
+  "observacoes": []
+}

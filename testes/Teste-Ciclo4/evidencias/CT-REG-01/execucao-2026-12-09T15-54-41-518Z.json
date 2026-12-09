@@ -1,0 +1,87 @@
+{
+  "caso": "CT-REG-01",
+  "titulo": "Fluxo completo com arquivo CSV",
+  "requisitos": "RF02, RF03, RF04, RF06, RF07, RN01, RN02, RN03",
+  "prioridade": "Alta",
+  "massa_de_dados": "D02 sem a linha de cabeçalho (D02-sem-cabecalho.csv)",
+  "resultado_esperado": "Valores iguais aos esperados (média 50,5000; mediana 50,5000; variância 833,2500; desvio padrão 28,8661); amostra com 25 valores; fórmulas exibidas; nenhuma falha.",
+  "inicio": "2026-12-09T15:54:41.518Z",
+  "fim": "2026-12-09T15:54:41.562Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "build_commit": "697e0df",
+    "node": "v24.19.0",
+    "servidor": "Linux 7.0.0-44-generic x64",
+    "dispositivo": "Nenhum (execução automática por API e inspeção do código do app)"
+  },
+  "passos": [
+    {
+      "descricao": "Importar D02 (sem cabeçalho)",
+      "esperado": "aceito, N = 100",
+      "observado": "HTTP 200: Arquivo importado com sucesso.",
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Conferir os cálculos populacionais",
+      "esperado": {
+        "media": "50.5000",
+        "mediana": "50.5000",
+        "moda": "sem moda",
+        "variancia": "833.2500",
+        "desvioPadrao": "28.8661"
+      },
+      "observado": {
+        "http": 200,
+        "exibido": {
+          "media": "50.5000",
+          "mediana": "50.5000",
+          "moda": "Amodal",
+          "variancia": "833.2500",
+          "desvioPadrao": "28.8661"
+        },
+        "divergencias": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Extrair a amostra: n = 25",
+      "esperado": "n = 25",
+      "observado": {
+        "texto_na_tela": "amostra de 25 elementos (Math.round(linhasAtuais * 0.25))",
+        "n_usado_no_calculo": 100
+      },
+      "status": "Reprovado"
+    },
+    {
+      "descricao": "Conferir os cálculos amostrais sobre a amostra extraída",
+      "esperado": "medidas calculadas sobre os 25 valores da amostra",
+      "observado": "o cálculo amostral usa os 100 valores do dataset inteiro (só troca o divisor para n − 1): média 50.5000, s² 841.6667",
+      "status": "Reprovado"
+    },
+    {
+      "descricao": "Conferir as fórmulas dos resultados (média, mediana, moda, variância, desvio padrão)",
+      "esperado": null,
+      "observado": {
+        "presentes": [
+          "média",
+          "variância"
+        ],
+        "ausentes": [
+          "mediana",
+          "moda",
+          "desvio padrão"
+        ]
+      },
+      "status": "Reprovado"
+    }
+  ],
+  "status": "Reprovado",
+  "resultado_obtido": "Passo 1: aceito, N = 100 · Passo 2: média 50.5000, mediana 50.5000, moda Amodal, σ² 833.2500, σ 28.8661 · Passo 3: tela \"25 elementos\", cálculo com n = 100 (esperado 25) · Passo 4: fórmulas ausentes: mediana, moda, desvio padrão",
+  "defeitos": [
+    "DEF-02",
+    "DEF-06"
+  ],
+  "observacoes": [
+    "Massa: D02-sem-cabecalho.csv (= D02.csv sem a linha \"valores\", ver massa-de-dados/catalogo.json), usada porque o arquivo original é recusado pelo DEF-01. Divergência em relação ao projeto: dado de entrada sem cabeçalho. Diagnóstico: D02.csv original → HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceit (DEF-01 continua aberto)."
+  ]
+}

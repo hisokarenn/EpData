@@ -1,0 +1,107 @@
+{
+  "descricao": "Variantes sem cabeçalho da massa do Ciclo 1 (ver gerar_massa_sem_cabecalho.py). D07a, D07c e D09/D10 não entram: o cabeçalho delas é o próprio dado testado ou não é usado no Ciclo 4.",
+  "conjuntos": {
+    "D02-sem-cabecalho": {
+      "origem": "D02.csv",
+      "como_foi_gerado": "cópia de 'D02 copy.csv' (criado pela Test Lead), conferido = D02.csv sem a 1ª linha",
+      "casos_de_teste": [
+        "CT-REG-01"
+      ],
+      "arquivo": "D02-sem-cabecalho.csv",
+      "bytes": 292,
+      "sha256": "93d4e5c77838e0aa5cb6647c385c810a7c2782bf769029e6c420052048ab22bb",
+      "esperado": {
+        "N": 100,
+        "media": "50.5000",
+        "mediana": "50.5000",
+        "moda": "sem moda",
+        "variancia_populacional": "833.2500",
+        "desvio_padrao_populacional": "28.8661",
+        "variancia_amostral": "841.6667",
+        "desvio_padrao_amostral": "29.0115",
+        "tamanho_amostra_25pct": 25
+      }
+    },
+    "D03-sem-cabecalho": {
+      "origem": "D03.xlsx",
+      "como_foi_gerado": "D03.xlsx regerado pelo gerador do Ciclo 1 sem a linha 'valores' (A1..A100 = 1..100)",
+      "casos_de_teste": [
+        "CT-REG-02"
+      ],
+      "arquivo": "D03-sem-cabecalho.xlsx",
+      "bytes": 6369,
+      "sha256": "c6a82dc79eaa1c2040f4bb905d6865cb4eb8ecc7d673ac4a529716b7f3ea3926",
+      "esperado": {
+        "N": 100,
+        "media": "50.5000",
+        "mediana": "50.5000",
+        "moda": "sem moda",
+        "variancia_populacional": "833.2500",
+        "desvio_padrao_populacional": "28.8661",
+        "variancia_amostral": "841.6667",
+        "desvio_padrao_amostral": "29.0115",
+        "tamanho_amostra_25pct": 25
+      }
+    },
+    "D04-sem-cabecalho": {
+      "origem": "D04.csv",
+      "como_foi_gerado": "D04.csv sem a 1ª linha ('valores')",
+      "casos_de_teste": [
+        "CT-REG-04"
+      ],
+      "arquivo": "D04-sem-cabecalho.csv",
+      "bytes": 286,
+      "sha256": "94989f0a14b91f6d1a72e97490e64e4574f4966791354631cc30837d2fb357b7",
+      "esperado": {
+        "resultado": "upload rejeitado; nenhum dataset carregado"
+      }
+    },
+    "D05-sem-cabecalho": {
+      "origem": "D05.csv",
+      "como_foi_gerado": "D05.csv sem a 1ª linha ('valores')",
+      "casos_de_teste": [
+        "CT-REG-04"
+      ],
+      "arquivo": "D05-sem-cabecalho.csv",
+      "bytes": 295,
+      "sha256": "b2296baa646c518952a4797e77ab824d08c92c96cb74213930c3a54916ad8aa1",
+      "esperado": {
+        "resultado": "upload rejeitado; nenhum dataset carregado"
+      }
+    },
+    "D06-sem-cabecalho": {
+      "origem": "D06.csv",
+      "como_foi_gerado": "D06.csv sem a 1ª linha ('valores')",
+      "casos_de_teste": [
+        "CT-REG-04"
+      ],
+      "arquivo": "D06-sem-cabecalho.csv",
+      "bytes": 295,
+      "sha256": "4fb1a6c908100cddb3df44b0ac0ec01a6d1385aba99e1c8528085f6c1f5aed76",
+      "esperado": {
+        "resultado": "upload rejeitado; nenhum dataset carregado"
+      }
+    },
+    "D19-sem-cabecalho": {
+      "origem": "D19.csv",
+      "como_foi_gerado": "D19.csv sem a 1ª linha ('valores')",
+      "casos_de_teste": [
+        "CT-REG-08"
+      ],
+      "arquivo": "D19-sem-cabecalho.csv",
+      "bytes": 4964000,
+      "sha256": "0a091e2790842097c709413f4958708d3a8ed177151209aeed6536d9fcf72276",
+      "esperado": {
+        "N": 1700000,
+        "media": "50.5000",
+        "mediana": "50.5000",
+        "moda": "sem moda",
+        "variancia_populacional": "833.2500",
+        "desvio_padrao_populacional": "28.8661",
+        "variancia_amostral": "833.2505",
+        "desvio_padrao_amostral": "28.8661",
+        "tamanho_amostra_25pct": 425000
+      }
+    }
+  }
+}

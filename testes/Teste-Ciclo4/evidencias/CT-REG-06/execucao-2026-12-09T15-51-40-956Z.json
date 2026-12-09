@@ -1,0 +1,33 @@
+{
+  "caso": "CT-REG-06",
+  "titulo": "Reteste de defeitos corrigidos e vizinhança",
+  "requisitos": "Requisitos dos defeitos reexaminados",
+  "prioridade": "Alta",
+  "massa_de_dados": "Casos de origem de cada defeito e dois casos relacionados",
+  "resultado_esperado": "Defeito não reproduzido; casos relacionados aprovados; situação atualizada (Fechado ou Reaberto).",
+  "inicio": "2026-12-09T15:51:40.956Z",
+  "fim": "2026-12-09T15:51:40.959Z",
+  "ambiente": {
+    "api": "http://localhost:3000/api",
+    "build_commit": "697e0df",
+    "node": "v24.19.0",
+    "servidor": "Linux 7.0.0-44-generic x64",
+    "dispositivo": "Nenhum (execução automática por API e inspeção do código do app)"
+  },
+  "passos": [
+    {
+      "descricao": "Pré-condição: lista de defeitos com situação \"Resolvido\" e build correspondente",
+      "esperado": null,
+      "observado": "nenhum dos 8 defeitos está \"Resolvido\" e o código do app não mudou desde a build do Ciclo 1; não há correção para retestar.",
+      "status": "Bloqueado"
+    }
+  ],
+  "status": "Bloqueado",
+  "resultado_obtido": "Não executado: 0 de 8 defeitos com situação \"Resolvido\".",
+  "defeitos": [],
+  "observacoes": [
+    "Situação dos defeitos (resultados/defeitos.md do Ciclo 1): DEF-01 Novo; DEF-02 Novo; DEF-03 Novo; DEF-04 Novo; DEF-05 Novo; DEF-06 Novo; DEF-07 Novo; DEF-08 Novo.",
+    "Código do app (backend/src, frontend/src, app.json) alterado desde a build do Ciclo 1 (8289705): nenhuma alteração.",
+    "Reteste previsto por defeito (origem + 2 relacionados): DEF-01 → CT-FUN-06, CT-FUN-07, CT-REG-01; DEF-02 → CT-FUN-15, CT-FUN-16, CT-FUN-18; DEF-03 → CT-FUN-17, CT-FUN-15, CT-REG-03; DEF-04 → CT-FUN-09, CT-FUN-10, CT-REG-04; DEF-05 → CT-FUN-27, CT-FUN-26, CT-REG-05; DEF-06 → CT-FUN-32, CT-FUN-33, CT-REG-01; DEF-07 → CT-FUN-37, CT-FUN-34, CT-REG-07; DEF-08 → CT-FUN-13, CT-FUN-14, CT-FUN-06."
+  ]
+}

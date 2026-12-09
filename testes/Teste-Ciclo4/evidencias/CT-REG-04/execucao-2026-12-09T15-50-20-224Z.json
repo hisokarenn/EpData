@@ -1,0 +1,29 @@
+{
+  "caso": "CT-REG-04",
+  "titulo": "Matriz de rejeição de dados inválidos",
+  "requisitos": "RF01, RF02, RF03, RN01, RN02",
+  "prioridade": "Alta",
+  "massa_de_dados": "D04, D05 e D06 sem a linha de cabeçalho; D07a a D07c; D08a a D08d; entrada manual \"abc\"",
+  "resultado_esperado": "Todas as entradas são rejeitadas com mensagem do motivo; nenhum dataset criado.",
+  "inicio": "2026-12-09T15:50:20.224Z",
+  "fim": "2026-12-09T15:50:20.234Z",
+  "ambiente": {
+    "api": "http://localhost:3000/api",
+    "build_commit": "697e0df",
+    "node": "v24.19.0",
+    "servidor": "Linux 7.0.0-44-generic x64",
+    "dispositivo": "Nenhum (execução automática por API e inspeção do código do app)"
+  },
+  "passos": [
+    {
+      "descricao": "Pré-condição: servidor da build candidata respondendo",
+      "esperado": null,
+      "observado": "BLOQUEADO: servidor indisponível em http://localhost:3000/api (ECONNREFUSED)",
+      "status": "Bloqueado"
+    }
+  ],
+  "status": "Bloqueado",
+  "resultado_obtido": "",
+  "defeitos": [],
+  "observacoes": []
+}

@@ -1,0 +1,177 @@
+{
+  "caso": "CT-REG-04",
+  "titulo": "Matriz de rejeição de dados inválidos",
+  "requisitos": "RF01, RF02, RF03, RN01, RN02",
+  "prioridade": "Alta",
+  "massa_de_dados": "D04, D05 e D06 sem a linha de cabeçalho; D07a a D07c; D08a a D08d; entrada manual \"abc\"",
+  "resultado_esperado": "Todas as entradas são rejeitadas com mensagem do motivo; nenhum dataset criado.",
+  "inicio": "2026-12-09T15:47:49.413Z",
+  "fim": "2026-12-09T15:47:49.792Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "build_commit": "697e0df",
+    "node": "v24.19.0",
+    "servidor": "Linux 7.0.0-44-generic x64",
+    "dispositivo": "Nenhum (execução automática por API e inspeção do código do app)"
+  },
+  "passos": [
+    {
+      "descricao": "Newman: 00 – Contagem inicial de datasets",
+      "esperado": "Servidor responde",
+      "observado": {
+        "http": 200,
+        "mensagem": "",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 01 – D04 – células vazias [sem cabeçalho]",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: células vazias",
+      "observado": {
+        "http": 200,
+        "mensagem": "Arquivo importado com sucesso.",
+        "asserts_falhos": [
+          "Rejeitado (HTTP 4xx)",
+          "Nenhum dataset criado na resposta",
+          "Mensagem cita o motivo: células vazias"
+        ]
+      },
+      "status": "Reprovado"
+    },
+    {
+      "descricao": "Newman: 02 – D05 – valores nulos (NaN, null, NA) [sem cabeçalho]",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: valores nulos",
+      "observado": {
+        "http": 422,
+        "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'NaN'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 03 – D06 – valores não numéricos (12a, abc, 1O0) [sem cabeçalho]",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: valor não numérico",
+      "observado": {
+        "http": 422,
+        "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: '12a'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 04 – D07a – só colunas de texto",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta",
+      "observado": {
+        "http": 422,
+        "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'nome'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 05 – D07b – arquivo vazio",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta",
+      "observado": {
+        "http": 422,
+        "mensagem": "A base enviada não possui dados suficientes para análise estatística.",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 06 – D07c – só cabeçalho",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta",
+      "observado": {
+        "http": 422,
+        "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 07 – D08a – .txt",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: formatos aceitos .csv e .xlsx",
+      "observado": {
+        "http": 400,
+        "mensagem": "Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 08 – D08b – .pdf",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: formatos aceitos .csv e .xlsx",
+      "observado": {
+        "http": 400,
+        "mensagem": "Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 09 – D08c – .xls",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: formatos aceitos .csv e .xlsx",
+      "observado": {
+        "http": 400,
+        "mensagem": "Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 10 – D08d – .json",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem de erro presente; Nenhum dataset criado na resposta; Mensagem cita o motivo: formatos aceitos .csv e .xlsx",
+      "observado": {
+        "http": 400,
+        "mensagem": "Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 11 – Entrada manual \"abc\"",
+      "esperado": "Rejeitado (HTTP 4xx); Mensagem cita o valor inválido; Nenhum dataset criado na resposta",
+      "observado": {
+        "http": 400,
+        "mensagem": "O valor 'abc' não é um número válido.",
+        "asserts_falhos": []
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Newman: 12 – Nenhum dataset criado (contagem final)",
+      "esperado": "Quantidade de datasets igual à inicial",
+      "observado": {
+        "http": 200,
+        "mensagem": "",
+        "asserts_falhos": [
+          "Quantidade de datasets igual à inicial"
+        ]
+      },
+      "status": "Reprovado"
+    },
+    {
+      "descricao": "App: entrada manual \"abc\" rejeitada antes do envio, com mensagem",
+      "esperado": null,
+      "observado": "A inserção aceita apenas números inteiros e decimais. Certifique-se de usar espaços ou quebras de linha para separá-los e ponto para decimais (Ex: 10.5).",
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Passo 2: repetir manualmente um arquivo de cada tipo pelo aplicativo (Android e iOS)",
+      "esperado": null,
+      "observado": "passo manual (PT-01); não faz parte da execução automática. Registrar à parte quando executado no dispositivo.",
+      "status": "Bloqueado"
+    }
+  ],
+  "status": "Reprovado",
+  "resultado_obtido": "Falharam: 01 – D04 – células vazias [sem cabeçalho]: Rejeitado (HTTP 4xx), Nenhum dataset criado na resposta, Mensagem cita o motivo: células vazias (HTTP 200 \"Arquivo importado com sucesso.\") | 12 – Nenhum dataset criado (contagem final): Quantidade de datasets igual à inicial (HTTP 200 \"\")",
+  "defeitos": [
+    "DEF-04"
+  ],
+  "observacoes": [
+    "Relatórios do Newman: resultados/newman/junit-newman-reg04.xml e newman-reg04.json (42 asserções, 4 falhas).",
+    "Massa: D04, D05 e D06 sem a linha \"valores\" (massa-de-dados/catalogo.json), como no CT-FUN-10 e 11 do Ciclo 1; com o cabeçalho, a recusa acontece pelo cabeçalho (DEF-01) e o motivo testado não é verificado. Divergência em relação ao projeto: dado de entrada sem cabeçalho.",
+    "Diagnóstico com os arquivos originais: D04.csv original → HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sis | D05.csv original → HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sis | D06.csv original → HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sis."
+  ]
+}

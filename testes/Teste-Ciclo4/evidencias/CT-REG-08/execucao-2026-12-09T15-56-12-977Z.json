@@ -1,0 +1,87 @@
+{
+  "caso": "CT-REG-08",
+  "titulo": "Regressão de desempenho",
+  "requisitos": "RNF02",
+  "prioridade": "Média",
+  "massa_de_dados": "D19 sem a linha de cabeçalho (D19-sem-cabecalho.csv)",
+  "resultado_esperado": "Média de até 120% da linha de base do Ciclo 3 e nunca acima de 120 s; resultados corretos (média 50,5000; variância 833,2500).",
+  "inicio": "2026-12-09T15:56:12.977Z",
+  "fim": "2026-12-09T15:56:19.451Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "build_commit": "697e0df",
+    "node": "v24.19.0",
+    "servidor": "Linux 7.0.0-44-generic x64",
+    "dispositivo": "Nenhum (execução automática por API e inspeção do código do app)"
+  },
+  "passos": [
+    {
+      "descricao": "Execução 1: importar D19 (sem cabeçalho) e exibir resultados corretos em até 120 s",
+      "esperado": "≤ 120 s; N = 1700000; média 50.5000; σ² 833.2500",
+      "observado": {
+        "tempo_s": 2.13,
+        "http": 200,
+        "mensagem": "Arquivo importado com sucesso.",
+        "N": 1700000,
+        "exibido": {
+          "media": "50.5000",
+          "mediana": "50.5000",
+          "moda": "1.0000, 2.0000, 3.0000, 4.0000, 5.0000, 6.0000, 7.0000, 8.0000, 9.0000, 10.0000, 11.0000, 12.0000, 13.0000, 14.0000, 15.0000, 16.0000, 17.0000, 18.0000, 19.0000, 20.0000, 21.0000, 22.0000, 23.0000, 24.0000, 25.0000, 26.0000, 27.0000, 28.0000, 29.0000, 30.0000, 31.0000, 32.0000, 33.0000, 34.0000, 35.0000, 36.0000, 37.0000, 38.0000, 39.0000, 40.0000, 41.0000, 42.0000, 43.0000, 44.0000, 45.0000, 46.0000, 47.0000, 48.0000, 49.0000, 50.0000, 51.0000, 52.0000, 53.0000, 54.0000, 55.0000, 56.0000, 57.0000, 58.0000, 59.0000, 60.0000, 61.0000, 62.0000, 63.0000, 64.0000, 65.0000, 66.0000, 67.0000, 68.0000, 69.0000, 70.0000, 71.0000, 72.0000, 73.0000, 74.0000, 75.0000, 76.0000, 77.0000, 78.0000, 79.0000, 80.0000, 81.0000, 82.0000, 83.0000, 84.0000, 85.0000, 86.0000, 87.0000, 88.0000, 89.0000, 90.0000, 91.0000, 92.0000, 93.0000, 94.0000, 95.0000, 96.0000, 97.0000, 98.0000, 99.0000, 100.0000",
+          "variancia": "833.2500",
+          "desvioPadrao": "28.8661"
+        }
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Execução 2: importar D19 (sem cabeçalho) e exibir resultados corretos em até 120 s",
+      "esperado": "≤ 120 s; N = 1700000; média 50.5000; σ² 833.2500",
+      "observado": {
+        "tempo_s": 1.83,
+        "http": 200,
+        "mensagem": "Arquivo importado com sucesso.",
+        "N": 1700000,
+        "exibido": {
+          "media": "50.5000",
+          "mediana": "50.5000",
+          "moda": "1.0000, 2.0000, 3.0000, 4.0000, 5.0000, 6.0000, 7.0000, 8.0000, 9.0000, 10.0000, 11.0000, 12.0000, 13.0000, 14.0000, 15.0000, 16.0000, 17.0000, 18.0000, 19.0000, 20.0000, 21.0000, 22.0000, 23.0000, 24.0000, 25.0000, 26.0000, 27.0000, 28.0000, 29.0000, 30.0000, 31.0000, 32.0000, 33.0000, 34.0000, 35.0000, 36.0000, 37.0000, 38.0000, 39.0000, 40.0000, 41.0000, 42.0000, 43.0000, 44.0000, 45.0000, 46.0000, 47.0000, 48.0000, 49.0000, 50.0000, 51.0000, 52.0000, 53.0000, 54.0000, 55.0000, 56.0000, 57.0000, 58.0000, 59.0000, 60.0000, 61.0000, 62.0000, 63.0000, 64.0000, 65.0000, 66.0000, 67.0000, 68.0000, 69.0000, 70.0000, 71.0000, 72.0000, 73.0000, 74.0000, 75.0000, 76.0000, 77.0000, 78.0000, 79.0000, 80.0000, 81.0000, 82.0000, 83.0000, 84.0000, 85.0000, 86.0000, 87.0000, 88.0000, 89.0000, 90.0000, 91.0000, 92.0000, 93.0000, 94.0000, 95.0000, 96.0000, 97.0000, 98.0000, 99.0000, 100.0000",
+          "variancia": "833.2500",
+          "desvioPadrao": "28.8661"
+        }
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Execução 3: importar D19 (sem cabeçalho) e exibir resultados corretos em até 120 s",
+      "esperado": "≤ 120 s; N = 1700000; média 50.5000; σ² 833.2500",
+      "observado": {
+        "tempo_s": 1.86,
+        "http": 200,
+        "mensagem": "Arquivo importado com sucesso.",
+        "N": 1700000,
+        "exibido": {
+          "media": "50.5000",
+          "mediana": "50.5000",
+          "moda": "1.0000, 2.0000, 3.0000, 4.0000, 5.0000, 6.0000, 7.0000, 8.0000, 9.0000, 10.0000, 11.0000, 12.0000, 13.0000, 14.0000, 15.0000, 16.0000, 17.0000, 18.0000, 19.0000, 20.0000, 21.0000, 22.0000, 23.0000, 24.0000, 25.0000, 26.0000, 27.0000, 28.0000, 29.0000, 30.0000, 31.0000, 32.0000, 33.0000, 34.0000, 35.0000, 36.0000, 37.0000, 38.0000, 39.0000, 40.0000, 41.0000, 42.0000, 43.0000, 44.0000, 45.0000, 46.0000, 47.0000, 48.0000, 49.0000, 50.0000, 51.0000, 52.0000, 53.0000, 54.0000, 55.0000, 56.0000, 57.0000, 58.0000, 59.0000, 60.0000, 61.0000, 62.0000, 63.0000, 64.0000, 65.0000, 66.0000, 67.0000, 68.0000, 69.0000, 70.0000, 71.0000, 72.0000, 73.0000, 74.0000, 75.0000, 76.0000, 77.0000, 78.0000, 79.0000, 80.0000, 81.0000, 82.0000, 83.0000, 84.0000, 85.0000, 86.0000, 87.0000, 88.0000, 89.0000, 90.0000, 91.0000, 92.0000, 93.0000, 94.0000, 95.0000, 96.0000, 97.0000, 98.0000, 99.0000, 100.0000",
+          "variancia": "833.2500",
+          "desvioPadrao": "28.8661"
+        }
+      },
+      "status": "Aprovado"
+    },
+    {
+      "descricao": "Comparar a média com a linha de base do CT-INT-06 (Ciclo 3)",
+      "esperado": null,
+      "observado": "linha de base inexistente: não há evidência do CT-INT-06 no repositório (Ciclo 3 não executado/registrado).",
+      "status": "Bloqueado"
+    }
+  ],
+  "status": "Bloqueado",
+  "resultado_obtido": "Tempos: 2.13 s, 1.83 s, 1.86 s (média 1.94 s); resultados corretos; sem linha de base do Ciclo 3.",
+  "defeitos": [],
+  "observacoes": [
+    "Massa: D19-sem-cabecalho.csv (= D19.csv sem a linha \"valores\", massa-de-dados/catalogo.json), usada porque o original é recusado pelo DEF-01. Divergência em relação ao projeto: dado de entrada sem cabeçalho.",
+    "Diagnóstico com o D19 original: HTTP 422 em 0.63 s: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceit (DEF-01 continua aberto).",
+    "Divergência de ambiente: medição no servidor local (loopback), sem dispositivo e sem Wi-Fi; o tempo não inclui a rede nem a renderização no app."
+  ]
+}

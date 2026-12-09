@@ -1,0 +1,53 @@
+
+> epdata-testes-ciclo4-regressao@1.0.0 suite:ct-fun-16
+> cd ../../ciclo-1-funcionais/automacao && EPDATA_DIR_EVIDENCIAS=../../Teste-Ciclo4/evidencias/suite JEST_JUNIT_OUTPUT_DIR=../../Teste-Ciclo4/resultados/automacao JEST_JUNIT_OUTPUT_NAME=junit-suite-CT-FUN-16.xml npx jest CT-FUN-16
+
+  console.log
+    [CT-FUN-16] status: Reprovado | evidencia: ../../Teste-Ciclo4/evidencias/suite/CT-FUN-16/execucao-2026-12-09T15-12-43-862Z.json
+
+      at RegistroExecucao.log [as salvar] (lib/evidencia.js:66:13)
+
+FAIL CT-FUN-16/CT-FUN-16.test.js
+  CT-FUN-16 – Amostra sem reposição (RF04, RN03)
+    ✕ Passo 1: D02 – 20 amostras consecutivas, cada uma com 25 valores distintos (4 ms)
+    ✕ Passos 2 e 3: D01 – 500 amostras (n = 2) sem exceder a frequência de cada valor no dataset (924 ms)
+
+  ● CT-FUN-16 – Amostra sem reposição (RF04, RN03) › Passo 1: D02 – 20 amostras consecutivas, cada uma com 25 valores distintos
+
+    Amostra 1 de D02: esperado 25 valores distintos (n = ⌈0,25 × 100⌉); obtido n = 100 com 100 distintos (fonte: POST /datasets/{id}/calcular (isAmostra=true)).
+
+      71 | /** Erro de verificacao que carrega o que foi observado (vai para a evidencia). */
+      72 | function falha(mensagem, observado) {
+    > 73 |   const e = new Error(mensagem);
+         |             ^
+      74 |   e.observado = observado;
+      75 |   return e;
+      76 | }
+
+      at falha (lib/evidencia.js:73:13)
+      at falha (CT-FUN-16/CT-FUN-16.test.js:57:17)
+      at RegistroExecucao.passo (lib/evidencia.js:46:29)
+      at Object.<anonymous> (CT-FUN-16/CT-FUN-16.test.js:48:5)
+
+  ● CT-FUN-16 – Amostra sem reposição (RF04, RN03) › Passos 2 e 3: D01 – 500 amostras (n = 2) sem exceder a frequência de cada valor no dataset
+
+    D01 (N = 8): esperado n = 2 e nenhum valor acima da sua frequência no dataset; obtido n = {"8":500} e 0 violação(ões) de frequência.
+
+      71 | /** Erro de verificacao que carrega o que foi observado (vai para a evidencia). */
+      72 | function falha(mensagem, observado) {
+    > 73 |   const e = new Error(mensagem);
+         |             ^
+      74 |   e.observado = observado;
+      75 |   return e;
+      76 | }
+
+      at falha (lib/evidencia.js:73:13)
+      at falha (CT-FUN-16/CT-FUN-16.test.js:97:15)
+      at RegistroExecucao.passo (lib/evidencia.js:46:29)
+      at Object.<anonymous> (CT-FUN-16/CT-FUN-16.test.js:71:5)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        1.123 s, estimated 2 s
+Ran all test suites matching /CT-FUN-16/i.

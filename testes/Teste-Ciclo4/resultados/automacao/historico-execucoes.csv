@@ -1,0 +1,48 @@
+caso,data_hora,status,api,classificacao,evidencia
+CT-REG-04,2026-12-09 10h58,Reprovado,http://localhost:3999/api,"1ª rodada: bases originais, com cabeçalho",evidencias/CT-REG-04/execucao-2026-12-09T14-58-17-847Z.json
+CT-REG-08,2026-12-09 10h58,Reprovado,http://localhost:3999/api,"1ª rodada: bases originais, com cabeçalho",evidencias/CT-REG-08/execucao-2026-12-09T14-58-18-344Z.json
+CT-REG-07,2026-12-09 10h58,Bloqueado,http://localhost:3999/api,"1ª rodada: bases originais, com cabeçalho",evidencias/CT-REG-07/execucao-2026-12-09T14-58-26-442Z.json
+CT-REG-03,2026-12-09 10h58,Reprovado,http://localhost:3999/api,"1ª rodada: bases originais, com cabeçalho",evidencias/CT-REG-03/execucao-2026-12-09T14-58-26-507Z.json
+CT-REG-06,2026-12-09 10h58,Bloqueado,http://localhost:3999/api,"1ª rodada: bases originais, com cabeçalho",evidencias/CT-REG-06/execucao-2026-12-09T14-58-26-588Z.json
+CT-REG-05,2026-12-09 10h58,Aprovado,http://localhost:3999/api,"1ª rodada: bases originais, com cabeçalho",evidencias/CT-REG-05/execucao-2026-12-09T14-58-26-654Z.json
+CT-REG-01,2026-12-09 10h58,Reprovado,http://localhost:3999/api,"1ª rodada: bases originais, com cabeçalho",evidencias/CT-REG-01/execucao-2026-12-09T14-58-26-775Z.json
+CT-REG-02,2026-12-09 10h58,Reprovado,http://localhost:3999/api,"1ª rodada: bases originais, com cabeçalho",evidencias/CT-REG-02/execucao-2026-12-09T14-58-26-853Z.json
+CT-FUN-16,2026-12-09 11h04,Reprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/suite/CT-FUN-16/execucao-2026-12-09T15-04-31-666Z.json
+CT-REG-08,2026-12-09 11h12,Bloqueado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-08/execucao-2026-12-09T15-12-35-181Z.json
+CT-REG-04,2026-12-09 11h12,Reprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-04/execucao-2026-12-09T15-12-42-215Z.json
+CT-REG-02,2026-12-09 11h12,Reprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-02/execucao-2026-12-09T15-12-42-669Z.json
+CT-REG-03,2026-12-09 11h12,Reprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-03/execucao-2026-12-09T15-12-42-773Z.json
+CT-REG-01,2026-12-09 11h12,Reprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-01/execucao-2026-12-09T15-12-42-860Z.json
+CT-REG-07,2026-12-09 11h12,Bloqueado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-07/execucao-2026-12-09T15-12-42-948Z.json
+CT-REG-06,2026-12-09 11h12,Bloqueado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-06/execucao-2026-12-09T15-12-43-017Z.json
+CT-REG-05,2026-12-09 11h12,Aprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-05/execucao-2026-12-09T15-12-43-087Z.json
+CT-FUN-16,2026-12-09 11h12,Reprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/suite/CT-FUN-16/execucao-2026-12-09T15-12-43-862Z.json
+CT-REG-08,2026-12-09 11h47,Bloqueado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-08/execucao-2026-12-09T15-47-42-455Z.json
+CT-REG-04,2026-12-09 11h47,Reprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-04/execucao-2026-12-09T15-47-49-413Z.json
+CT-REG-02,2026-12-09 11h47,Reprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-02/execucao-2026-12-09T15-47-49-871Z.json
+CT-REG-01,2026-12-09 11h47,Reprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-01/execucao-2026-12-09T15-47-49-974Z.json
+CT-REG-03,2026-12-09 11h47,Reprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-03/execucao-2026-12-09T15-47-50-064Z.json
+CT-REG-06,2026-12-09 11h47,Bloqueado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-06/execucao-2026-12-09T15-47-50-142Z.json
+CT-REG-07,2026-12-09 11h47,Bloqueado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-07/execucao-2026-12-09T15-47-50-209Z.json
+CT-REG-05,2026-12-09 11h47,Aprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-05/execucao-2026-12-09T15-47-50-274Z.json
+CT-REG-01,2026-12-09 11h48,Bloqueado,http://localhost:3000/api,Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste),evidencias/CT-REG-01/execucao-2026-12-09T15-48-22-032Z.json
+CT-REG-01,2026-12-09 11h48,Bloqueado,http://localhost:3000/api,Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste),evidencias/CT-REG-01/execucao-2026-12-09T15-48-32-697Z.json
+CT-REG-02,2026-12-09 11h49,Bloqueado,http://localhost:3000/api,Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste),evidencias/CT-REG-02/execucao-2026-12-09T15-49-49-439Z.json
+CT-REG-03,2026-12-09 11h50,Bloqueado,http://localhost:3000/api,Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste),evidencias/CT-REG-03/execucao-2026-12-09T15-50-04-964Z.json
+CT-REG-04,2026-12-09 11h50,Bloqueado,http://localhost:3000/api,Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste),evidencias/CT-REG-04/execucao-2026-12-09T15-50-20-224Z.json
+CT-REG-05,2026-12-09 11h51,Bloqueado,http://localhost:3000/api,Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste),evidencias/CT-REG-05/execucao-2026-12-09T15-51-23-755Z.json
+CT-REG-06,2026-12-09 11h51,Bloqueado,http://localhost:3000/api,Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste),evidencias/CT-REG-06/execucao-2026-12-09T15-51-40-956Z.json
+CT-REG-07,2026-12-09 11h51,Bloqueado,http://localhost:3000/api,Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste),evidencias/CT-REG-07/execucao-2026-12-09T15-51-56-714Z.json
+CT-REG-08,2026-12-09 11h52,Bloqueado,http://localhost:3000/api,Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste),evidencias/CT-REG-08/execucao-2026-12-09T15-52-12-533Z.json
+CT-REG-05,2026-12-09 11h52,Bloqueado,http://localhost:3000/api,Invalidada: servidor não alcançado (EPDATA_API_URL na porta 3000; erro de configuração do ambiente de teste),evidencias/CT-REG-05/execucao-2026-12-09T15-52-51-016Z.json
+CT-REG-05,2026-12-09 11h53,Aprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-05/execucao-2026-12-09T15-53-18-448Z.json
+CT-REG-05,2026-12-09 11h54,Aprovado,http://localhost:3999/api,Repetição anterior (mesmo resultado da oficial),evidencias/CT-REG-05/execucao-2026-12-09T15-54-37-978Z.json
+CT-REG-01,2026-12-09 11h54,Reprovado,http://localhost:3999/api,Oficial (com captura de tela),evidencias/CT-REG-01/execucao-2026-12-09T15-54-41-518Z.json
+CT-REG-02,2026-12-09 11h55,Reprovado,http://localhost:3999/api,Oficial (com captura de tela),evidencias/CT-REG-02/execucao-2026-12-09T15-55-02-824Z.json
+CT-REG-03,2026-12-09 11h55,Reprovado,http://localhost:3999/api,Oficial (com captura de tela),evidencias/CT-REG-03/execucao-2026-12-09T15-55-17-546Z.json
+CT-REG-04,2026-12-09 11h55,Reprovado,http://localhost:3999/api,Oficial (com captura de tela),evidencias/CT-REG-04/execucao-2026-12-09T15-55-27-264Z.json
+CT-REG-05,2026-12-09 11h55,Aprovado,http://localhost:3999/api,Oficial (com captura de tela),evidencias/CT-REG-05/execucao-2026-12-09T15-55-39-533Z.json
+CT-REG-06,2026-12-09 11h55,Bloqueado,http://localhost:3999/api,Oficial (com captura de tela),evidencias/CT-REG-06/execucao-2026-12-09T15-55-51-874Z.json
+CT-REG-07,2026-12-09 11h56,Bloqueado,http://localhost:3999/api,Oficial (com captura de tela),evidencias/CT-REG-07/execucao-2026-12-09T15-56-03-050Z.json
+CT-REG-08,2026-12-09 11h56,Bloqueado,http://localhost:3999/api,Oficial (com captura de tela),evidencias/CT-REG-08/execucao-2026-12-09T15-56-12-977Z.json
+CT-FUN-16,2026-12-09 11h56,Reprovado,http://localhost:3999/api,Oficial (com captura de tela),evidencias/suite/CT-FUN-16/execucao-2026-12-09T15-56-37-620Z.json

@@ -1,0 +1,186 @@
+
+> epdata-testes-ciclo4-regressao@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js
+
+(node:18143) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  console.log
+    [CT-REG-08] Bloqueado · evidencias/CT-REG-08/execucao-2026-12-09T15-12-35-181Z.json
+
+      at Registro.salvar (lib/evidencia.mjs:66:13)
+
+FAIL casos/CT-REG-08.test.mjs (6.646 s)
+  ✕ CT-REG-08 – Regressão de desempenho (D19) (6551 ms)
+
+  ● CT-REG-08 – Regressão de desempenho (D19)
+
+    CT-REG-08: Bloqueado
+    [Bloqueado] Comparar a média com a linha de base do CT-INT-06 (Ciclo 3): linha de base inexistente: não há evidência do CT-INT-06 no repositório (Ciclo 3 não executado/registrado).
+
+      15 |     reg.salvar();
+      16 |   }
+    > 17 |   if (reg.status !== 'Aprovado') throw new Error(`${caso}: ${reg.status}\n${reg.resumoFalhas()}`);
+         |                                        ^
+      18 | }
+      19 |
+
+      at executarCaso (casos/_comum.mjs:17:40)
+
+(node:18143) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(node:18143) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+  console.log
+    [CT-REG-04] Reprovado · evidencias/CT-REG-04/execucao-2026-12-09T15-12-42-215Z.json
+
+      at Registro.salvar (lib/evidencia.mjs:66:13)
+
+FAIL casos/CT-REG-04.test.mjs
+  ✕ CT-REG-04 – Matriz de rejeição de dados inválidos (385 ms)
+
+  ● CT-REG-04 – Matriz de rejeição de dados inválidos
+
+    CT-REG-04: Reprovado
+    [Reprovado] Newman: 01 – D04 – células vazias [sem cabeçalho]: {"http":200,"mensagem":"Arquivo importado com sucesso.","asserts_falhos":["Rejeitado (HTTP 4xx)","Nenhum dataset criado na resposta","Mensagem cita o motivo: células vazias"]}
+    [Reprovado] Newman: 12 – Nenhum dataset criado (contagem final): {"http":200,"mensagem":"","asserts_falhos":["Quantidade de datasets igual à inicial"]}
+    [Bloqueado] Passo 2: repetir manualmente um arquivo de cada tipo pelo aplicativo (Android e iOS): passo manual (PT-01); não faz parte da execução automática. Registrar à parte quando executado no dispositivo.
+
+      15 |     reg.salvar();
+      16 |   }
+    > 17 |   if (reg.status !== 'Aprovado') throw new Error(`${caso}: ${reg.status}\n${reg.resumoFalhas()}`);
+         |                                        ^
+      18 | }
+      19 |
+
+      at executarCaso (casos/_comum.mjs:17:40)
+
+  console.log
+    [CT-REG-02] Reprovado · evidencias/CT-REG-02/execucao-2026-12-09T15-12-42-669Z.json
+
+      at Registro.salvar (lib/evidencia.mjs:66:13)
+
+FAIL casos/CT-REG-02.test.mjs
+  ✕ CT-REG-02 – Fluxo completo com arquivo XLSX (D03) (30 ms)
+
+  ● CT-REG-02 – Fluxo completo com arquivo XLSX (D03)
+
+    CT-REG-02: Reprovado
+    [Reprovado] Extrair a amostra: n = 25: {"texto_na_tela":"amostra de 25 elementos (Math.round(linhasAtuais * 0.25))","n_usado_no_calculo":100}
+    [Reprovado] Conferir os cálculos amostrais sobre a amostra extraída: o cálculo amostral usa os 100 valores do dataset inteiro (só troca o divisor para n − 1): média 50.5000, s² 841.6667
+    [Reprovado] Conferir as fórmulas dos resultados (média, mediana, moda, variância, desvio padrão): {"presentes":["média","variância"],"ausentes":["mediana","moda","desvio padrão"]}
+
+      15 |     reg.salvar();
+      16 |   }
+    > 17 |   if (reg.status !== 'Aprovado') throw new Error(`${caso}: ${reg.status}\n${reg.resumoFalhas()}`);
+         |                                        ^
+      18 | }
+      19 |
+
+      at executarCaso (casos/_comum.mjs:17:40)
+
+  console.log
+    [CT-REG-03] Reprovado · evidencias/CT-REG-03/execucao-2026-12-09T15-12-42-773Z.json
+
+      at Registro.salvar (lib/evidencia.mjs:66:13)
+
+FAIL casos/CT-REG-03.test.mjs
+  ✕ CT-REG-03 – Fluxo completo com entrada manual (D01) (15 ms)
+
+  ● CT-REG-03 – Fluxo completo com entrada manual (D01)
+
+    CT-REG-03: Reprovado
+    [Reprovado] Extrair a amostra: n = 2: {"texto_na_tela":"amostra de 2 elementos (Math.round(linhasAtuais * 0.25))","n_usado_no_calculo":8}
+    [Reprovado] Conferir os cálculos amostrais sobre a amostra extraída: o cálculo amostral usa os 8 valores do dataset inteiro (só troca o divisor para n − 1): média 5.0000, s² 4.5714
+    [Reprovado] Conferir as fórmulas dos resultados (média, mediana, moda, variância, desvio padrão): {"presentes":["média","variância"],"ausentes":["mediana","moda","desvio padrão"]}
+
+      15 |     reg.salvar();
+      16 |   }
+    > 17 |   if (reg.status !== 'Aprovado') throw new Error(`${caso}: ${reg.status}\n${reg.resumoFalhas()}`);
+         |                                        ^
+      18 | }
+      19 |
+
+      at executarCaso (casos/_comum.mjs:17:40)
+
+  console.log
+    [CT-REG-01] Reprovado · evidencias/CT-REG-01/execucao-2026-12-09T15-12-42-860Z.json
+
+      at Registro.salvar (lib/evidencia.mjs:66:13)
+
+FAIL casos/CT-REG-01.test.mjs
+  ✕ CT-REG-01 – Fluxo completo com arquivo CSV (D02) (23 ms)
+
+  ● CT-REG-01 – Fluxo completo com arquivo CSV (D02)
+
+    CT-REG-01: Reprovado
+    [Reprovado] Extrair a amostra: n = 25: {"texto_na_tela":"amostra de 25 elementos (Math.round(linhasAtuais * 0.25))","n_usado_no_calculo":100}
+    [Reprovado] Conferir os cálculos amostrais sobre a amostra extraída: o cálculo amostral usa os 100 valores do dataset inteiro (só troca o divisor para n − 1): média 50.5000, s² 841.6667
+    [Reprovado] Conferir as fórmulas dos resultados (média, mediana, moda, variância, desvio padrão): {"presentes":["média","variância"],"ausentes":["mediana","moda","desvio padrão"]}
+
+      15 |     reg.salvar();
+      16 |   }
+    > 17 |   if (reg.status !== 'Aprovado') throw new Error(`${caso}: ${reg.status}\n${reg.resumoFalhas()}`);
+         |                                        ^
+      18 | }
+      19 |
+
+      at executarCaso (casos/_comum.mjs:17:40)
+
+  console.log
+    [CT-REG-07] Bloqueado · evidencias/CT-REG-07/execucao-2026-12-09T15-12-42-948Z.json
+
+      at Registro.salvar (lib/evidencia.mjs:66:13)
+
+FAIL casos/CT-REG-07.test.mjs
+  ✕ CT-REG-07 – Smoke de compatibilidade (2 ms)
+
+  ● CT-REG-07 – Smoke de compatibilidade
+
+    CT-REG-07: Bloqueado
+    [Bloqueado] DV-01 (Android 11): instalar a build e executar o fluxo do CT-REG-03: exige o dispositivo físico; não executado nesta rodada automática. Executar pelo roteiro manual (PT-01) e registrar à parte.
+    [Bloqueado] DV-02 (Android recente): instalar a build e executar o fluxo do CT-REG-03: exige o dispositivo físico; não executado nesta rodada automática. Executar pelo roteiro manual (PT-01) e registrar à parte.
+    [Bloqueado] DV-04 (iOS 15): instalar a build e executar o fluxo do CT-REG-03: exige o dispositivo físico; não executado nesta rodada automática. Executar pelo roteiro manual (PT-01) e registrar à parte.
+    [Bloqueado] DV-05 (iOS recente): instalar a build e executar o fluxo do CT-REG-03: exige o dispositivo físico; não executado nesta rodada automática. Executar pelo roteiro manual (PT-01) e registrar à parte.
+
+      15 |     reg.salvar();
+      16 |   }
+    > 17 |   if (reg.status !== 'Aprovado') throw new Error(`${caso}: ${reg.status}\n${reg.resumoFalhas()}`);
+         |                                        ^
+      18 | }
+      19 |
+
+      at executarCaso (casos/_comum.mjs:17:40)
+
+  console.log
+    [CT-REG-06] Bloqueado · evidencias/CT-REG-06/execucao-2026-12-09T15-12-43-017Z.json
+
+      at Registro.salvar (lib/evidencia.mjs:66:13)
+
+FAIL casos/CT-REG-06.test.mjs
+  ✕ CT-REG-06 – Reteste de defeitos corrigidos e vizinhança (6 ms)
+
+  ● CT-REG-06 – Reteste de defeitos corrigidos e vizinhança
+
+    CT-REG-06: Bloqueado
+    [Bloqueado] Pré-condição: lista de defeitos com situação "Resolvido" e build correspondente: nenhum dos 8 defeitos está "Resolvido" e o código do app não mudou desde a build do Ciclo 1; não há correção para retestar.
+
+      15 |     reg.salvar();
+      16 |   }
+    > 17 |   if (reg.status !== 'Aprovado') throw new Error(`${caso}: ${reg.status}\n${reg.resumoFalhas()}`);
+         |                                        ^
+      18 | }
+      19 |
+
+      at executarCaso (casos/_comum.mjs:17:40)
+
+  console.log
+    [CT-REG-05] Aprovado · evidencias/CT-REG-05/execucao-2026-12-09T15-12-43-087Z.json
+
+      at Registro.salvar (lib/evidencia.mjs:66:13)
+
+PASS casos/CT-REG-05.test.mjs
+  ✓ CT-REG-05 – Conjunto de ouro de cálculos (63 ms)
+
+Test Suites: 7 failed, 1 passed, 8 total
+Tests:       7 failed, 1 passed, 8 total
+Snapshots:   0 total
+Time:        8.091 s, estimated 10 s
+Ran all test suites.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="1" failures="1" errors="0" time="6.603">
+  <testsuite name="undefined" errors="0" failures="1" skipped="0" timestamp="2026-12-09T15:56:12" time="6.572" tests="1">
+    <testcase classname="" name="CT-REG-08 – Regressão de desempenho (D19)" time="6.482">
+      <failure>Error: CT-REG-08: Bloqueado
+[Bloqueado] Comparar a média com a linha de base do CT-INT-06 (Ciclo 3): linha de base inexistente: não há evidência do CT-INT-06 no repositório (Ciclo 3 não executado/registrado).
+    at executarCaso (/home/karen/FACULDADE/EpData/EpData/testes/Teste-Ciclo4/automacao/casos/_comum.mjs:17:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

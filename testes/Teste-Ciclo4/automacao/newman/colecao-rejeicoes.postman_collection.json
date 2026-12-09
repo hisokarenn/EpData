@@ -1,0 +1,401 @@
+{
+  "info": {
+    "name": "EpData – CT-REG-04 – Matriz de rejeição de dados inválidos",
+    "description": "EPD-PRJ-001, seção 4.4, CT-REG-04, passo 1. Rodar com --working-dir apontando para testes/Teste-Ciclo4/massa-de-dados: D04, D05 e D06 sem a linha de cabeçalho (variantes do Ciclo 4); D07 e D08 da massa do Ciclo 1.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "total_inicial",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "00 – Contagem inicial de datasets",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Servidor responde', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('total_inicial', (pm.response.json().datasets || []).length);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 – D04 – células vazias [sem cabeçalho]",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "D04-sem-cabecalho.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem de erro presente', () => pm.expect(String(corpo.message || '')).to.not.be.empty);",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.datasetSummary).to.be.undefined);",
+              "pm.test('Mensagem cita o motivo: células vazias', () => pm.expect(String(corpo.message || '')).to.match(/vazi/i));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 – D05 – valores nulos (NaN, null, NA) [sem cabeçalho]",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "D05-sem-cabecalho.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem de erro presente', () => pm.expect(String(corpo.message || '')).to.not.be.empty);",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.datasetSummary).to.be.undefined);",
+              "pm.test('Mensagem cita o motivo: valores nulos', () => pm.expect(String(corpo.message || '')).to.match(/nul|NaN|'NA'/i));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 – D06 – valores não numéricos (12a, abc, 1O0) [sem cabeçalho]",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "D06-sem-cabecalho.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem de erro presente', () => pm.expect(String(corpo.message || '')).to.not.be.empty);",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.datasetSummary).to.be.undefined);",
+              "pm.test('Mensagem cita o motivo: valor não numérico', () => pm.expect(String(corpo.message || '')).to.match(/'12a'|'abc'|'1O0'|n[aã]o num[eé]ric/i));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 – D07a – só colunas de texto",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "../../ciclo-1-funcionais/massa-de-dados/D07/D07a.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem de erro presente', () => pm.expect(String(corpo.message || '')).to.not.be.empty);",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.datasetSummary).to.be.undefined);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 – D07b – arquivo vazio",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "../../ciclo-1-funcionais/massa-de-dados/D07/D07b.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem de erro presente', () => pm.expect(String(corpo.message || '')).to.not.be.empty);",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.datasetSummary).to.be.undefined);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 – D07c – só cabeçalho",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "../../ciclo-1-funcionais/massa-de-dados/D07/D07c.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem de erro presente', () => pm.expect(String(corpo.message || '')).to.not.be.empty);",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.datasetSummary).to.be.undefined);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 – D08a – .txt",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "../../ciclo-1-funcionais/massa-de-dados/D08/dados.txt"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem de erro presente', () => pm.expect(String(corpo.message || '')).to.not.be.empty);",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.datasetSummary).to.be.undefined);",
+              "pm.test('Mensagem cita o motivo: formatos aceitos .csv e .xlsx', () => pm.expect(String(corpo.message || '')).to.match(/\\.csv[\\s\\S]*\\.xlsx|\\.xlsx[\\s\\S]*\\.csv/i));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 – D08b – .pdf",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "../../ciclo-1-funcionais/massa-de-dados/D08/dados.pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem de erro presente', () => pm.expect(String(corpo.message || '')).to.not.be.empty);",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.datasetSummary).to.be.undefined);",
+              "pm.test('Mensagem cita o motivo: formatos aceitos .csv e .xlsx', () => pm.expect(String(corpo.message || '')).to.match(/\\.csv[\\s\\S]*\\.xlsx|\\.xlsx[\\s\\S]*\\.csv/i));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 – D08c – .xls",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "../../ciclo-1-funcionais/massa-de-dados/D08/dados.xls"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem de erro presente', () => pm.expect(String(corpo.message || '')).to.not.be.empty);",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.datasetSummary).to.be.undefined);",
+              "pm.test('Mensagem cita o motivo: formatos aceitos .csv e .xlsx', () => pm.expect(String(corpo.message || '')).to.match(/\\.csv[\\s\\S]*\\.xlsx|\\.xlsx[\\s\\S]*\\.csv/i));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 – D08d – .json",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "../../ciclo-1-funcionais/massa-de-dados/D08/dados.json"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem de erro presente', () => pm.expect(String(corpo.message || '')).to.not.be.empty);",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.datasetSummary).to.be.undefined);",
+              "pm.test('Mensagem cita o motivo: formatos aceitos .csv e .xlsx', () => pm.expect(String(corpo.message || '')).to.match(/\\.csv[\\s\\S]*\\.xlsx|\\.xlsx[\\s\\S]*\\.csv/i));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 – Entrada manual \"abc\"",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/manual",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"label\": \"CT-REG-04 abc\", \"values\": [\"abc\"]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const corpo = pm.response.json();",
+              "pm.test('Rejeitado (HTTP 4xx)', () => pm.expect(pm.response.code).to.be.within(400, 499));",
+              "pm.test('Mensagem cita o valor inválido', () => pm.expect(String(corpo.message || '')).to.include('abc'));",
+              "pm.test('Nenhum dataset criado na resposta', () => pm.expect(corpo.id).to.be.undefined);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 – Nenhum dataset criado (contagem final)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const n = (pm.response.json().datasets || []).length;",
+              "pm.test('Quantidade de datasets igual à inicial', () => pm.expect(n).to.eql(Number(pm.collectionVariables.get('total_inicial'))));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

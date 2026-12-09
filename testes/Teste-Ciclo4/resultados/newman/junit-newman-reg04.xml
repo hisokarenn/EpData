@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="EpData – CT-REG-04 – Matriz de rejeição de dados inválidos" tests="13" time="0.056">
+  <testsuite name="00 – Contagem inicial de datasets" id="c7d1f448-04d9-4a81-ac92-250ebf9d2590" timestamp="2026-12-09T15:59:58.534Z" tests="1" failures="0" errors="0" time="0.022">
+    <testcase name="Servidor responde" time="0.022" classname="00ContagemInicialDeDatasets"/>
+  </testsuite>
+  <testsuite name="01 – D04 – células vazias [sem cabeçalho]" id="cb99441e-e47f-4807-8494-9a0453dec53a" timestamp="2026-12-09T15:59:58.534Z" tests="4" failures="3" errors="0" time="0.006">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.006" classname="01D04CelulasVaziasSemCabecalho">
+      <failure type="AssertionFailure" message="expected 200 to be within 400..499">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 39c87378-6261-4a2a-b5ae-f3dc795d5ff9.]]>
+        <![CDATA[Collection name: EpData – CT-REG-04 – Matriz de rejeição de dados inválidos.]]>
+        <![CDATA[Request name: 01 – D04 – células vazias [sem cabeçalho].]]>
+        <![CDATA[Test description: Rejeitado (HTTP 4xx).]]>
+        <![CDATA[Error message: expected 200 to be within 400..499.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to be within 400..499
+   at Object.eval sandbox-script.js:1:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="Mensagem de erro presente" time="0.006" classname="01D04CelulasVaziasSemCabecalho"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.006" classname="01D04CelulasVaziasSemCabecalho">
+      <failure type="AssertionFailure" message="expected { …(4) } to be undefined">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 39c87378-6261-4a2a-b5ae-f3dc795d5ff9.]]>
+        <![CDATA[Collection name: EpData – CT-REG-04 – Matriz de rejeição de dados inválidos.]]>
+        <![CDATA[Request name: 01 – D04 – células vazias [sem cabeçalho].]]>
+        <![CDATA[Test description: Nenhum dataset criado na resposta.]]>
+        <![CDATA[Error message: expected { …(4) } to be undefined.]]>
+        <![CDATA[Stacktrace: AssertionError: expected { …(4) } to be undefined
+   at Object.eval sandbox-script.js:3:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="Mensagem cita o motivo: células vazias" time="0.006" classname="01D04CelulasVaziasSemCabecalho">
+      <failure type="AssertionFailure" message="expected 'Arquivo importado com sucesso.' to match /vazi/i">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 39c87378-6261-4a2a-b5ae-f3dc795d5ff9.]]>
+        <![CDATA[Collection name: EpData – CT-REG-04 – Matriz de rejeição de dados inválidos.]]>
+        <![CDATA[Request name: 01 – D04 – células vazias [sem cabeçalho].]]>
+        <![CDATA[Test description: Mensagem cita o motivo: células vazias.]]>
+        <![CDATA[Error message: expected 'Arquivo importado com sucesso.' to match /vazi/i.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'Arquivo importado com sucesso.' to match /vazi/i
+   at Object.eval sandbox-script.js:4:2).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="02 – D05 – valores nulos (NaN, null, NA) [sem cabeçalho]" id="f66737d6-40c1-4a95-a753-658920c85a9c" timestamp="2026-12-09T15:59:58.534Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.004" classname="02D05ValoresNulosNaNNullNaSemCabecalho"/>
+    <testcase name="Mensagem de erro presente" time="0.004" classname="02D05ValoresNulosNaNNullNaSemCabecalho"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.004" classname="02D05ValoresNulosNaNNullNaSemCabecalho"/>
+    <testcase name="Mensagem cita o motivo: valores nulos" time="0.004" classname="02D05ValoresNulosNaNNullNaSemCabecalho"/>
+  </testsuite>
+  <testsuite name="03 – D06 – valores não numéricos (12a, abc, 1O0) [sem cabeçalho]" id="1ecdb756-6575-4a3c-adcc-d29b01b08db3" timestamp="2026-12-09T15:59:58.534Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.003" classname="03D06ValoresNaoNumericos12AAbc1O0SemCabecalho"/>
+    <testcase name="Mensagem de erro presente" time="0.003" classname="03D06ValoresNaoNumericos12AAbc1O0SemCabecalho"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.003" classname="03D06ValoresNaoNumericos12AAbc1O0SemCabecalho"/>
+    <testcase name="Mensagem cita o motivo: valor não numérico" time="0.003" classname="03D06ValoresNaoNumericos12AAbc1O0SemCabecalho"/>
+  </testsuite>
+  <testsuite name="04 – D07a – só colunas de texto" id="60ae333b-0bd6-4164-b069-cea21d6b0209" timestamp="2026-12-09T15:59:58.534Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.003" classname="04D07ASoColunasDeTexto"/>
+    <testcase name="Mensagem de erro presente" time="0.003" classname="04D07ASoColunasDeTexto"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.003" classname="04D07ASoColunasDeTexto"/>
+  </testsuite>
+  <testsuite name="05 – D07b – arquivo vazio" id="dfaa9ca7-a9c5-43dd-9b2f-d38a62e918db" timestamp="2026-12-09T15:59:58.534Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.003" classname="05D07BArquivoVazio"/>
+    <testcase name="Mensagem de erro presente" time="0.003" classname="05D07BArquivoVazio"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.003" classname="05D07BArquivoVazio"/>
+  </testsuite>
+  <testsuite name="06 – D07c – só cabeçalho" id="ca484ac1-b60b-457d-97a2-645eb3850c8a" timestamp="2026-12-09T15:59:58.534Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.003" classname="06D07CSoCabecalho"/>
+    <testcase name="Mensagem de erro presente" time="0.003" classname="06D07CSoCabecalho"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.003" classname="06D07CSoCabecalho"/>
+  </testsuite>
+  <testsuite name="07 – D08a – .txt" id="b766d6bc-58ef-4530-8e0c-5951067af2a3" timestamp="2026-12-09T15:59:58.534Z" tests="4" failures="0" errors="0" time="0.001">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.001" classname="07D08ATxt"/>
+    <testcase name="Mensagem de erro presente" time="0.001" classname="07D08ATxt"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.001" classname="07D08ATxt"/>
+    <testcase name="Mensagem cita o motivo: formatos aceitos .csv e .xlsx" time="0.001" classname="07D08ATxt"/>
+  </testsuite>
+  <testsuite name="08 – D08b – .pdf" id="22f83f8e-9217-4d7b-b725-0d155dc6fa23" timestamp="2026-12-09T15:59:58.534Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.002" classname="08D08BPdf"/>
+    <testcase name="Mensagem de erro presente" time="0.002" classname="08D08BPdf"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.002" classname="08D08BPdf"/>
+    <testcase name="Mensagem cita o motivo: formatos aceitos .csv e .xlsx" time="0.002" classname="08D08BPdf"/>
+  </testsuite>
+  <testsuite name="09 – D08c – .xls" id="dce9e436-cb82-4f85-8c09-99b4bb85c8b7" timestamp="2026-12-09T15:59:58.534Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.003" classname="09D08CXls"/>
+    <testcase name="Mensagem de erro presente" time="0.003" classname="09D08CXls"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.003" classname="09D08CXls"/>
+    <testcase name="Mensagem cita o motivo: formatos aceitos .csv e .xlsx" time="0.003" classname="09D08CXls"/>
+  </testsuite>
+  <testsuite name="10 – D08d – .json" id="d57ad721-2858-4aa6-8392-ed1328316b80" timestamp="2026-12-09T15:59:58.534Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.002" classname="10D08DJson"/>
+    <testcase name="Mensagem de erro presente" time="0.002" classname="10D08DJson"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.002" classname="10D08DJson"/>
+    <testcase name="Mensagem cita o motivo: formatos aceitos .csv e .xlsx" time="0.002" classname="10D08DJson"/>
+  </testsuite>
+  <testsuite name="11 – Entrada manual &quot;abc&quot;" id="6d03086e-5618-4450-99e6-1645d1a4df36" timestamp="2026-12-09T15:59:58.534Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Rejeitado (HTTP 4xx)" time="0.002" classname="11EntradaManualQuotAbcQuot"/>
+    <testcase name="Mensagem cita o valor inválido" time="0.002" classname="11EntradaManualQuotAbcQuot"/>
+    <testcase name="Nenhum dataset criado na resposta" time="0.002" classname="11EntradaManualQuotAbcQuot"/>
+  </testsuite>
+  <testsuite name="12 – Nenhum dataset criado (contagem final)" id="0c77edbd-f39e-49d5-aca3-410f26dbbe80" timestamp="2026-12-09T15:59:58.534Z" tests="1" failures="1" errors="0" time="0.002">
+    <testcase name="Quantidade de datasets igual à inicial" time="0.002" classname="12NenhumDatasetCriadoContagemFinal">
+      <failure type="AssertionFailure" message="expected 6 to deeply equal 5">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 39c87378-6261-4a2a-b5ae-f3dc795d5ff9.]]>
+        <![CDATA[Collection name: EpData – CT-REG-04 – Matriz de rejeição de dados inválidos.]]>
+        <![CDATA[Request name: 12 – Nenhum dataset criado (contagem final).]]>
+        <![CDATA[Test description: Quantidade de datasets igual à inicial.]]>
+        <![CDATA[Error message: expected 6 to deeply equal 5.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 6 to deeply equal 5
+   at Object.eval sandbox-script.js:1:13).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

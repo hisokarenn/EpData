@@ -1,0 +1,62 @@
+{
+  "caso": "CT-FUN-16",
+  "titulo": "Amostra sem reposição (nenhum registro repetido)",
+  "requisitos": [
+    "RF04",
+    "RN03"
+  ],
+  "inicio": "2026-12-09T15:12:43.862Z",
+  "fim": "2026-12-09T15:12:44.832Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "rota_amostra": "(nenhuma: usa /calcular com isAmostra=true)",
+    "commit_repositorio": "697e0df",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "passos": [
+    {
+      "descricao": "Pré-condição: servidor de staging ativo e datasets D02 e D01 criados",
+      "status": "Aprovado",
+      "observado": {
+        "servidor": {
+          "url": "http://localhost:3999/api",
+          "status": 200
+        },
+        "datasets": {
+          "D02": "ec21d037-cf8f-4774-ac22-6f3338ca14e4",
+          "D01": "a5b47afa-5ef0-439b-8f69-f44a4b32f4aa"
+        }
+      },
+      "erro": null
+    },
+    {
+      "descricao": "Passo 1: com D02, extrair 20 amostras e conferir 25 valores distintos em cada",
+      "status": "Reprovado",
+      "observado": [
+        {
+          "amostra": 1,
+          "fonte": "POST /datasets/{id}/calcular (isAmostra=true)",
+          "tipoDados": "Amostral (Dados Brutos)",
+          "n": 100,
+          "distintos": 100
+        }
+      ],
+      "erro": "Amostra 1 de D02: esperado 25 valores distintos (n = ⌈0,25 × 100⌉); obtido n = 100 com 100 distintos (fonte: POST /datasets/{id}/calcular (isAmostra=true))."
+    },
+    {
+      "descricao": "Passos 2 e 3: com D01, extrair 500 amostras e comparar frequências com o dataset",
+      "status": "Reprovado",
+      "observado": {
+        "amostras": 500,
+        "distribuicao_de_n": {
+          "8": 500
+        },
+        "amostras_com_valor_acima_da_frequencia": 0,
+        "exemplos": []
+      },
+      "erro": "D01 (N = 8): esperado n = 2 e nenhum valor acima da sua frequência no dataset; obtido n = {\"8\":500} e 0 violação(ões) de frequência."
+    }
+  ],
+  "status": "Reprovado"
+}

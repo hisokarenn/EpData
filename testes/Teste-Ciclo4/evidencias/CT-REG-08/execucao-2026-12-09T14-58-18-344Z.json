@@ -1,0 +1,64 @@
+{
+  "caso": "CT-REG-08",
+  "titulo": "Regressão de desempenho",
+  "requisitos": "RNF02",
+  "prioridade": "Média",
+  "massa_de_dados": "D19",
+  "resultado_esperado": "Média de até 120% da linha de base do Ciclo 3 e nunca acima de 120 s; resultados corretos (média 50,5000; variância 833,2500).",
+  "inicio": "2026-12-09T14:58:18.344Z",
+  "fim": "2026-12-09T14:58:26.381Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "build_commit": "697e0df",
+    "node": "v24.19.0",
+    "servidor": "Linux 7.0.0-44-generic x64",
+    "dispositivo": "Nenhum (execução automática por API e inspeção do código do app)"
+  },
+  "passos": [
+    {
+      "descricao": "Execução 1: importar D19 e exibir resultados corretos em até 120 s",
+      "esperado": "≤ 120 s; N = 1700000; média 50.5000; σ² 833.2500",
+      "observado": {
+        "tempo_s": 0.66,
+        "http": 422,
+        "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+      },
+      "status": "Reprovado"
+    },
+    {
+      "descricao": "Execução 2: importar D19 e exibir resultados corretos em até 120 s",
+      "esperado": "≤ 120 s; N = 1700000; média 50.5000; σ² 833.2500",
+      "observado": {
+        "tempo_s": 0.64,
+        "http": 422,
+        "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+      },
+      "status": "Reprovado"
+    },
+    {
+      "descricao": "Execução 3: importar D19 e exibir resultados corretos em até 120 s",
+      "esperado": "≤ 120 s; N = 1700000; média 50.5000; σ² 833.2500",
+      "observado": {
+        "tempo_s": 0.64,
+        "http": 422,
+        "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+      },
+      "status": "Reprovado"
+    },
+    {
+      "descricao": "Comparar a média com a linha de base do CT-INT-06 (Ciclo 3)",
+      "esperado": null,
+      "observado": "linha de base inexistente: não há evidência do CT-INT-06 no repositório (Ciclo 3 não executado/registrado).",
+      "status": "Bloqueado"
+    }
+  ],
+  "status": "Reprovado",
+  "resultado_obtido": "Tempos: 0.66 s, 0.64 s, 0.64 s (média 0.65 s); resultados iniciais não exibidos; sem linha de base do Ciclo 3.",
+  "defeitos": [
+    "DEF-01"
+  ],
+  "observacoes": [
+    "Diagnóstico com D19 sem cabeçalho, 3 execuções: 2.05 s (HTTP 200, N = 1700000, média 50.5000, σ² 833.2500, correto) | 1.94 s (HTTP 200, N = 1700000, média 50.5000, σ² 833.2500, correto) | 1.96 s (HTTP 200, N = 1700000, média 50.5000, σ² 833.2500, correto).",
+    "Divergência de ambiente: medição no servidor local (loopback), sem dispositivo e sem Wi-Fi; o tempo não inclui a rede nem a renderização no app."
+  ]
+}

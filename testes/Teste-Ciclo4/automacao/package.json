@@ -1,0 +1,22 @@
+{
+  "name": "epdata-testes-ciclo4-regressao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ciclo 4 – Testes de Regressão (CT-REG-01 a CT-REG-08) – EPD-PRJ-001, seção 4.4",
+  "type": "module",
+  "scripts": {
+    "test": "EPDATA_API_URL=${EPDATA_API_URL:-http://localhost:3999/api} node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:reg": "EPDATA_API_URL=${EPDATA_API_URL:-http://localhost:3999/api} node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "newman": "newman run newman/colecao-rejeicoes.postman_collection.json -e newman/staging.postman_environment.json --working-dir ../massa-de-dados -r cli,junit --reporter-junit-export ../resultados/newman/junit-newman-reg04.xml",
+    "consolidar": "node consolidar-ciclo4.mjs",
+    "suite:ct-fun-16": "cd ../../ciclo-1-funcionais/automacao && EPDATA_API_URL=${EPDATA_API_URL:-http://localhost:3999/api} EPDATA_DIR_EVIDENCIAS=../../Teste-Ciclo4/evidencias/suite JEST_JUNIT_OUTPUT_DIR=../../Teste-Ciclo4/resultados/automacao JEST_JUNIT_OUTPUT_NAME=junit-suite-CT-FUN-16.xml npx jest CT-FUN-16",
+    "relatorio": "node consolidar-ciclo4.mjs && node gerar-relatorio-ieee829.mjs",
+    "massa": "python3 gerar_massa_sem_cabecalho.py"
+  },
+  "devDependencies": {
+    "docx": "^9.16.2",
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0",
+    "newman": "^6.2.3"
+  }
+}
