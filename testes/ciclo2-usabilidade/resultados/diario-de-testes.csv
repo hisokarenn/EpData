@@ -1,0 +1,15 @@
+caso,requisitos,prioridade,resultado esperado,resultado obtido,status,evidência,defeito,dispositivo
+CT-USA-01,"RNF01; RF05; RF06",Alta,"Conteúdo sem corte/sobreposição; sem rolagem horizontal; controles acessíveis e legíveis","Capturas das telas identificadas como aparelho de tela menor; sem cortes horizontais ou sobreposição evidente nas imagens disponíveis",Aprovado,"evidencias/ct-usa-01/tela menor do celular/capturas de tela/",,"Android; Samsungo A15"
+CT-USA-02,"RNF01; RF05",Baixa,"Layout proporcional e funcional no aparelho de tela grande","Capturas de menu, inserção, resultados e aprendizagem; sem distorção ou corte horizontal evidente",Aprovado,"evidencias/ct-usa-02/tela maior do celular/capturas de tela/",,"Android; oppo A5"
+CT-USA-03,"RNF01; RF05; RF06",Alta,"Layout adaptado a tablet em retrato e paisagem","Avaliação registrada pelo executor: tablet emulado com bom funcionamento, sem quebras de texto e resultados bem apresentados",Aprovado,"evidencias/ct-usa-03/",,"Tablet emulado;"
+CT-USA-04,"RNF01; RF01",Média,"Rotação preserva dados e reorganiza o layout","App permanece em retrato; app.json fixa orientation=portrait",Reprovado,"evidencias/ct-usa-04/rotacao video.mp4; evidencias/ct-usa-04/appjson.png",DEF-09,"Android; Samsung A15 e Oppo A5"
+CT-USA-05,RNF01,Média,"Sem truncamento/sobreposição com fonte 1,3× e escala de exibição alterada","Avaliação registrada pelo executor: fonte 1,3×/exibição grande e escala menor no mesmo dispositivo tiveram bons resultados",Aprovado,"evidencias/ct-usa-05/",,"Android; mesmo dispositivo; Oppo A5"
+CT-USA-06,"RNF01; RF01; RF02; RF04; RF07",Alta,"≥18/20 tarefas sem ajuda e tempos nas metas","19/20 sem ajuda",Aprovado,"resultados/participantes.md; resultados/tarefas-participantes.csv",,"android"
+CT-USA-07,RNF01,Alta,"Média SUS ≥68","média 73,5.",Aprovado,"resultados/participantes.md; resultados/sus-respostas.csv",,"android"
+CT-USA-08,"RNF01; RF05",Alta,"Nenhum achado severidade 3/4 em aberto","Com avaliações individuais de três avaliadores",Aprovado,"evidencias/ct-usa-08/",,"Android"
+CT-USA-09,"RNF01; RF03; RN01; RN02",Alta,"Mensagens explicam motivo e correção sem erro técnico; cobrir entradas previstas","Avaliação registrada pelo executor: mensagens consideradas adequadas; AxiosError identificado como overlay de desenvolvimento do Expo Go",Aprovado,"evidencias/ct-usa-09/resultados de cada erro/ (D04-D06, D07a, D07c, D08a-D08d e abc)",,"Android/Expo Go; Oppo A5"
+CT-USA-10,"RNF01; RF02; RNF02",Média,"Indicador em até 1 s; permanece até resultado; toque duplo sem duplicação","Avaliação registrada pelo executor: carga completa do CSV em 15 s e sem envio duplicado.",Aprovado,"evidencias/ct-usa-10/tempo de carregamento.mp4; toque duplo.mp4; D19.csv",,"Android/Expo Go; Oppo A5"
+CT-USA-11,RNF01,Baixa,"Alvos ≥48 dp e contraste ≥4,5:1 para texto normal","Scanner: alvos de 44 dp e 40×41 dp; contrastes observados de 2,41:1 a 4,28:1",Reprovado,"evidencias/ct-usa-11/report1.txt a report4.txt; screen1.png a screen4.png",DEF-10,"Android; Oppo A5"
+
+
+

@@ -1,0 +1,17 @@
+A lista a seguir contém oportunidades de melhoria na acessibilidade de Expo Go. Cada item corresponde a uma área delineada na captura de tela anexa.
+
+Área de toque
+[27,65][95,135]
+Considere aumentar este item clicável.
+O tamanho deste item é 40dp x 41dp. Considere aumentar a largura em 48dp e a altura em 48dp ou mais nesta área de toque.
+
+Contraste do texto
+[70,300][172,334]
+Considere aumentar a taxa de contraste do primeiro plano e do plano de fundo do texto neste item.
+A taxa de contraste do texto no item é 4,28. Ela é determinada com base na estimativa da cor do primeiro plano #A06A28 e da cor de fundo #FAF7F0. Aumente esse valor para 4,50 ou mais. Este item pode estar coberto por outro conteúdo na tela. Considere testar manualmente o contraste deste item.
+
+Contraste do texto
+[172,300][652,334]
+Considere aumentar a taxa de contraste do primeiro plano e do plano de fundo do texto neste item.
+A taxa de contraste do texto no item é 4,28. Ela é determinada com base na estimativa da cor do primeiro plano #A06A28 e da cor de fundo #FAF7F0. Aumente esse valor para 4,50 ou mais. Este item pode estar coberto por outro conteúdo na tela. Considere testar manualmente o contraste deste item.
+

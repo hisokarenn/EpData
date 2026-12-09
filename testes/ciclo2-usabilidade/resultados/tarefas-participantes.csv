@@ -1,0 +1,21 @@
+participante;tarefa;meta;sem_ajuda;tempo;erros;comentario
+P1;T1 inserir D01 e obter média;02:00;Sim;01:25;0;Concluiu sem dificuldades.
+P1;T2 importar D02 e obter desvio padrão;03:00;Sim;02:41;0;Localizou o arquivo e abriu o resultado.
+P1;T3 extrair amostra e informar tamanho;02:00;Sim;01:48;0;Encontrou a ação de amostragem.
+P1;T4 localizar fórmula da variância;01:00;Sim;00:52;0;Localizou a fórmula.
+P2;T1 inserir D01 e obter média;02:00;Sim;01:10;0;Concluiu rapidamente.
+P2;T2 importar D02 e obter desvio padrão;03:00;Sim;02:20;0;Concluiu sem dificuldade.
+P2;T3 extrair amostra e informar tamanho;02:00;Sim;01:38;0;Concluiu.
+P2;T4 localizar fórmula da variância;01:00;Sim;00:44;0;Concluiu.
+P3;T1 inserir D01 e obter média;02:00;Sim;01:58;0;Concluiu perto do limite.
+P3;T2 importar D02 e obter desvio padrão;03:00;Não;02:52;1;Precisou de uma orientação para localizar o arquivo.
+P3;T3 extrair amostra e informar tamanho;02:00;Sim;01:57;0;Concluiu.
+P3;T4 localizar fórmula da variância;01:00;Sim;00:59;0;Concluiu perto do limite.
+P4;T1 inserir D01 e obter média;02:00;Sim;01:55;0;Concluiu.
+P4;T2 importar D02 e obter desvio padrão;03:00;Sim;02:58;0;Concluiu perto do limite.
+P4;T3 extrair amostra e informar tamanho;02:00;Sim;01:59;0;Concluiu perto do limite
+P4;T4 localizar fórmula da variância;01:00;Sim;00:58;0;Concluiu.
+P5;T1 inserir D01 e obter média;02:00;Sim;01:50;0;Concluiu.
+P5;T2 importar D02 e obter desvio padrão;03:00;Sim;02:50;0;Concluiu.
+P5;T3 extrair amostra e informar tamanho;02:00;Sim;01:52;0;Concluiu.
+P5;T4 localizar fórmula da variância;01:00;Sim;00:57;0;Concluiu.

@@ -1,0 +1,37 @@
+A lista a seguir contém oportunidades de melhoria na acessibilidade de Expo Go. Cada item corresponde a uma área delineada na captura de tela anexa.
+
+Área de toque
+[27,65][95,135]
+Considere aumentar este item clicável.
+O tamanho deste item é 40dp x 41dp. Considere aumentar a largura em 48dp e a altura em 48dp ou mais nesta área de toque.
+
+Contraste do texto
+[41,205][265,244]
+Considere aumentar a taxa de contraste do primeiro plano e do plano de fundo do texto neste item.
+A taxa de contraste do texto no item é 3,32. Ela é determinada com base na estimativa da cor do primeiro plano #4A9F43 e da cor de fundo #FFFFFF. Aumente esse valor para 4,50 ou mais. Este item pode estar coberto por outro conteúdo na tela. Considere testar manualmente o contraste deste item.
+
+Contraste do texto
+[41,511][158,550]
+Considere aumentar a taxa de contraste do primeiro plano e do plano de fundo do texto neste item.
+A taxa de contraste do texto no item é 3,32. Ela é determinada com base na estimativa da cor do primeiro plano #4A9F43 e da cor de fundo #FFFFFF. Aumente esse valor para 4,50 ou mais. Este item pode estar coberto por outro conteúdo na tela. Considere testar manualmente o contraste deste item.
+
+Contraste do texto
+[41,834][238,873]
+Considere aumentar a taxa de contraste do primeiro plano e do plano de fundo do texto neste item.
+A taxa de contraste do texto no item é 3,32. Ela é determinada com base na estimativa da cor do primeiro plano #4A9F43 e da cor de fundo #FFFFFF. Aumente esse valor para 4,50 ou mais. Este item pode estar coberto por outro conteúdo na tela. Considere testar manualmente o contraste deste item.
+
+Contraste do texto
+[96,928][293,958]
+Considere aumentar a taxa de contraste do primeiro plano e do plano de fundo do texto neste item.
+A taxa de contraste do texto no item é 3,24. Ela é determinada com base na estimativa da cor do primeiro plano #40916C e da cor de fundo #D8F3DC. Aumente esse valor para 4,50 ou mais. Este item pode estar coberto por outro conteúdo na tela. Considere testar manualmente o contraste deste item.
+
+Contraste do texto
+[416,928][633,958]
+Considere aumentar a taxa de contraste do primeiro plano e do plano de fundo do texto neste item.
+A taxa de contraste do texto no item é 3,24. Ela é determinada com base na estimativa da cor do primeiro plano #40916C e da cor de fundo #D8F3DC. Aumente esse valor para 4,50 ou mais. Este item pode estar coberto por outro conteúdo na tela. Considere testar manualmente o contraste deste item.
+
+Contraste do texto
+[106,1089][659,1142]
+Considere aumentar a taxa de contraste do primeiro plano e do plano de fundo do texto neste item.
+A taxa de contraste do texto no item é 3,49. Ela é determinada com base na estimativa da cor do primeiro plano #40916C e da cor de fundo #EDF7ED. Aumente esse valor para 4,50 ou mais. Este item pode estar coberto por outro conteúdo na tela. Considere testar manualmente o contraste deste item.
+
