@@ -1,0 +1,59 @@
+{
+  "caso": "CT-FUN-26",
+  "titulo": "Dataset com todos os valores iguais",
+  "requisitos": "RF06",
+  "prioridade": "Média",
+  "massa_de_dados": "D15",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "Média, mediana e moda 5; variância e desvio padrão 0,0000 (populacionais e amostrais); sem erro.",
+  "resultado_obtido": "pop: media 5.0000, mediana 5.0000, moda 5.0000, variancia 0.0000, desvioPadrao 0.0000 | amo: variancia 0.0000, desvioPadrao 0.0000",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-26/execucao-api-2026-12-08T18-48-13-824Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.824Z",
+  "passos": [
+    {
+      "descricao": "Cálculos populacionais de D15",
+      "status": "Aprovado",
+      "observado": {
+        "media": "5.0000",
+        "mediana": "5.0000",
+        "moda": "5.0000",
+        "variancia": "0.0000",
+        "desvioPadrao": "0.0000"
+      }
+    },
+    {
+      "descricao": "Cálculos amostrais de D15",
+      "status": "Aprovado",
+      "observado": {
+        "exibido": {
+          "media": "5.0000",
+          "mediana": "5.0000",
+          "moda": "5.0000",
+          "variancia": "0.0000",
+          "desvioPadrao": "0.0000"
+        },
+        "bruto": {
+          "media": 5,
+          "mediana": 5,
+          "moda": [
+            5
+          ],
+          "variancia": 0,
+          "desvioPadrao": 0
+        }
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.830Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

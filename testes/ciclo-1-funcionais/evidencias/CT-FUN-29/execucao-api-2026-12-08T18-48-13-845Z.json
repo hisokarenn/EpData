@@ -1,0 +1,57 @@
+{
+  "caso": "CT-FUN-29",
+  "titulo": "Cálculos com valores negativos e decimais (D12)",
+  "requisitos": "RF06",
+  "prioridade": "Média",
+  "massa_de_dados": "D12",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "Média 3,3000; mediana 2,2500; sem moda; σ² 24,5850; σ 4,9583; s 5,5436.",
+  "resultado_obtido": "pop: media 3.3000, mediana 2.2500, moda Amodal, variancia 24.5850, desvioPadrao 4.9583 | amo: desvioPadrao 5.5436",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-29/execucao-api-2026-12-08T18-48-13-845Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.845Z",
+  "passos": [
+    {
+      "descricao": "Cálculos populacionais de D12",
+      "status": "Aprovado",
+      "observado": {
+        "media": "3.3000",
+        "mediana": "2.2500",
+        "moda": "Amodal",
+        "variancia": "24.5850",
+        "desvioPadrao": "4.9583"
+      }
+    },
+    {
+      "descricao": "Cálculos amostrais de D12",
+      "status": "Aprovado",
+      "observado": {
+        "exibido": {
+          "media": "3.3000",
+          "mediana": "2.2500",
+          "moda": "Amodal",
+          "variancia": "30.7312",
+          "desvioPadrao": "5.5436"
+        },
+        "bruto": {
+          "media": 3.3,
+          "mediana": 2.25,
+          "moda": "Amodal",
+          "variancia": 30.7312,
+          "desvioPadrao": 5.5436
+        }
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.850Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

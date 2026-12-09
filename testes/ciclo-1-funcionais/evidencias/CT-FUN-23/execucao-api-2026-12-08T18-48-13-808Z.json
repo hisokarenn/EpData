@@ -1,0 +1,37 @@
+{
+  "caso": "CT-FUN-23",
+  "titulo": "Cálculos populacionais com N ímpar (D11)",
+  "requisitos": "RF06",
+  "prioridade": "Alta",
+  "massa_de_dados": "D11",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "Média 5,0000; mediana 5,0000; sem moda; σ² 8,0000; σ 2,8284.",
+  "resultado_obtido": "pop: media 5.0000, mediana 5.0000, moda Amodal, variancia 8.0000, desvioPadrao 2.8284",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-23/execucao-api-2026-12-08T18-48-13-808Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "O app exibe \"Amodal\"; considerado equivalente a \"sem moda\" (AT-03).",
+  "inicio": "2026-12-08T18:48:13.808Z",
+  "passos": [
+    {
+      "descricao": "Cálculos populacionais de D11",
+      "status": "Aprovado",
+      "observado": {
+        "media": "5.0000",
+        "mediana": "5.0000",
+        "moda": "Amodal",
+        "variancia": "8.0000",
+        "desvioPadrao": "2.8284"
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.812Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

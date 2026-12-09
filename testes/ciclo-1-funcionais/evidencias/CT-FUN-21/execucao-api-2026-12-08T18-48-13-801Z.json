@@ -1,0 +1,36 @@
+{
+  "caso": "CT-FUN-21",
+  "titulo": "Acesso à Calculadora a partir do menu central",
+  "requisitos": "RF05",
+  "prioridade": "Média",
+  "massa_de_dados": "—",
+  "nivel": "Inspeção de código-fonte",
+  "resultado_esperado": "Opção claramente identificada abre a Calculadora; voltar retorna ao menu sem erros.",
+  "resultado_obtido": "Aba \"Análise\" e botão \"Estatística Descritiva\" (seção \"Cálculos\") abrem a Calculadora; voltar leva à Home",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-21/execucao-api-2026-12-08T18-48-13-801Z.json",
+  "divergencia": "Caso de interface verificado por inspeção do código, sem dispositivo.",
+  "observacoes": "Nenhum rótulo diz \"Calculadora Estatística\"; avaliar no dispositivo se a opção está \"claramente identificada\".",
+  "inicio": "2026-12-08T18:48:13.801Z",
+  "passos": [
+    {
+      "descricao": "Menu tem opção que abre a Calculadora",
+      "status": "Aprovado",
+      "observado": "Aba \"Análise\" e botão \"Estatística Descritiva\" na Home"
+    },
+    {
+      "descricao": "Comando de voltar retorna ao menu",
+      "status": "Aprovado",
+      "observado": "Botão voltar → HomeTab"
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.802Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

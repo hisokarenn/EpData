@@ -1,0 +1,46 @@
+{
+  "caso": "CT-FUN-30",
+  "titulo": "Precisão de 4 casas e arredondamento (para cima e para baixo)",
+  "requisitos": "RF06; RNF04",
+  "prioridade": "Alta",
+  "massa_de_dados": "D11; D01",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "D11: s 3,1623 e σ 2,8284; D01: s² 4,5714; todos com ao menos 4 casas.",
+  "resultado_obtido": "D11 s = 3.1623, σ = 2.8284; D01 s² = 4.5714",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-30/execucao-api-2026-12-08T18-48-13-852Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.852Z",
+  "passos": [
+    {
+      "descricao": "D11: desvio padrão amostral 3,1623 (arredonda para cima)",
+      "status": "Aprovado",
+      "observado": "3.1623"
+    },
+    {
+      "descricao": "D11: desvio padrão populacional 2,8284 (mantém)",
+      "status": "Aprovado",
+      "observado": "2.8284"
+    },
+    {
+      "descricao": "D01: variância amostral 4,5714",
+      "status": "Aprovado",
+      "observado": "4.5714"
+    },
+    {
+      "descricao": "Todos com ao menos 4 casas",
+      "status": "Aprovado",
+      "observado": "formatDecimal → toFixed(4)"
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.861Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

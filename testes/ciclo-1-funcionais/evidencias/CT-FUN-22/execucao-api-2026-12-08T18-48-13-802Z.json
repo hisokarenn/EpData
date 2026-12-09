@@ -1,0 +1,37 @@
+{
+  "caso": "CT-FUN-22",
+  "titulo": "Cálculos populacionais com N par (D01)",
+  "requisitos": "RF06",
+  "prioridade": "Alta",
+  "massa_de_dados": "D01",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "Média 5,0000; mediana 4,5000; moda 4; σ² 4,0000; σ 2,0000.",
+  "resultado_obtido": "pop: media 5.0000, mediana 4.5000, moda 4.0000, variancia 4.0000, desvioPadrao 2.0000",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-22/execucao-api-2026-12-08T18-48-13-802Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.802Z",
+  "passos": [
+    {
+      "descricao": "Cálculos populacionais de D01",
+      "status": "Aprovado",
+      "observado": {
+        "media": "5.0000",
+        "mediana": "4.5000",
+        "moda": "4.0000",
+        "variancia": "4.0000",
+        "desvioPadrao": "2.0000"
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.806Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

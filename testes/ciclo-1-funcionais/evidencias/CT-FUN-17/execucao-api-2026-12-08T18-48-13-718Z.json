@@ -1,0 +1,90 @@
+{
+  "caso": "CT-FUN-17",
+  "titulo": "Tamanho da amostra: valores-limite de N",
+  "requisitos": "RF04; RN03",
+  "prioridade": "Média",
+  "massa_de_dados": "D18",
+  "nivel": "API + inspeção de código-fonte",
+  "resultado_esperado": "N = 1 → n = 1; N = 4 → 1; N = 5 → 2; N = 8 → 2; N = 10 → 3.",
+  "resultado_obtido": "N=1: esperado 1, tela 0, cálculo 1; N=4: esperado 1, tela 1, cálculo 4; N=5: esperado 2, tela 1, cálculo 5; N=8: esperado 2, tela 2, cálculo 8; N=10: esperado 3, tela 3, cálculo 10",
+  "status": "Reprovado",
+  "defeito": "DEF-02, DEF-03",
+  "evidencia": "evidencias/CT-FUN-17/execucao-api-2026-12-08T18-48-13-718Z.json",
+  "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.718Z",
+  "passos": [
+    {
+      "descricao": "N = 1 → n = 1",
+      "status": "Reprovado",
+      "observado": {
+        "esperado": 1,
+        "texto_na_tela": 0,
+        "n_no_calculo": 1
+      }
+    },
+    {
+      "descricao": "N = 4 → n = 1",
+      "status": "Reprovado",
+      "observado": {
+        "esperado": 1,
+        "texto_na_tela": 1,
+        "n_no_calculo": 4
+      }
+    },
+    {
+      "descricao": "N = 5 → n = 2",
+      "status": "Reprovado",
+      "observado": {
+        "esperado": 2,
+        "texto_na_tela": 1,
+        "n_no_calculo": 5
+      }
+    },
+    {
+      "descricao": "N = 8 → n = 2",
+      "status": "Reprovado",
+      "observado": {
+        "esperado": 2,
+        "texto_na_tela": 2,
+        "n_no_calculo": 8
+      }
+    },
+    {
+      "descricao": "N = 10 → n = 3",
+      "status": "Reprovado",
+      "observado": {
+        "esperado": 3,
+        "texto_na_tela": 3,
+        "n_no_calculo": 10
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.736Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": [
+    {
+      "id": "DEF-02",
+      "titulo": "Amostragem aleatória simples (RF04) não implementada",
+      "severidade": "S1 – Crítica",
+      "requisitos": "RF04, RN03, RF06",
+      "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+      "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+      "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+    },
+    {
+      "id": "DEF-03",
+      "titulo": "Tamanho da amostra exibido com arredondamento comum em vez de ⌈0,25 × N⌉",
+      "severidade": "S3 – Média",
+      "requisitos": "RF04, RN03",
+      "descricao": "A Calculadora mostra Math.round(0,25 × N): N = 1 → 0 e N = 5 → 1, quando o esperado é 1 e 2 (mínimo 1).",
+      "reproducao": "Inserir D18/N01 (valor 1), ligar \"amostra\" → texto \"amostra de 0 elementos\".",
+      "local": "frontend/src/screens/Calculadora/Calculadora.screen.jsx (tamanhoAmostraCalculado)"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "caso": "CT-FUN-36",
+  "titulo": "Fluxo principal nas versões mais recentes de Android e iOS",
+  "requisitos": "RNF06; RF02; RF06",
+  "prioridade": "Média",
+  "massa_de_dados": "D02",
+  "nivel": "Não executável sem dispositivo",
+  "resultado_esperado": "Resultados iguais aos do CT-FUN-34; seletor de arquivos e permissões sem falhas.",
+  "resultado_obtido": "Não executado: requer o dispositivo DV-02 e DV-05 (versões recentes) para instalar e executar o app.",
+  "status": "Bloqueado",
+  "defeito": "DEF-01",
+  "evidencia": "evidencias/CT-FUN-36/execucao-api-2026-12-08T18-48-13-883Z.json",
+  "divergencia": "Exige instalar o app em dispositivo físico (DV-01, DV-02, DV-04, DV-05), indisponível nesta execução.",
+  "observacoes": "Mesmo com o dispositivo, o passo 3 seria bloqueado: o servidor recusa o D02 (HTTP 422, DEF-01).",
+  "inicio": "2026-12-08T18:48:13.883Z",
+  "passos": [
+    {
+      "descricao": "Parte servidor do passo 3: importar D02",
+      "status": "Reprovado",
+      "observado": "422 Valor inválido encontrado: 'valores'."
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.885Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": [
+    {
+      "id": "DEF-01",
+      "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+      "severidade": "S2 – Alta",
+      "requisitos": "RF02, RF03, RN01",
+      "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+      "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+      "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+    }
+  ]
+}

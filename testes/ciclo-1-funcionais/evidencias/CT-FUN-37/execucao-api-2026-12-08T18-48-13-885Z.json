@@ -1,0 +1,51 @@
+{
+  "caso": "CT-FUN-37",
+  "titulo": "Inspeção dos requisitos mínimos de sistema operacional",
+  "requisitos": "RNF06",
+  "prioridade": "Média",
+  "massa_de_dados": "build.gradle; Podfile",
+  "nivel": "Inspeção de código-fonte",
+  "resultado_esperado": "minSdkVersion 30; deployment target iOS 15.0; instalação em Android 10 bloqueada.",
+  "resultado_obtido": "minSdk 24; iOS 15.1; projeto Expo gerenciado (sem pastas android/ios: true); valores não sobrescritos no app.json: true",
+  "status": "Reprovado",
+  "defeito": "DEF-07",
+  "evidencia": "evidencias/CT-FUN-37/execucao-api-2026-12-08T18-48-13-885Z.json",
+  "divergencia": "Caso de interface verificado por inspeção do código, sem dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.885Z",
+  "passos": [
+    {
+      "descricao": "minSdkVersion = 30 (Android 11)",
+      "status": "Reprovado",
+      "observado": "minSdk efetivo 24 (Android 7.0), padrão do Expo SDK 54.0.35; app.json não define expo-build-properties"
+    },
+    {
+      "descricao": "Deployment target iOS = 15.0",
+      "status": "Reprovado",
+      "observado": "deployment target efetivo 15.1, padrão do React Native"
+    },
+    {
+      "descricao": "Instalação em Android 10 bloqueada",
+      "status": "Reprovado",
+      "observado": "Não executado (sem dispositivo). Com minSdk 24 a instalação em Android 10 (API 29) seria permitida."
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.885Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": [
+    {
+      "id": "DEF-07",
+      "titulo": "Versões mínimas de SO diferentes do RNF06",
+      "severidade": "S2 – Alta",
+      "requisitos": "RNF06",
+      "descricao": "O projeto Expo não declara mínimos; valem os padrões do Expo SDK 54 / React Native 0.81: minSdk 24 (Android 7) e iOS 15.1. Android 7–10 são aceitos e iPhones com iOS 15.0 não instalam o app.",
+      "reproducao": "Ver frontend/app.json (sem expo-build-properties) e node_modules/react-native (minSdk 24; min_ios_version_supported 15.1).",
+      "local": "frontend/app.json"
+    }
+  ]
+}

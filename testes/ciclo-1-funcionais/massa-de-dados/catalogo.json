@@ -1,0 +1,537 @@
+{
+  "limite_bytes": 5000000,
+  "conjuntos": {
+    "D01": {
+      "descricao": "Lista manual A",
+      "casos_de_teste": [
+        "CT-FUN-01",
+        "CT-FUN-16",
+        "CT-FUN-22",
+        "CT-FUN-30",
+        "CT-FUN-32"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D01/valores.txt",
+          "bytes": 16,
+          "sha256": "24938bcb3aa5b70e7fc8238c3032e0f609689985ef116c11b355f9f2414775fe"
+        }
+      ],
+      "esperado": {
+        "N": 8,
+        "media": "5.0000",
+        "mediana": "4.5000",
+        "moda": [
+          "4.0000"
+        ],
+        "variancia_populacional": "4.0000",
+        "desvio_padrao_populacional": "2.0000",
+        "variancia_amostral": "4.5714",
+        "desvio_padrao_amostral": "2.1381",
+        "tamanho_amostra_25pct": 2
+      }
+    },
+    "D02": {
+      "descricao": "CSV valido (1 a 100)",
+      "casos_de_teste": [
+        "CT-FUN-06",
+        "CT-FUN-15",
+        "CT-FUN-16",
+        "CT-FUN-18",
+        "CT-FUN-24",
+        "CT-FUN-34",
+        "CT-FUN-35",
+        "CT-FUN-36"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D02.csv",
+          "bytes": 300,
+          "sha256": "5c72310e23119284752606b3aa259ebcd8fa2edff7876c4f2d57a7bc02c4ab1c"
+        }
+      ],
+      "esperado": {
+        "N": 100,
+        "media": "50.5000",
+        "mediana": "50.5000",
+        "moda": "sem moda",
+        "variancia_populacional": "833.2500",
+        "desvio_padrao_populacional": "28.8661",
+        "variancia_amostral": "841.6667",
+        "desvio_padrao_amostral": "29.0115",
+        "tamanho_amostra_25pct": 25
+      }
+    },
+    "D03": {
+      "descricao": "XLSX valido (1 a 100)",
+      "casos_de_teste": [
+        "CT-FUN-07"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D03.xlsx",
+          "bytes": 6441,
+          "sha256": "6708d90c67e2d8898b3166cc8fbd580c8043a194b31402b2fd070c829a61e174"
+        }
+      ],
+      "esperado": {
+        "N": 100,
+        "media": "50.5000",
+        "mediana": "50.5000",
+        "moda": "sem moda",
+        "variancia_populacional": "833.2500",
+        "desvio_padrao_populacional": "28.8661",
+        "variancia_amostral": "841.6667",
+        "desvio_padrao_amostral": "29.0115",
+        "tamanho_amostra_25pct": 25
+      }
+    },
+    "D04": {
+      "descricao": "CSV com celulas vazias (linhas de dados 10, 50 e 99)",
+      "casos_de_teste": [
+        "CT-FUN-09"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D04.csv",
+          "bytes": 294,
+          "sha256": "2cf8328ad47a5b7213fe882ebddf9d68dbf8b9dd17e04e862c2f527ab701bf3e"
+        }
+      ],
+      "esperado": {
+        "resultado": "upload rejeitado; nenhum dataset carregado"
+      }
+    },
+    "D05": {
+      "descricao": "CSV com nulos textuais NaN, null e NA (linhas de dados 10, 50 e 99)",
+      "casos_de_teste": [
+        "CT-FUN-10"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D05.csv",
+          "bytes": 303,
+          "sha256": "3a38c76cdb43bcc3417b1c4e6457401e1156f97e4230309ab6d7a2936d8f8968"
+        }
+      ],
+      "esperado": {
+        "resultado": "upload rejeitado; nenhum dataset carregado"
+      }
+    },
+    "D06": {
+      "descricao": "CSV com 12a, abc e 1O0 (letra O) (linhas de dados 10, 50 e 99)",
+      "casos_de_teste": [
+        "CT-FUN-11"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D06.csv",
+          "bytes": 303,
+          "sha256": "f85bd3289f7d4ce82c8f99028ac9261c04d71e32f3ee3efecd50dfb146aa0eb9"
+        }
+      ],
+      "esperado": {
+        "resultado": "upload rejeitado; nenhum dataset carregado"
+      }
+    },
+    "D07": {
+      "descricao": "Arquivos sem coluna numerica",
+      "casos_de_teste": [
+        "CT-FUN-12"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D07/D07a.csv",
+          "bytes": 82,
+          "sha256": "3f5d69ff75157e6aa58db0cb2c6b732ae07bd9bba6555f6946ec265eb172224c"
+        },
+        {
+          "arquivo": "D07/D07b.csv",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "arquivo": "D07/D07c.csv",
+          "bytes": 8,
+          "sha256": "5a63ff3f000de5b0b5dc5475f3ef28a6c4bf5b0a1dd69937acd3382f73ddd2a5"
+        }
+      ],
+      "esperado": {
+        "resultado": "os tres arquivos rejeitados; nenhum dataset carregado"
+      }
+    },
+    "D08": {
+      "descricao": "Formatos nao suportados",
+      "casos_de_teste": [
+        "CT-FUN-08"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D08/dados.txt",
+          "bytes": 300,
+          "sha256": "5c72310e23119284752606b3aa259ebcd8fa2edff7876c4f2d57a7bc02c4ab1c"
+        },
+        {
+          "arquivo": "D08/dados.pdf",
+          "bytes": 591,
+          "sha256": "815e6b3a98b96d73c5c774e2bff3b5e0be41642d0e2b9ba1670ba1d6b602353e"
+        },
+        {
+          "arquivo": "D08/dados.xls",
+          "bytes": 1835,
+          "sha256": "2a2b02ca011f8a65570f91228263b3c7486efc079ddd8a207e61bd4fca498297"
+        },
+        {
+          "arquivo": "D08/dados.json",
+          "bytes": 406,
+          "sha256": "95166dfe1c81053fd16b095b7a0b1ae936404a34d31fc9db2eacc436ac696ee7"
+        }
+      ],
+      "esperado": {
+        "resultado": "todos rejeitados com mensagem citando .csv e .xlsx"
+      }
+    },
+    "D09": {
+      "descricao": "CSV com coluna de texto de identificacao",
+      "casos_de_teste": [
+        "CT-FUN-13"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D09.csv",
+          "bytes": 125,
+          "sha256": "9a35f93bb0eee79e937bc025fd284a220295738699132ee2ab08ca060f486c76"
+        }
+      ],
+      "esperado": {
+        "idade": {
+          "N": 10,
+          "media": "23.7000",
+          "mediana": "23.5000",
+          "moda": "sem moda",
+          "variancia_populacional": "10.4100",
+          "desvio_padrao_populacional": "3.2265",
+          "variancia_amostral": "11.5667",
+          "desvio_padrao_amostral": "3.4010",
+          "tamanho_amostra_25pct": 3
+        },
+        "nota": {
+          "N": 10,
+          "media": "7.7500",
+          "mediana": "7.7500",
+          "moda": "sem moda",
+          "variancia_populacional": "2.0625",
+          "desvio_padrao_populacional": "1.4361",
+          "variancia_amostral": "2.2917",
+          "desvio_padrao_amostral": "1.5138",
+          "tamanho_amostra_25pct": 3
+        },
+        "resultado": "(hipotese AT-04) arquivo aceito; coluna id ignorada"
+      }
+    },
+    "D10": {
+      "descricao": "Variacoes de formato numerico",
+      "casos_de_teste": [
+        "CT-FUN-14"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D10/D10a.csv",
+          "bytes": 24,
+          "sha256": "c447ab5e5677f6a5104b9f8e8cb76c4ddc3e7288b673f50f0115215a582a1b0d"
+        },
+        {
+          "arquivo": "D10/D10b.csv",
+          "bytes": 24,
+          "sha256": "6e078dc0a992797f48c60d3730b8cc954b135073f2f19d864498db8b6b280b99"
+        }
+      ],
+      "esperado": {
+        "x": {
+          "N": 3,
+          "media": "4.5833",
+          "mediana": "4.2500",
+          "moda": "sem moda",
+          "variancia_populacional": "1.0972",
+          "desvio_padrao_populacional": "1.0475",
+          "variancia_amostral": "1.6458",
+          "desvio_padrao_amostral": "1.2829",
+          "tamanho_amostra_25pct": 1
+        },
+        "y": {
+          "N": 3,
+          "media": "20.0000",
+          "mediana": "20.0000",
+          "moda": "sem moda",
+          "variancia_populacional": "66.6667",
+          "desvio_padrao_populacional": "8.1650",
+          "variancia_amostral": "100.0000",
+          "desvio_padrao_amostral": "10.0000",
+          "tamanho_amostra_25pct": 1
+        },
+        "resultado": "(hipotese AT-05) ambos com x = 3,5; 4,25; 6 e y = 10; 20; 30"
+      }
+    },
+    "D11": {
+      "descricao": "Lista com N impar",
+      "casos_de_teste": [
+        "CT-FUN-23",
+        "CT-FUN-30",
+        "CT-FUN-33"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D11/valores.txt",
+          "bytes": 10,
+          "sha256": "cfbb014585485622b502ec79a26135b11b2c1a6a5569051f541ab87d3276ead0"
+        }
+      ],
+      "esperado": {
+        "N": 5,
+        "media": "5.0000",
+        "mediana": "5.0000",
+        "moda": "sem moda",
+        "variancia_populacional": "8.0000",
+        "desvio_padrao_populacional": "2.8284",
+        "variancia_amostral": "10.0000",
+        "desvio_padrao_amostral": "3.1623",
+        "tamanho_amostra_25pct": 2
+      }
+    },
+    "D12": {
+      "descricao": "Lista com negativos e decimais",
+      "casos_de_teste": [
+        "CT-FUN-02",
+        "CT-FUN-29",
+        "CT-FUN-31"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D12/valores.txt",
+          "bytes": 20,
+          "sha256": "1b6ebe5dc1bcd0d8988aee737b09a8af603484463fb0707182b5b7207334dca3"
+        }
+      ],
+      "esperado": {
+        "N": 5,
+        "media": "3.3000",
+        "mediana": "2.2500",
+        "moda": "sem moda",
+        "variancia_populacional": "24.5850",
+        "desvio_padrao_populacional": "4.9583",
+        "variancia_amostral": "30.7312",
+        "desvio_padrao_amostral": "5.5436",
+        "tamanho_amostra_25pct": 2
+      }
+    },
+    "D13": {
+      "descricao": "Lista multimodal",
+      "casos_de_teste": [
+        "CT-FUN-25"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D13/valores.txt",
+          "bytes": 12,
+          "sha256": "0678252cd03edf8f28219d865a7d5f5e0bcbe637217b761097d769a288ad4bb5"
+        }
+      ],
+      "esperado": {
+        "N": 6,
+        "media": "2.5000",
+        "mediana": "2.5000",
+        "moda": [
+          "2.0000",
+          "3.0000"
+        ],
+        "variancia_populacional": "0.9167",
+        "desvio_padrao_populacional": "0.9574",
+        "variancia_amostral": "1.1000",
+        "desvio_padrao_amostral": "1.0488",
+        "tamanho_amostra_25pct": 2
+      }
+    },
+    "D14": {
+      "descricao": "Lista amodal",
+      "casos_de_teste": [
+        "CT-FUN-25"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D14/valores.txt",
+          "bytes": 10,
+          "sha256": "f6b49467f595b1a44e442c198b3df4d221e88efcaabc26254f8e0ad4f79b6242"
+        }
+      ],
+      "esperado": {
+        "N": 5,
+        "media": "3.0000",
+        "mediana": "3.0000",
+        "moda": "sem moda",
+        "variancia_populacional": "2.0000",
+        "desvio_padrao_populacional": "1.4142",
+        "variancia_amostral": "2.5000",
+        "desvio_padrao_amostral": "1.5811",
+        "tamanho_amostra_25pct": 2
+      }
+    },
+    "D15": {
+      "descricao": "Valores todos iguais",
+      "casos_de_teste": [
+        "CT-FUN-26"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D15/valores.txt",
+          "bytes": 8,
+          "sha256": "f2780e898d58b70e2cd6b7f7aa4d0d08d665632dfc21bed049bd05b6e4120540"
+        }
+      ],
+      "esperado": {
+        "N": 4,
+        "media": "5.0000",
+        "mediana": "5.0000",
+        "moda": [
+          "5.0000"
+        ],
+        "variancia_populacional": "0.0000",
+        "desvio_padrao_populacional": "0.0000",
+        "variancia_amostral": "0.0000",
+        "desvio_padrao_amostral": "0.0000",
+        "tamanho_amostra_25pct": 1
+      }
+    },
+    "D16": {
+      "descricao": "Valores grandes com pequena dispersao",
+      "casos_de_teste": [
+        "CT-FUN-28"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D16/valores.txt",
+          "bytes": 44,
+          "sha256": "b9dc9bbf74a1fd9282a03827128c4fcc4e377e9116887bd5fa33e5a9d296ac24"
+        }
+      ],
+      "esperado": {
+        "N": 4,
+        "media": "1000000010.0000",
+        "mediana": "1000000010.0000",
+        "moda": "sem moda",
+        "variancia_populacional": "22.5000",
+        "desvio_padrao_populacional": "4.7434",
+        "variancia_amostral": "30.0000",
+        "desvio_padrao_amostral": "5.4772",
+        "tamanho_amostra_25pct": 1
+      }
+    },
+    "D17": {
+      "descricao": "Valor unico (N = 1)",
+      "casos_de_teste": [
+        "CT-FUN-05",
+        "CT-FUN-27"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D17/valores.txt",
+          "bytes": 3,
+          "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+        }
+      ],
+      "esperado": {
+        "N": 1,
+        "media": "42.0000",
+        "mediana": "42.0000",
+        "moda": [
+          "42.0000"
+        ],
+        "variancia_populacional": "0.0000",
+        "desvio_padrao_populacional": "0.0000",
+        "variancia_amostral": "indisponivel (hipotese AT-06)",
+        "desvio_padrao_amostral": "indisponivel (hipotese AT-06)",
+        "tamanho_amostra_25pct": 1
+      }
+    },
+    "D18": {
+      "descricao": "Conjuntos de tamanho variavel (1..N)",
+      "casos_de_teste": [
+        "CT-FUN-17",
+        "CT-FUN-19"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D18/N01/valores.txt",
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "arquivo": "D18/N04/valores.txt",
+          "bytes": 8,
+          "sha256": "16fbd7d1f18d2fedb247d73edc3bc6aa040f5ab99bd3b48c35b79e543d22179b"
+        },
+        {
+          "arquivo": "D18/N05/valores.txt",
+          "bytes": 10,
+          "sha256": "f6b49467f595b1a44e442c198b3df4d221e88efcaabc26254f8e0ad4f79b6242"
+        },
+        {
+          "arquivo": "D18/N08/valores.txt",
+          "bytes": 16,
+          "sha256": "fa39f85dc698e8c03824b0af3de7bc534da1cdf3905d1e8a585352854f5a7767"
+        },
+        {
+          "arquivo": "D18/N10/valores.txt",
+          "bytes": 21,
+          "sha256": "bf794518e35d7f1ce3a50b3058c4191bb9401e568fc645d77e10b0f404cf1f22"
+        }
+      ],
+      "esperado": {
+        "N=1": {
+          "tamanho_amostra": 1
+        },
+        "N=4": {
+          "tamanho_amostra": 1
+        },
+        "N=5": {
+          "tamanho_amostra": 2
+        },
+        "N=8": {
+          "tamanho_amostra": 2
+        },
+        "N=10": {
+          "tamanho_amostra": 3
+        }
+      }
+    },
+    "D19": {
+      "descricao": "CSV de ~5 MB (no limite)",
+      "casos_de_teste": [
+        "CT-USA-10",
+        "CT-INT-06",
+        "CT-INT-07",
+        "CT-INT-10",
+        "CT-INT-11",
+        "CT-INT-12",
+        "CT-REG-08"
+      ],
+      "arquivos": [
+        {
+          "arquivo": "D19.csv",
+          "bytes": 4964008,
+          "sha256": "484cb1754003765dbd1043053efe4c8126bc33084eb61e97bb67ce14026da5f6"
+        }
+      ],
+      "esperado": {
+        "N": 1700000,
+        "media": "50.5000",
+        "mediana": "50.5000",
+        "moda": "sem moda",
+        "variancia_populacional": "833.2500",
+        "desvio_padrao_populacional": "28.8661",
+        "variancia_amostral": "833.2505",
+        "desvio_padrao_amostral": "28.8661",
+        "tamanho_amostra_25pct": 425000
+      }
+    }
+  }
+}

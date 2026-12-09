@@ -1,0 +1,61 @@
+{
+  "caso": "CT-FUN-32",
+  "titulo": "Fórmula exibida para cada resultado",
+  "requisitos": "RF07",
+  "prioridade": "Alta",
+  "massa_de_dados": "D01",
+  "nivel": "Inspeção de código-fonte",
+  "resultado_esperado": "Média, mediana, moda, variância e desvio padrão com fórmula acessível e legível.",
+  "resultado_obtido": "Fórmulas presentes: média, variância; ausentes: mediana, moda, desvio padrão",
+  "status": "Reprovado",
+  "defeito": "DEF-06",
+  "evidencia": "evidencias/CT-FUN-32/execucao-api-2026-12-08T18-48-13-870Z.json",
+  "divergencia": "Caso de interface verificado por inspeção do código, sem dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.870Z",
+  "passos": [
+    {
+      "descricao": "Fórmula exibida para média",
+      "status": "Aprovado",
+      "observado": "presente"
+    },
+    {
+      "descricao": "Fórmula exibida para mediana",
+      "status": "Reprovado",
+      "observado": "ausente"
+    },
+    {
+      "descricao": "Fórmula exibida para moda",
+      "status": "Reprovado",
+      "observado": "ausente"
+    },
+    {
+      "descricao": "Fórmula exibida para variância",
+      "status": "Aprovado",
+      "observado": "presente"
+    },
+    {
+      "descricao": "Fórmula exibida para desvio padrão",
+      "status": "Reprovado",
+      "observado": "ausente"
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.870Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": [
+    {
+      "id": "DEF-06",
+      "titulo": "Mediana, moda e desvio padrão exibidos sem fórmula",
+      "severidade": "S3 – Média",
+      "requisitos": "RF07",
+      "descricao": "As telas de resultado mostram fórmulas só para média e variância; mediana, moda e desvio padrão aparecem sem fórmula.",
+      "reproducao": "Carregar D01 → Calculadora → Não agrupados → Dados populacionais.",
+      "local": "frontend/src/screens/Calculos/ResultadoPopulacional.screen.jsx e ResultadoAmostral.screen.jsx"
+    }
+  ]
+}

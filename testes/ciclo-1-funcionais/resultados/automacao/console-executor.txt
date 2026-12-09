@@ -1,0 +1,49 @@
+(node:28231) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/karen/FACULDADE/EpData/EpData/frontend/src/utils/dataset.formatter.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/karen/FACULDADE/EpData/EpData/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Servidor http://localhost:3999/api OK (HTTP 200); commit 8289705
+
+CT-FUN-01  Aprovado       HTTP 201; N = 8; valores [2,4,4,4,5,5,7,9]
+CT-FUN-02  Aprovado       N = 5; lista [-3.5,0,2.25,10,7.75]
+CT-FUN-03  Aprovado       As 4 entradas rejeitadas no app ("A inserção aceita apenas números inteiros e decimais. Certif...") e na API (
+CT-FUN-04  Aprovado       Mensagem: "Por favor, digite ou cole os dados antes de salvar."; API: 400 "A lista de valores não pode estar v
+CT-FUN-05  Aprovado       HTTP 201; N = 1
+CT-FUN-06  Reprovado      HTTP 422: Base de dados não tratada detectada.
+Valor inválido encontrado: 'valores'.
+O sistema aceita apenas d
+CT-FUN-07  Reprovado      HTTP 422: Base de dados não tratada detectada.
+Valor inválido encontrado: 'valores' na linha 1.
+O sistema acei
+CT-FUN-08  Aprovado       dados.txt: app recusa ("selecione apenas arquivos com extensão .csv ou .xlsx"); servidor 400 "Formato de arqui
+CT-FUN-09  Reprovado      HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas d
+CT-FUN-10  Reprovado      HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas d
+CT-FUN-11  Reprovado      HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas d
+CT-FUN-12  Aprovado       D07a.csv: 422 "Base de dados não tratada detectada." | D07b.csv: 422 "A base enviada não possui dados suficien
+CT-FUN-13  Reprovado      HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'id'. O sistema aceita apenas datase
+CT-FUN-14  Reprovado      D10a.csv: 422 Base de dados não tratada detectada. Valor inválido encontrado: 'x'. O | D10b.csv: 422 Base de d
+CT-FUN-15  Reprovado      A tela diz "amostra de 25 elementos", mas os cálculos usam n = 100 (o dataset inteiro); D02 carregado por inse
+CT-FUN-16  Reprovado      Amostra 1 de D02: esperado 25 valores distintos (n = ⌈0,25 × 100⌉); obtido n = 100 com 100 distintos (fonte: P
+CT-FUN-19  Reprovado      Contagens fora de [242, 358] (indício de viés): 1→1000, 2→1000, 3→1000, 4→1000, 5→1000, 6→1000, 7→1000, 8→1000
+CT-FUN-17  Reprovado      N=1: esperado 1, tela 0, cálculo 1; N=4: esperado 1, tela 1, cálculo 4; N=5: esperado 2, tela 1, cálculo 5; N=
+CT-FUN-18  Reprovado      10 de 10 pares idênticos (sempre o dataset inteiro, n = 100)
+CT-FUN-20  Aprovado       Modal "Nenhum dataset ativo" com botão para a Home; API 404 "Dataset não encontrado."
+CT-FUN-24  Reprovado      n = 100; média 50.5000; s² 841.6667; s 29.0115
+CT-FUN-21  Aprovado       Aba "Análise" e botão "Estatística Descritiva" (seção "Cálculos") abrem a Calculadora; voltar leva à Home
+CT-FUN-22  Aprovado       pop: media 5.0000, mediana 4.5000, moda 4.0000, variancia 4.0000, desvioPadrao 2.0000
+CT-FUN-23  Aprovado       pop: media 5.0000, mediana 5.0000, moda Amodal, variancia 8.0000, desvioPadrao 2.8284
+CT-FUN-25  Aprovado       D13: moda 2.0000, 3.0000, média 2.5000, mediana 2.5000 | D14: moda Amodal, média 3.0000, mediana 3.0000
+CT-FUN-26  Aprovado       pop: media 5.0000, mediana 5.0000, moda 5.0000, variancia 0.0000, desvioPadrao 0.0000 | amo: variancia 0.0000,
+CT-FUN-27  Reprovado      pop: media 42.0000, mediana 42.0000, moda Amodal, variancia 0.0000, desvioPadrao 0.0000 | amo: variancia 0.000
+CT-FUN-28  Aprovado       pop: media 1000000010.0000, variancia 22.5000, desvioPadrao 4.7434 | amo: variancia 30.0000, desvioPadrao 5.47
+CT-FUN-29  Aprovado       pop: media 3.3000, mediana 2.2500, moda Amodal, variancia 24.5850, desvioPadrao 4.9583 | amo: desvioPadrao 5.5
+CT-FUN-30  Aprovado       D11 s = 3.1623, σ = 2.8284; D01 s² = 4.5714
+CT-FUN-31  Aprovado       s² exibida 30.7312 (valor devolvido pela API 30.7312)
+CT-FUN-32  Reprovado      Fórmulas presentes: média, variância; ausentes: mediana, moda, desvio padrão
+CT-FUN-33  Aprovado       σ² = 8.0000 (divisor N); s² = 10.0000 (divisor n − 1)
+CT-FUN-34  Bloqueado      Não executado: requer o dispositivo DV-01 (Android 11) para instalar e executar o app.
+CT-FUN-35  Bloqueado      Não executado: requer o dispositivo DV-04 (iOS 15) para instalar e executar o app.
+CT-FUN-36  Bloqueado      Não executado: requer o dispositivo DV-02 e DV-05 (versões recentes) para instalar e executar o app.
+CT-FUN-37  Reprovado      minSdk 24; iOS 15.1; projeto Expo gerenciado (sem pastas android/ios: true); valores não sobrescritos no app.j
+
+Total 37 · Aprovado 18 · Reprovado 16 · Bloqueado 3 · pass rate 52,9%

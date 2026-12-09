@@ -1,0 +1,62 @@
+{
+  "caso": "CT-FUN-01",
+  "titulo": "Inserção manual de dataset numérico válido",
+  "requisitos": "RF01; RN01",
+  "prioridade": "Alta",
+  "massa_de_dados": "D01",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "Dataset aceito com N = 8, valores na ordem informada; nenhuma mensagem de erro; cálculo e amostragem habilitados.",
+  "resultado_obtido": "HTTP 201; N = 8; valores [2,4,4,4,5,5,7,9]",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-01/execucao-api-2026-12-08T18-48-13-596Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.596Z",
+  "passos": [
+    {
+      "descricao": "Passos 1–4: informar os 8 valores de D01 e confirmar",
+      "status": "Aprovado",
+      "observado": {
+        "rejeitadoNoApp": false,
+        "http": 201,
+        "corpo": {
+          "id": "6897e952-6094-4eab-9666-23c60d06279c",
+          "nome": "CT-FUN-01 D01",
+          "label": "CT-FUN-01 D01",
+          "linhas": 8,
+          "totalElementos": 8,
+          "colunas": 1
+        },
+        "id": "6897e952-6094-4eab-9666-23c60d06279c"
+      }
+    },
+    {
+      "descricao": "Conferir N = 8 e valores na ordem informada",
+      "status": "Aprovado",
+      "observado": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "descricao": "Opções de cálculo habilitadas (cálculo responde 200)",
+      "status": "Aprovado",
+      "observado": 200
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.606Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

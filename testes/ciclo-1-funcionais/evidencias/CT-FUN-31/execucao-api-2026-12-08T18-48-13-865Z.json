@@ -1,0 +1,34 @@
+{
+  "caso": "CT-FUN-31",
+  "titulo": "Arredondamento em caso de empate (NBR 5891)",
+  "requisitos": "RF06; RNF04",
+  "prioridade": "Média",
+  "massa_de_dados": "D12",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "Variância amostral de D12 exibida como 30,7312 (NBR 5891).",
+  "resultado_obtido": "s² exibida 30.7312 (valor devolvido pela API 30.7312)",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-31/execucao-api-2026-12-08T18-48-13-865Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "O código usa toFixed(4) (sem regra de empate da NBR 5891). O resultado depende da representação binária do número; verificar com outros empates no Ciclo 4.",
+  "inicio": "2026-12-08T18:48:13.865Z",
+  "passos": [
+    {
+      "descricao": "Variância amostral de D12 exibida como 30,7312 (NBR 5891, empate → par)",
+      "status": "Aprovado",
+      "observado": {
+        "exibido": "30.7312",
+        "bruto": 30.7312
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.868Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

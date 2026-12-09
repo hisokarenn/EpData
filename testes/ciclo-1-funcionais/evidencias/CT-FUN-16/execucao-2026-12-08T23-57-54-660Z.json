@@ -1,0 +1,26 @@
+{
+  "caso": "CT-FUN-16",
+  "titulo": "Amostra sem reposição (nenhum registro repetido)",
+  "requisitos": [
+    "RF04",
+    "RN03"
+  ],
+  "inicio": "2026-12-08T23:57:54.660Z",
+  "fim": "2026-12-08T23:57:54.670Z",
+  "ambiente": {
+    "api": "http://localhost:3000/api",
+    "rota_amostra": "(nenhuma: usa /calcular com isAmostra=true)",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "passos": [
+    {
+      "descricao": "Pré-condição: servidor de staging ativo e datasets D02 e D01 criados",
+      "status": "Bloqueado",
+      "observado": null,
+      "erro": "BLOQUEADO: servidor indisponivel em http://localhost:3000/api (ECONNREFUSED)"
+    }
+  ],
+  "status": "Bloqueado"
+}

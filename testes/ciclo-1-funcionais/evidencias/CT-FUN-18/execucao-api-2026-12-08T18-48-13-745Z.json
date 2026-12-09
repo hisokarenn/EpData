@@ -1,0 +1,43 @@
+{
+  "caso": "CT-FUN-18",
+  "titulo": "Aleatoriedade: extrações consecutivas diferem",
+  "requisitos": "RF04; RN03",
+  "prioridade": "Média",
+  "massa_de_dados": "D02",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "Nos 10 pares as duas amostras são diferentes.",
+  "resultado_obtido": "10 de 10 pares idênticos (sempre o dataset inteiro, n = 100)",
+  "status": "Reprovado",
+  "defeito": "DEF-02",
+  "evidencia": "evidencias/CT-FUN-18/execucao-api-2026-12-08T18-48-13-745Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.745Z",
+  "passos": [
+    {
+      "descricao": "10 pares de extrações: conjuntos diferentes em todos",
+      "status": "Reprovado",
+      "observado": {
+        "pares_iguais": 10
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.789Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": [
+    {
+      "id": "DEF-02",
+      "titulo": "Amostragem aleatória simples (RF04) não implementada",
+      "severidade": "S1 – Crítica",
+      "requisitos": "RF04, RN03, RF06",
+      "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+      "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+      "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+    }
+  ]
+}

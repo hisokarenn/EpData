@@ -1,0 +1,51 @@
+{
+  "caso": "CT-FUN-08",
+  "titulo": "Rejeição de formatos de arquivo não suportados",
+  "requisitos": "RF02",
+  "prioridade": "Alta",
+  "massa_de_dados": "D08a-D08d",
+  "nivel": "API + inspeção de código-fonte",
+  "resultado_esperado": "Os 4 arquivos (.txt, .pdf, .xls, .json) rejeitados com mensagem citando .csv e .xlsx; nenhum dataset carregado.",
+  "resultado_obtido": "dados.txt: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\" | dados.pdf: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\" | dados.xls: app envia ao servidor; servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\" | dados.json: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\"",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-08/execucao-api-2026-12-08T18-48-13-648Z.json",
+  "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+  "observacoes": "A tela deixa .xls passar para o servidor (IngestaoCSV.screen.jsx), mas o servidor recusa com a mensagem correta.",
+  "inicio": "2026-12-08T18:48:13.648Z",
+  "passos": [
+    {
+      "descricao": "Importar dados.txt: rejeitado com mensagem citando .csv e .xlsx",
+      "status": "Aprovado",
+      "observado": "dados.txt: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\""
+    },
+    {
+      "descricao": "Importar dados.pdf: rejeitado com mensagem citando .csv e .xlsx",
+      "status": "Aprovado",
+      "observado": "dados.pdf: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\""
+    },
+    {
+      "descricao": "Importar dados.xls: rejeitado com mensagem citando .csv e .xlsx",
+      "status": "Aprovado",
+      "observado": "dados.xls: app envia ao servidor; servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\""
+    },
+    {
+      "descricao": "Importar dados.json: rejeitado com mensagem citando .csv e .xlsx",
+      "status": "Aprovado",
+      "observado": "dados.json: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\""
+    },
+    {
+      "descricao": "Nenhum dataset carregado",
+      "status": "Aprovado",
+      "observado": 0
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.657Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

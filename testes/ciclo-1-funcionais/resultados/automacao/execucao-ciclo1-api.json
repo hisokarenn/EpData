@@ -1,0 +1,2031 @@
+{
+  "inicio": "2026-12-08T18:48:13.562Z",
+  "fim": "2026-12-08T18:48:13.891Z",
+  "ambiente": {
+    "commit": "8289705",
+    "node": "v24.19.0",
+    "so": "linux x64",
+    "api": "http://localhost:3999/api",
+    "dispositivo": "Nenhum (execução por API e inspeção de código no computador do testador)"
+  },
+  "totais": {
+    "total": 37,
+    "executados": 34,
+    "aprovados": 18,
+    "reprovados": 16,
+    "bloqueados": 3,
+    "pass_rate": 52.94117647058823
+  },
+  "defeitos": {
+    "DEF-01": {
+      "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+      "severidade": "S2 – Alta",
+      "requisitos": "RF02, RF03, RN01",
+      "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+      "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+      "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+    },
+    "DEF-02": {
+      "titulo": "Amostragem aleatória simples (RF04) não implementada",
+      "severidade": "S1 – Crítica",
+      "requisitos": "RF04, RN03, RF06",
+      "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+      "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+      "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+    },
+    "DEF-03": {
+      "titulo": "Tamanho da amostra exibido com arredondamento comum em vez de ⌈0,25 × N⌉",
+      "severidade": "S3 – Média",
+      "requisitos": "RF04, RN03",
+      "descricao": "A Calculadora mostra Math.round(0,25 × N): N = 1 → 0 e N = 5 → 1, quando o esperado é 1 e 2 (mínimo 1).",
+      "reproducao": "Inserir D18/N01 (valor 1), ligar \"amostra\" → texto \"amostra de 0 elementos\".",
+      "local": "frontend/src/screens/Calculadora/Calculadora.screen.jsx (tamanhoAmostraCalculado)"
+    },
+    "DEF-04": {
+      "titulo": "Células vazias são ignoradas em silêncio na importação",
+      "severidade": "S2 – Alta",
+      "requisitos": "RF03, RN02",
+      "descricao": "Encontrado ao isolar a causa do CT-FUN-09: sem o cabeçalho, o D04 (3 células vazias) é aceito com N = 97 e nenhum aviso. A validação aceita dado inválido (critério S2). Hoje fica mascarado pelo DEF-01.",
+      "reproducao": "Importar D04.csv sem a 1ª linha → HTTP 200, N = 97.",
+      "local": "backend/src/services/dataset.service.js (if (!valorString) continue)"
+    },
+    "DEF-05": {
+      "titulo": "Medidas incorretas com um único valor (N = 1)",
+      "severidade": "S1 – Crítica",
+      "requisitos": "RF06",
+      "descricao": "Com D17 = 42 a moda aparece como \"Amodal\" (esperado 42), e a variância e o desvio padrão amostrais aparecem como 0,0000 em vez de \"indisponível\" (hipótese AT-06). Resultado estatístico incorreto sem aviso.",
+      "reproducao": "Inserir 42, calcular populacional e amostral.",
+      "local": "backend/src/patterns/strategy/dados-*/…nao-agrupado.js (moda só quando maxFreq > 1; variância = 0 quando n = 1)"
+    },
+    "DEF-06": {
+      "titulo": "Mediana, moda e desvio padrão exibidos sem fórmula",
+      "severidade": "S3 – Média",
+      "requisitos": "RF07",
+      "descricao": "As telas de resultado mostram fórmulas só para média e variância; mediana, moda e desvio padrão aparecem sem fórmula.",
+      "reproducao": "Carregar D01 → Calculadora → Não agrupados → Dados populacionais.",
+      "local": "frontend/src/screens/Calculos/ResultadoPopulacional.screen.jsx e ResultadoAmostral.screen.jsx"
+    },
+    "DEF-07": {
+      "titulo": "Versões mínimas de SO diferentes do RNF06",
+      "severidade": "S2 – Alta",
+      "requisitos": "RNF06",
+      "descricao": "O projeto Expo não declara mínimos; valem os padrões do Expo SDK 54 / React Native 0.81: minSdk 24 (Android 7) e iOS 15.1. Android 7–10 são aceitos e iPhones com iOS 15.0 não instalam o app.",
+      "reproducao": "Ver frontend/app.json (sem expo-build-properties) e node_modules/react-native (minSdk 24; min_ios_version_supported 15.1).",
+      "local": "frontend/app.json"
+    },
+    "DEF-08": {
+      "titulo": "Arquivo com várias colunas: sem escolha de coluna e colunas misturadas",
+      "severidade": "S2 – Alta",
+      "requisitos": "RF02, RN01, RN02",
+      "descricao": "O D09 é rejeitado por causa da coluna de texto \"id\", e não há como escolher \"idade\" ou \"nota\" (hipótese AT-04). Isolando a causa no CT-FUN-14: sem cabeçalho, o D10a é aceito como uma lista única [3.5, 10, 4.25, 20, 6, 30], misturando x e y. O D10b (decimal com vírgula e \";\") é rejeitado.",
+      "reproducao": "Importar D09.csv → 422 \"Valor inválido encontrado: 'id'\".",
+      "local": "backend/src/services/dataset.service.js (todas as colunas achatadas em headers = [col_0])"
+    }
+  },
+  "resultados": [
+    {
+      "caso": "CT-FUN-01",
+      "titulo": "Inserção manual de dataset numérico válido",
+      "requisitos": "RF01; RN01",
+      "prioridade": "Alta",
+      "massa_de_dados": "D01",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Dataset aceito com N = 8, valores na ordem informada; nenhuma mensagem de erro; cálculo e amostragem habilitados.",
+      "resultado_obtido": "HTTP 201; N = 8; valores [2,4,4,4,5,5,7,9]",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-01/execucao-api-2026-12-08T18-48-13-596Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.596Z",
+      "passos": [
+        {
+          "descricao": "Passos 1–4: informar os 8 valores de D01 e confirmar",
+          "status": "Aprovado",
+          "observado": {
+            "rejeitadoNoApp": false,
+            "http": 201,
+            "corpo": {
+              "id": "6897e952-6094-4eab-9666-23c60d06279c",
+              "nome": "CT-FUN-01 D01",
+              "label": "CT-FUN-01 D01",
+              "linhas": 8,
+              "totalElementos": 8,
+              "colunas": 1
+            },
+            "id": "6897e952-6094-4eab-9666-23c60d06279c"
+          }
+        },
+        {
+          "descricao": "Conferir N = 8 e valores na ordem informada",
+          "status": "Aprovado",
+          "observado": [
+            2,
+            4,
+            4,
+            4,
+            5,
+            5,
+            7,
+            9
+          ]
+        },
+        {
+          "descricao": "Opções de cálculo habilitadas (cálculo responde 200)",
+          "status": "Aprovado",
+          "observado": 200
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.606Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-02",
+      "titulo": "Inserção manual com valores decimais e negativos",
+      "requisitos": "RF01; RN01",
+      "prioridade": "Média",
+      "massa_de_dados": "D12",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Dataset aceito com N = 5; sinais e casas decimais preservados.",
+      "resultado_obtido": "N = 5; lista [-3.5,0,2.25,10,7.75]",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-02/execucao-api-2026-12-08T18-48-13-609Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "Digitado com ponto decimal, como a tela orienta (\"Use PONTO para decimais\").",
+      "inicio": "2026-12-08T18:48:13.609Z",
+      "passos": [
+        {
+          "descricao": "Informar −3.5 0 2.25 10 7.75 e confirmar",
+          "status": "Aprovado",
+          "observado": {
+            "rejeitadoNoApp": false,
+            "http": 201,
+            "corpo": {
+              "id": "9f2956a9-8bd0-419a-8cc5-71ec3f8117f9",
+              "nome": "CT-FUN-02 D12",
+              "label": "CT-FUN-02 D12",
+              "linhas": 5,
+              "totalElementos": 5,
+              "colunas": 1
+            },
+            "id": "9f2956a9-8bd0-419a-8cc5-71ec3f8117f9"
+          }
+        },
+        {
+          "descricao": "Sinais e casas decimais preservados",
+          "status": "Aprovado",
+          "observado": [
+            -3.5,
+            0,
+            2.25,
+            10,
+            7.75
+          ]
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.613Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-03",
+      "titulo": "Rejeição de entrada manual não numérica",
+      "requisitos": "RF01; RN01",
+      "prioridade": "Alta",
+      "massa_de_dados": "abc; 12a; 3..5; --7",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Cada entrada (abc, 12a, 3..5, --7) rejeitada com mensagem; nenhum dataset criado; app não trava.",
+      "resultado_obtido": "As 4 entradas rejeitadas no app (\"A inserção aceita apenas números inteiros e decimais. Certif...\") e na API (400); datasets 0→0",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-03/execucao-api-2026-12-08T18-48-13-616Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.616Z",
+      "passos": [
+        {
+          "descricao": "Entrada \"abc\" rejeitada com mensagem",
+          "status": "Aprovado",
+          "observado": {
+            "entrada": "abc",
+            "app": "A inserção aceita apenas números inteiros e decimais. Certifique-se de usar espaços ou quebras de linha para separá-los e ponto para decimais (Ex: 10.5).",
+            "api_direta": "400 O valor 'abc' não é um número válido."
+          }
+        },
+        {
+          "descricao": "Entrada \"12a\" rejeitada com mensagem",
+          "status": "Aprovado",
+          "observado": {
+            "entrada": "12a",
+            "app": "A inserção aceita apenas números inteiros e decimais. Certifique-se de usar espaços ou quebras de linha para separá-los e ponto para decimais (Ex: 10.5).",
+            "api_direta": "400 O valor '12a' não é um número válido."
+          }
+        },
+        {
+          "descricao": "Entrada \"3..5\" rejeitada com mensagem",
+          "status": "Aprovado",
+          "observado": {
+            "entrada": "3..5",
+            "app": "A inserção aceita apenas números inteiros e decimais. Certifique-se de usar espaços ou quebras de linha para separá-los e ponto para decimais (Ex: 10.5).",
+            "api_direta": "400 O valor '3..5' não é um número válido."
+          }
+        },
+        {
+          "descricao": "Entrada \"--7\" rejeitada com mensagem",
+          "status": "Aprovado",
+          "observado": {
+            "entrada": "--7",
+            "app": "A inserção aceita apenas números inteiros e decimais. Certifique-se de usar espaços ou quebras de linha para separá-los e ponto para decimais (Ex: 10.5).",
+            "api_direta": "400 O valor '--7' não é um número válido."
+          }
+        },
+        {
+          "descricao": "Nenhum dataset criado",
+          "status": "Aprovado",
+          "observado": {
+            "antes": 0,
+            "depois": 0
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.625Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-04",
+      "titulo": "Inserção manual sem nenhum valor",
+      "requisitos": "RF01; RN01",
+      "prioridade": "Alta",
+      "massa_de_dados": "vazio; espaços",
+      "nivel": "API + inspeção de código-fonte",
+      "resultado_esperado": "Confirmação bloqueada ou rejeitada com mensagem; nenhum dataset criado; cálculo e amostragem desabilitados.",
+      "resultado_obtido": "Mensagem: \"Por favor, digite ou cole os dados antes de salvar.\"; API: 400 \"A lista de valores não pode estar vazia.\"",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-04/execucao-api-2026-12-08T18-48-13-625Z.json",
+      "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.625Z",
+      "passos": [
+        {
+          "descricao": "Campo vazio: confirmação rejeitada com mensagem",
+          "status": "Aprovado",
+          "observado": {
+            "rejeitadoNoApp": true,
+            "mensagem": "Por favor, digite ou cole os dados antes de salvar."
+          }
+        },
+        {
+          "descricao": "Só espaços: confirmação rejeitada com mensagem",
+          "status": "Aprovado",
+          "observado": {
+            "rejeitadoNoApp": true,
+            "mensagem": "Por favor, digite ou cole os dados antes de salvar."
+          }
+        },
+        {
+          "descricao": "API também recusa lista vazia",
+          "status": "Aprovado",
+          "observado": {
+            "status": 400,
+            "corpo": {
+              "error": true,
+              "message": "A lista de valores não pode estar vazia."
+            }
+          }
+        },
+        {
+          "descricao": "Sem dataset, Calculadora mostra \"Nenhum dataset ativo\" (cálculo/amostragem desabilitados)",
+          "status": "Aprovado",
+          "observado": "Calculadora.screen.jsx: handleCalcular"
+        },
+        {
+          "descricao": "Nenhum dataset criado",
+          "status": "Aprovado",
+          "observado": 0
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.630Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-05",
+      "titulo": "Inserção manual de um único valor",
+      "requisitos": "RF01; RN01",
+      "prioridade": "Média",
+      "massa_de_dados": "D17",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Dataset aceito com N = 1.",
+      "resultado_obtido": "HTTP 201; N = 1",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-05/execucao-api-2026-12-08T18-48-13-630Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.630Z",
+      "passos": [
+        {
+          "descricao": "Informar 42 e confirmar: aceito com N = 1",
+          "status": "Aprovado",
+          "observado": {
+            "rejeitadoNoApp": false,
+            "http": 201,
+            "corpo": {
+              "id": "6f1a9234-225f-4bae-8af1-bfea0e147a98",
+              "nome": "CT-FUN-05 D17",
+              "label": "CT-FUN-05 D17",
+              "linhas": 1,
+              "totalElementos": 1,
+              "colunas": 1
+            },
+            "id": "6f1a9234-225f-4bae-8af1-bfea0e147a98"
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.632Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-06",
+      "titulo": "Upload de arquivo CSV válido",
+      "requisitos": "RF02; RF03; RN01",
+      "prioridade": "Alta",
+      "massa_de_dados": "D02",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Arquivo aceito sem erro; N = 100, valores de 1 a 100; cálculo e amostragem habilitados.",
+      "resultado_obtido": "HTTP 422: Base de dados não tratada detectada.\nValor inválido encontrado: 'valores'.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+      "status": "Reprovado",
+      "defeito": "DEF-01",
+      "evidencia": "evidencias/CT-FUN-06/execucao-api-2026-12-08T18-48-13-634Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "Diagnóstico (fora do caso): o mesmo arquivo sem a linha de cabeçalho \"valores\" dá HTTP 200, N = 100.",
+      "inicio": "2026-12-08T18:48:13.634Z",
+      "passos": [
+        {
+          "descricao": "Importar D02: aceito sem erro, N = 100",
+          "status": "Reprovado",
+          "observado": {
+            "arquivo": "D02.csv",
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada.\nValor inválido encontrado: 'valores'.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+          }
+        },
+        {
+          "descricao": "Valores de 1 a 100",
+          "status": "Reprovado",
+          "observado": null
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.642Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-01",
+          "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RF03, RN01",
+          "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+          "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+          "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-07",
+      "titulo": "Upload de arquivo XLSX válido",
+      "requisitos": "RF02; RF03; RN01",
+      "prioridade": "Alta",
+      "massa_de_dados": "D03",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Arquivo aceito; dataset com N = 100 idêntico ao do CT-FUN-06.",
+      "resultado_obtido": "HTTP 422: Base de dados não tratada detectada.\nValor inválido encontrado: 'valores' na linha 1.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+      "status": "Reprovado",
+      "defeito": "DEF-01",
+      "evidencia": "evidencias/CT-FUN-07/execucao-api-2026-12-08T18-48-13-644Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.644Z",
+      "passos": [
+        {
+          "descricao": "Importar D03: aceito, N = 100",
+          "status": "Reprovado",
+          "observado": {
+            "arquivo": "D03.xlsx",
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada.\nValor inválido encontrado: 'valores' na linha 1.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+          }
+        },
+        {
+          "descricao": "Dataset idêntico ao do CT-FUN-06 (1 a 100)",
+          "status": "Reprovado",
+          "observado": null
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.648Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-01",
+          "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RF03, RN01",
+          "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+          "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+          "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-08",
+      "titulo": "Rejeição de formatos de arquivo não suportados",
+      "requisitos": "RF02",
+      "prioridade": "Alta",
+      "massa_de_dados": "D08a-D08d",
+      "nivel": "API + inspeção de código-fonte",
+      "resultado_esperado": "Os 4 arquivos (.txt, .pdf, .xls, .json) rejeitados com mensagem citando .csv e .xlsx; nenhum dataset carregado.",
+      "resultado_obtido": "dados.txt: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\" | dados.pdf: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\" | dados.xls: app envia ao servidor; servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\" | dados.json: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\"",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-08/execucao-api-2026-12-08T18-48-13-648Z.json",
+      "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+      "observacoes": "A tela deixa .xls passar para o servidor (IngestaoCSV.screen.jsx), mas o servidor recusa com a mensagem correta.",
+      "inicio": "2026-12-08T18:48:13.648Z",
+      "passos": [
+        {
+          "descricao": "Importar dados.txt: rejeitado com mensagem citando .csv e .xlsx",
+          "status": "Aprovado",
+          "observado": "dados.txt: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\""
+        },
+        {
+          "descricao": "Importar dados.pdf: rejeitado com mensagem citando .csv e .xlsx",
+          "status": "Aprovado",
+          "observado": "dados.pdf: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\""
+        },
+        {
+          "descricao": "Importar dados.xls: rejeitado com mensagem citando .csv e .xlsx",
+          "status": "Aprovado",
+          "observado": "dados.xls: app envia ao servidor; servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\""
+        },
+        {
+          "descricao": "Importar dados.json: rejeitado com mensagem citando .csv e .xlsx",
+          "status": "Aprovado",
+          "observado": "dados.json: app recusa (\"selecione apenas arquivos com extensão .csv ou .xlsx\"); servidor 400 \"Formato de arquivo inválido. Apenas .csv e .xlsx são aceitos.\""
+        },
+        {
+          "descricao": "Nenhum dataset carregado",
+          "status": "Aprovado",
+          "observado": 0
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.657Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-09",
+      "titulo": "Rejeição de arquivo com células vazias",
+      "requisitos": "RF03; RN02",
+      "prioridade": "Alta",
+      "massa_de_dados": "D04",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Upload rejeitado integralmente com mensagem sobre células vazias; nenhum dataset carregado.",
+      "resultado_obtido": "HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+      "status": "Reprovado",
+      "defeito": "DEF-01, DEF-04",
+      "evidencia": "evidencias/CT-FUN-09/execucao-api-2026-12-08T18-48-13-657Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "A rejeição é causada pelo cabeçalho, não pelo problema testado (células vazias). Para isolar a causa (análise do defeito, não é caso novo), o mesmo arquivo sem a linha de cabeçalho é ACEITO com N = 97 (as linhas inválidas são ignoradas em silêncio).",
+      "inicio": "2026-12-08T18:48:13.657Z",
+      "passos": [
+        {
+          "descricao": "Importar D04.csv: upload rejeitado",
+          "status": "Aprovado",
+          "observado": {
+            "arquivo": "D04.csv",
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada.\nValor inválido encontrado: 'valores'.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+          }
+        },
+        {
+          "descricao": "Mensagem trata de células vazias",
+          "status": "Reprovado",
+          "observado": "Base de dados não tratada detectada.\nValor inválido encontrado: 'valores'.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+        },
+        {
+          "descricao": "Nenhum dataset carregado",
+          "status": "Aprovado",
+          "observado": 0
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.664Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-01",
+          "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RF03, RN01",
+          "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+          "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+          "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+        },
+        {
+          "id": "DEF-04",
+          "titulo": "Células vazias são ignoradas em silêncio na importação",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF03, RN02",
+          "descricao": "Encontrado ao isolar a causa do CT-FUN-09: sem o cabeçalho, o D04 (3 células vazias) é aceito com N = 97 e nenhum aviso. A validação aceita dado inválido (critério S2). Hoje fica mascarado pelo DEF-01.",
+          "reproducao": "Importar D04.csv sem a 1ª linha → HTTP 200, N = 97.",
+          "local": "backend/src/services/dataset.service.js (if (!valorString) continue)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-10",
+      "titulo": "Rejeição de arquivo com NaN e nulos textuais",
+      "requisitos": "RF03; RN02",
+      "prioridade": "Alta",
+      "massa_de_dados": "D05",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Upload rejeitado com mensagem sobre valores nulos; nenhum dataset carregado; nenhum NaN exibido.",
+      "resultado_obtido": "HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+      "status": "Reprovado",
+      "defeito": "DEF-01",
+      "evidencia": "evidencias/CT-FUN-10/execucao-api-2026-12-08T18-48-13-665Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "A rejeição é causada pelo cabeçalho, não pelo problema testado (valores nulos (NaN, null, NA)). Para isolar a causa (análise do defeito, não é caso novo), o mesmo arquivo sem a linha de cabeçalho é rejeitado (422): Valor inválido encontrado: 'NaN'..",
+      "inicio": "2026-12-08T18:48:13.665Z",
+      "passos": [
+        {
+          "descricao": "Importar D05.csv: upload rejeitado",
+          "status": "Aprovado",
+          "observado": {
+            "arquivo": "D05.csv",
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada.\nValor inválido encontrado: 'valores'.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+          }
+        },
+        {
+          "descricao": "Mensagem trata de valores nulos (NaN, null, NA)",
+          "status": "Reprovado",
+          "observado": "Base de dados não tratada detectada.\nValor inválido encontrado: 'valores'.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+        },
+        {
+          "descricao": "Nenhum dataset carregado",
+          "status": "Aprovado",
+          "observado": 0
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.674Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-01",
+          "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RF03, RN01",
+          "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+          "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+          "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-11",
+      "titulo": "Rejeição de arquivo com caracteres não numéricos",
+      "requisitos": "RF03; RN02",
+      "prioridade": "Alta",
+      "massa_de_dados": "D06",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Upload rejeitado com mensagem sobre valores não numéricos; nenhum dataset carregado.",
+      "resultado_obtido": "HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'valores'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+      "status": "Reprovado",
+      "defeito": "DEF-01",
+      "evidencia": "evidencias/CT-FUN-11/execucao-api-2026-12-08T18-48-13-674Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "A rejeição é causada pelo cabeçalho, não pelo problema testado (valores não numéricos (12a, abc, 1O0)). Para isolar a causa (análise do defeito, não é caso novo), o mesmo arquivo sem a linha de cabeçalho é rejeitado (422): Valor inválido encontrado: '12a'..",
+      "inicio": "2026-12-08T18:48:13.674Z",
+      "passos": [
+        {
+          "descricao": "Importar D06.csv: upload rejeitado",
+          "status": "Aprovado",
+          "observado": {
+            "arquivo": "D06.csv",
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada.\nValor inválido encontrado: 'valores'.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+          }
+        },
+        {
+          "descricao": "Mensagem trata de valores não numéricos (12a, abc, 1O0)",
+          "status": "Reprovado",
+          "observado": "Base de dados não tratada detectada.\nValor inválido encontrado: 'valores'.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+        },
+        {
+          "descricao": "Nenhum dataset carregado",
+          "status": "Aprovado",
+          "observado": 0
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.682Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-01",
+          "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RF03, RN01",
+          "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+          "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+          "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-12",
+      "titulo": "Rejeição de arquivo sem coluna numérica ou sem dados",
+      "requisitos": "RF03; RN01",
+      "prioridade": "Alta",
+      "massa_de_dados": "D07a-D07c",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "D07a, D07b e D07c rejeitados com mensagem apropriada; app não trava; nenhum dataset carregado.",
+      "resultado_obtido": "D07a.csv: 422 \"Base de dados não tratada detectada.\" | D07b.csv: 422 \"A base enviada não possui dados suficientes para análise estatística.\" | D07c.csv: 422 \"Base de dados não tratada detectada.\"",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-12/execucao-api-2026-12-08T18-48-13-682Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.682Z",
+      "passos": [
+        {
+          "descricao": "Importar D07a.csv: rejeitado com mensagem",
+          "status": "Aprovado",
+          "observado": "D07a.csv: 422 \"Base de dados não tratada detectada.\""
+        },
+        {
+          "descricao": "Importar D07b.csv: rejeitado com mensagem",
+          "status": "Aprovado",
+          "observado": "D07b.csv: 422 \"A base enviada não possui dados suficientes para análise estatística.\""
+        },
+        {
+          "descricao": "Importar D07c.csv: rejeitado com mensagem",
+          "status": "Aprovado",
+          "observado": "D07c.csv: 422 \"Base de dados não tratada detectada.\""
+        },
+        {
+          "descricao": "Servidor continua respondendo (não trava)",
+          "status": "Aprovado",
+          "observado": null
+        },
+        {
+          "descricao": "Nenhum dataset carregado",
+          "status": "Aprovado",
+          "observado": 0
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.694Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-13",
+      "titulo": "Arquivo com coluna de identificação em texto e colunas numéricas",
+      "requisitos": "RF02; RN01; RN02",
+      "prioridade": "Média",
+      "massa_de_dados": "D09",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "(AT-04) Coluna de texto ignorada; arquivo aceito; usuário escolhe \"idade\" ou \"nota\".",
+      "resultado_obtido": "HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'id'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+      "status": "Reprovado",
+      "defeito": "DEF-01, DEF-08",
+      "evidencia": "evidencias/CT-FUN-13/execucao-api-2026-12-08T18-48-13-695Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.695Z",
+      "passos": [
+        {
+          "descricao": "Importar D09: arquivo aceito (coluna id ignorada)",
+          "status": "Reprovado",
+          "observado": {
+            "arquivo": "D09.csv",
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada.\nValor inválido encontrado: 'id'.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+          }
+        },
+        {
+          "descricao": "Sistema oferece escolha entre \"idade\" e \"nota\"",
+          "status": "Reprovado",
+          "observado": "O backend grava todos os valores numa coluna única (headers = [col_0]); não há escolha de coluna."
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.697Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-01",
+          "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RF03, RN01",
+          "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+          "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+          "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+        },
+        {
+          "id": "DEF-08",
+          "titulo": "Arquivo com várias colunas: sem escolha de coluna e colunas misturadas",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RN01, RN02",
+          "descricao": "O D09 é rejeitado por causa da coluna de texto \"id\", e não há como escolher \"idade\" ou \"nota\" (hipótese AT-04). Isolando a causa no CT-FUN-14: sem cabeçalho, o D10a é aceito como uma lista única [3.5, 10, 4.25, 20, 6, 30], misturando x e y. O D10b (decimal com vírgula e \";\") é rejeitado.",
+          "reproducao": "Importar D09.csv → 422 \"Valor inválido encontrado: 'id'\".",
+          "local": "backend/src/services/dataset.service.js (todas as colunas achatadas em headers = [col_0])"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-14",
+      "titulo": "Separador decimal e delimitador em arquivos CSV",
+      "requisitos": "RF02; RN01",
+      "prioridade": "Média",
+      "massa_de_dados": "D10a; D10b",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "(AT-05) x = 3,5; 4,25; 6 e y = 10; 20; 30 (N = 3) nos dois arquivos, ou rejeição com mensagem clara sobre o formato.",
+      "resultado_obtido": "D10a.csv: 422 Base de dados não tratada detectada. Valor inválido encontrado: 'x'. O | D10b.csv: 422 Base de dados não tratada detectada. Valor inválido encontrado: 'x;y'.",
+      "status": "Reprovado",
+      "defeito": "DEF-01, DEF-08",
+      "evidencia": "evidencias/CT-FUN-14/execucao-api-2026-12-08T18-48-13-697Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "Os dois arquivos são rejeitados pelo cabeçalho (\"x\" / \"x;y\") e a mensagem não trata do formato. Para isolar a causa, sem cabeçalho: D10a → 200 [3.5,10,4.25,20,6,30]; D10b → 422 Valor inválido encontrado: '5;10'.. O leitor junta as colunas x e y numa lista só.",
+      "inicio": "2026-12-08T18:48:13.697Z",
+      "passos": [
+        {
+          "descricao": "Importar D10a.csv: x = 3,5; 4,25; 6 e y = 10; 20; 30, ou rejeição com mensagem clara sobre o formato",
+          "status": "Reprovado",
+          "observado": {
+            "arquivo": "D10a.csv",
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'x'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+            "valores": null
+          }
+        },
+        {
+          "descricao": "Importar D10b.csv: x = 3,5; 4,25; 6 e y = 10; 20; 30, ou rejeição com mensagem clara sobre o formato",
+          "status": "Reprovado",
+          "observado": {
+            "arquivo": "D10b.csv",
+            "http": 422,
+            "mensagem": "Base de dados não tratada detectada. Valor inválido encontrado: 'x;y'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+            "valores": null
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.706Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-01",
+          "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RF03, RN01",
+          "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+          "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+          "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+        },
+        {
+          "id": "DEF-08",
+          "titulo": "Arquivo com várias colunas: sem escolha de coluna e colunas misturadas",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RN01, RN02",
+          "descricao": "O D09 é rejeitado por causa da coluna de texto \"id\", e não há como escolher \"idade\" ou \"nota\" (hipótese AT-04). Isolando a causa no CT-FUN-14: sem cabeçalho, o D10a é aceito como uma lista única [3.5, 10, 4.25, 20, 6, 30], misturando x e y. O D10b (decimal com vírgula e \";\") é rejeitado.",
+          "reproducao": "Importar D09.csv → 422 \"Valor inválido encontrado: 'id'\".",
+          "local": "backend/src/services/dataset.service.js (todas as colunas achatadas em headers = [col_0])"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-15",
+      "titulo": "Amostra com 25% do dataset",
+      "requisitos": "RF04; RN03",
+      "prioridade": "Alta",
+      "massa_de_dados": "D02",
+      "nivel": "API + inspeção de código-fonte",
+      "resultado_esperado": "Amostra com exatamente 25 valores, todos entre 1 e 100.",
+      "resultado_obtido": "A tela diz \"amostra de 25 elementos\", mas os cálculos usam n = 100 (o dataset inteiro); D02 carregado por inserção manual (o upload de D02 falha: 422)",
+      "status": "Reprovado",
+      "defeito": "DEF-02",
+      "evidencia": "evidencias/CT-FUN-15/execucao-api-2026-12-08T18-48-13-708Z.json",
+      "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.708Z",
+      "passos": [
+        {
+          "descricao": "Acionar a extração: existe ação que extrai e exibe a amostra",
+          "status": "Reprovado",
+          "observado": "Não há rota de amostragem no backend nem tela que exiba os valores sorteados; o interruptor \"amostra\" só troca o divisor para n − 1."
+        },
+        {
+          "descricao": "Amostra com exatamente 25 valores",
+          "status": "Reprovado",
+          "observado": {
+            "n_usado_no_calculo": 100,
+            "texto_na_tela": "amostra de 25 elementos"
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.716Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-02",
+          "titulo": "Amostragem aleatória simples (RF04) não implementada",
+          "severidade": "S1 – Crítica",
+          "requisitos": "RF04, RN03, RF06",
+          "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+          "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+          "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-16",
+      "titulo": "Amostra sem reposição (nenhum registro repetido)",
+      "requisitos": "RF04; RN03",
+      "prioridade": "Alta",
+      "massa_de_dados": "D02; D01",
+      "nivel": "Automático (Jest, PT-03)",
+      "resultado_esperado": "Nenhuma amostra de D02 com valor repetido; em D01 nenhum valor acima da sua frequência no dataset.",
+      "resultado_obtido": "Amostra 1 de D02: esperado 25 valores distintos (n = ⌈0,25 × 100⌉); obtido n = 100 com 100 distintos (fonte: POST /datasets/{id}/calcular (isAmostra=true)). | D01 (N = 8): esperado n = 2 e nenhum valor acima da sua frequência no dataset; obtido n = {\"8\":500} e 0 violação(ões) de frequência.",
+      "status": "Reprovado",
+      "defeito": "DEF-02",
+      "evidencia": "evidencias/CT-FUN-16/execucao-api-2026-12-08T18-48-13-717Z.json; evidencias/CT-FUN-16/execucao-2026-12-08T18-48-12-530Z.json; resultados/automacao/junit-ciclo1.xml; resultados/automacao/console-jest.txt",
+      "divergencia": "Nenhuma: caso automático, executado como projetado (Jest contra o servidor).",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.717Z",
+      "passos": [
+        {
+          "descricao": "Pré-condição: servidor de staging ativo e datasets D02 e D01 criados",
+          "status": "Aprovado",
+          "observado": {
+            "servidor": {
+              "url": "http://localhost:3999/api",
+              "status": 200
+            },
+            "datasets": {
+              "D02": "a101199c-f593-43ab-b855-47dddf7ce0b4",
+              "D01": "a231e9ed-9a50-4923-96ac-de2ec0698b87"
+            }
+          }
+        },
+        {
+          "descricao": "Passo 1: com D02, extrair 20 amostras e conferir 25 valores distintos em cada",
+          "status": "Reprovado",
+          "observado": "Amostra 1 de D02: esperado 25 valores distintos (n = ⌈0,25 × 100⌉); obtido n = 100 com 100 distintos (fonte: POST /datasets/{id}/calcular (isAmostra=true))."
+        },
+        {
+          "descricao": "Passos 2 e 3: com D01, extrair 500 amostras e comparar frequências com o dataset",
+          "status": "Reprovado",
+          "observado": "D01 (N = 8): esperado n = 2 e nenhum valor acima da sua frequência no dataset; obtido n = {\"8\":500} e 0 violação(ões) de frequência."
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.718Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-02",
+          "titulo": "Amostragem aleatória simples (RF04) não implementada",
+          "severidade": "S1 – Crítica",
+          "requisitos": "RF04, RN03, RF06",
+          "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+          "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+          "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-17",
+      "titulo": "Tamanho da amostra: valores-limite de N",
+      "requisitos": "RF04; RN03",
+      "prioridade": "Média",
+      "massa_de_dados": "D18",
+      "nivel": "API + inspeção de código-fonte",
+      "resultado_esperado": "N = 1 → n = 1; N = 4 → 1; N = 5 → 2; N = 8 → 2; N = 10 → 3.",
+      "resultado_obtido": "N=1: esperado 1, tela 0, cálculo 1; N=4: esperado 1, tela 1, cálculo 4; N=5: esperado 2, tela 1, cálculo 5; N=8: esperado 2, tela 2, cálculo 8; N=10: esperado 3, tela 3, cálculo 10",
+      "status": "Reprovado",
+      "defeito": "DEF-02, DEF-03",
+      "evidencia": "evidencias/CT-FUN-17/execucao-api-2026-12-08T18-48-13-718Z.json",
+      "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.718Z",
+      "passos": [
+        {
+          "descricao": "N = 1 → n = 1",
+          "status": "Reprovado",
+          "observado": {
+            "esperado": 1,
+            "texto_na_tela": 0,
+            "n_no_calculo": 1
+          }
+        },
+        {
+          "descricao": "N = 4 → n = 1",
+          "status": "Reprovado",
+          "observado": {
+            "esperado": 1,
+            "texto_na_tela": 1,
+            "n_no_calculo": 4
+          }
+        },
+        {
+          "descricao": "N = 5 → n = 2",
+          "status": "Reprovado",
+          "observado": {
+            "esperado": 2,
+            "texto_na_tela": 1,
+            "n_no_calculo": 5
+          }
+        },
+        {
+          "descricao": "N = 8 → n = 2",
+          "status": "Reprovado",
+          "observado": {
+            "esperado": 2,
+            "texto_na_tela": 2,
+            "n_no_calculo": 8
+          }
+        },
+        {
+          "descricao": "N = 10 → n = 3",
+          "status": "Reprovado",
+          "observado": {
+            "esperado": 3,
+            "texto_na_tela": 3,
+            "n_no_calculo": 10
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.736Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-02",
+          "titulo": "Amostragem aleatória simples (RF04) não implementada",
+          "severidade": "S1 – Crítica",
+          "requisitos": "RF04, RN03, RF06",
+          "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+          "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+          "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+        },
+        {
+          "id": "DEF-03",
+          "titulo": "Tamanho da amostra exibido com arredondamento comum em vez de ⌈0,25 × N⌉",
+          "severidade": "S3 – Média",
+          "requisitos": "RF04, RN03",
+          "descricao": "A Calculadora mostra Math.round(0,25 × N): N = 1 → 0 e N = 5 → 1, quando o esperado é 1 e 2 (mínimo 1).",
+          "reproducao": "Inserir D18/N01 (valor 1), ligar \"amostra\" → texto \"amostra de 0 elementos\".",
+          "local": "frontend/src/screens/Calculadora/Calculadora.screen.jsx (tamanhoAmostraCalculado)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-18",
+      "titulo": "Aleatoriedade: extrações consecutivas diferem",
+      "requisitos": "RF04; RN03",
+      "prioridade": "Média",
+      "massa_de_dados": "D02",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Nos 10 pares as duas amostras são diferentes.",
+      "resultado_obtido": "10 de 10 pares idênticos (sempre o dataset inteiro, n = 100)",
+      "status": "Reprovado",
+      "defeito": "DEF-02",
+      "evidencia": "evidencias/CT-FUN-18/execucao-api-2026-12-08T18-48-13-745Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.745Z",
+      "passos": [
+        {
+          "descricao": "10 pares de extrações: conjuntos diferentes em todos",
+          "status": "Reprovado",
+          "observado": {
+            "pares_iguais": 10
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.789Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-02",
+          "titulo": "Amostragem aleatória simples (RF04) não implementada",
+          "severidade": "S1 – Crítica",
+          "requisitos": "RF04, RN03, RF06",
+          "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+          "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+          "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-19",
+      "titulo": "Uniformidade da seleção (teste estatístico)",
+      "requisitos": "RF04; RN03",
+      "prioridade": "Média",
+      "massa_de_dados": "D18 (N=10)",
+      "nivel": "Automático (Jest, PT-03)",
+      "resultado_esperado": "As 10 contagens entre 242 e 358.",
+      "resultado_obtido": "Contagens fora de [242, 358] (indício de viés): 1→1000, 2→1000, 3→1000, 4→1000, 5→1000, 6→1000, 7→1000, 8→1000, 9→1000, 10→1000. Tamanhos de amostra observados: {\"10\":1000} (esperado n = 3).",
+      "status": "Reprovado",
+      "defeito": "DEF-02",
+      "evidencia": "evidencias/CT-FUN-19/execucao-api-2026-12-08T18-48-13-718Z.json; evidencias/CT-FUN-19/execucao-2026-12-08T18-48-10-690Z.json; resultados/automacao/junit-ciclo1.xml; resultados/automacao/console-jest.txt",
+      "divergencia": "Nenhuma: caso automático, executado como projetado (Jest contra o servidor).",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.718Z",
+      "passos": [
+        {
+          "descricao": "Pré-condição: servidor de staging ativo e dataset D18 (N = 10) criado",
+          "status": "Aprovado",
+          "observado": {
+            "servidor": {
+              "url": "http://localhost:3999/api",
+              "status": 200
+            },
+            "dataset": "4d4265bd-a949-4efe-8c7c-65ea2818dcaf",
+            "valores": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "descricao": "Passos 1 a 3: 1.000 extrações, contagem por elemento e comparação com 300 ± 4σ",
+          "status": "Reprovado",
+          "observado": "Contagens fora de [242, 358] (indício de viés): 1→1000, 2→1000, 3→1000, 4→1000, 5→1000, 6→1000, 7→1000, 8→1000, 9→1000, 10→1000. Tamanhos de amostra observados: {\"10\":1000} (esperado n = 3)."
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.718Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-02",
+          "titulo": "Amostragem aleatória simples (RF04) não implementada",
+          "severidade": "S1 – Crítica",
+          "requisitos": "RF04, RN03, RF06",
+          "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+          "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+          "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-20",
+      "titulo": "Extração de amostra sem dataset carregado",
+      "requisitos": "RF04",
+      "prioridade": "Média",
+      "massa_de_dados": "—",
+      "nivel": "API + inspeção de código-fonte",
+      "resultado_esperado": "Ação desabilitada ou pedido de carregamento de dados; sem erro técnico; app não trava.",
+      "resultado_obtido": "Modal \"Nenhum dataset ativo\" com botão para a Home; API 404 \"Dataset não encontrado.\"",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-20/execucao-api-2026-12-08T18-48-13-791Z.json",
+      "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+      "observacoes": "O interruptor de amostra continua clicável sem dataset, mas nenhum cálculo é disparado. Confirmar visualmente no dispositivo.",
+      "inicio": "2026-12-08T18:48:13.791Z",
+      "passos": [
+        {
+          "descricao": "Sem dataset, a Calculadora exibe \"Nenhum dataset ativo\" e pede o carregamento",
+          "status": "Aprovado",
+          "observado": "Calculadora.screen.jsx"
+        },
+        {
+          "descricao": "Servidor responde sem erro técnico para dataset inexistente",
+          "status": "Aprovado",
+          "observado": {
+            "status": 404,
+            "corpo": {
+              "error": true,
+              "message": "Dataset não encontrado."
+            }
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.793Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-21",
+      "titulo": "Acesso à Calculadora a partir do menu central",
+      "requisitos": "RF05",
+      "prioridade": "Média",
+      "massa_de_dados": "—",
+      "nivel": "Inspeção de código-fonte",
+      "resultado_esperado": "Opção claramente identificada abre a Calculadora; voltar retorna ao menu sem erros.",
+      "resultado_obtido": "Aba \"Análise\" e botão \"Estatística Descritiva\" (seção \"Cálculos\") abrem a Calculadora; voltar leva à Home",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-21/execucao-api-2026-12-08T18-48-13-801Z.json",
+      "divergencia": "Caso de interface verificado por inspeção do código, sem dispositivo.",
+      "observacoes": "Nenhum rótulo diz \"Calculadora Estatística\"; avaliar no dispositivo se a opção está \"claramente identificada\".",
+      "inicio": "2026-12-08T18:48:13.801Z",
+      "passos": [
+        {
+          "descricao": "Menu tem opção que abre a Calculadora",
+          "status": "Aprovado",
+          "observado": "Aba \"Análise\" e botão \"Estatística Descritiva\" na Home"
+        },
+        {
+          "descricao": "Comando de voltar retorna ao menu",
+          "status": "Aprovado",
+          "observado": "Botão voltar → HomeTab"
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.802Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-22",
+      "titulo": "Cálculos populacionais com N par (D01)",
+      "requisitos": "RF06",
+      "prioridade": "Alta",
+      "massa_de_dados": "D01",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Média 5,0000; mediana 4,5000; moda 4; σ² 4,0000; σ 2,0000.",
+      "resultado_obtido": "pop: media 5.0000, mediana 4.5000, moda 4.0000, variancia 4.0000, desvioPadrao 2.0000",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-22/execucao-api-2026-12-08T18-48-13-802Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.802Z",
+      "passos": [
+        {
+          "descricao": "Cálculos populacionais de D01",
+          "status": "Aprovado",
+          "observado": {
+            "media": "5.0000",
+            "mediana": "4.5000",
+            "moda": "4.0000",
+            "variancia": "4.0000",
+            "desvioPadrao": "2.0000"
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.806Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-23",
+      "titulo": "Cálculos populacionais com N ímpar (D11)",
+      "requisitos": "RF06",
+      "prioridade": "Alta",
+      "massa_de_dados": "D11",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Média 5,0000; mediana 5,0000; sem moda; σ² 8,0000; σ 2,8284.",
+      "resultado_obtido": "pop: media 5.0000, mediana 5.0000, moda Amodal, variancia 8.0000, desvioPadrao 2.8284",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-23/execucao-api-2026-12-08T18-48-13-808Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "O app exibe \"Amodal\"; considerado equivalente a \"sem moda\" (AT-03).",
+      "inicio": "2026-12-08T18:48:13.808Z",
+      "passos": [
+        {
+          "descricao": "Cálculos populacionais de D11",
+          "status": "Aprovado",
+          "observado": {
+            "media": "5.0000",
+            "mediana": "5.0000",
+            "moda": "Amodal",
+            "variancia": "8.0000",
+            "desvioPadrao": "2.8284"
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.812Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-24",
+      "titulo": "Cálculos amostrais sobre a amostra extraída",
+      "requisitos": "RF04; RF06",
+      "prioridade": "Alta",
+      "massa_de_dados": "D02",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Medidas amostrais (divisor n − 1) iguais às da planilha sobre a amostra exibida, diferença ≤ 0,00005; n = 25.",
+      "resultado_obtido": "n = 100; média 50.5000; s² 841.6667; s 29.0115",
+      "status": "Reprovado",
+      "defeito": "DEF-02",
+      "evidencia": "evidencias/CT-FUN-24/execucao-api-2026-12-08T18-48-13-793Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "Sobre o dataset inteiro o divisor n − 1 está correto (confere com 841,6667 e 29,0115).",
+      "inicio": "2026-12-08T18:48:13.793Z",
+      "passos": [
+        {
+          "descricao": "Extrair a amostra e obter os 25 valores exibidos",
+          "status": "Reprovado",
+          "observado": "Nenhuma amostra é exibida pelo app (RF04 não implementado)."
+        },
+        {
+          "descricao": "Medidas amostrais com n = 25",
+          "status": "Reprovado",
+          "observado": {
+            "n": 100,
+            "exibido": {
+              "media": "50.5000",
+              "mediana": "50.5000",
+              "moda": "Amodal",
+              "variancia": "841.6667",
+              "desvioPadrao": "29.0115"
+            }
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.800Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-02",
+          "titulo": "Amostragem aleatória simples (RF04) não implementada",
+          "severidade": "S1 – Crítica",
+          "requisitos": "RF04, RN03, RF06",
+          "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+          "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+          "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-25",
+      "titulo": "Moda em conjuntos multimodais e amodais",
+      "requisitos": "RF06",
+      "prioridade": "Média",
+      "massa_de_dados": "D13; D14",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "(AT-03) D13: modas 2 e 3, média e mediana 2,5000. D14: sem moda, média e mediana 3,0000.",
+      "resultado_obtido": "D13: moda 2.0000, 3.0000, média 2.5000, mediana 2.5000 | D14: moda Amodal, média 3.0000, mediana 3.0000",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-25/execucao-api-2026-12-08T18-48-13-813Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.813Z",
+      "passos": [
+        {
+          "descricao": "D13: moda, média e mediana",
+          "status": "Aprovado",
+          "observado": {
+            "media": "2.5000",
+            "mediana": "2.5000",
+            "moda": "2.0000, 3.0000",
+            "variancia": "0.9167",
+            "desvioPadrao": "0.9574"
+          }
+        },
+        {
+          "descricao": "D14: moda, média e mediana",
+          "status": "Aprovado",
+          "observado": {
+            "media": "3.0000",
+            "mediana": "3.0000",
+            "moda": "Amodal",
+            "variancia": "2.0000",
+            "desvioPadrao": "1.4142"
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.821Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-26",
+      "titulo": "Dataset com todos os valores iguais",
+      "requisitos": "RF06",
+      "prioridade": "Média",
+      "massa_de_dados": "D15",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Média, mediana e moda 5; variância e desvio padrão 0,0000 (populacionais e amostrais); sem erro.",
+      "resultado_obtido": "pop: media 5.0000, mediana 5.0000, moda 5.0000, variancia 0.0000, desvioPadrao 0.0000 | amo: variancia 0.0000, desvioPadrao 0.0000",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-26/execucao-api-2026-12-08T18-48-13-824Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.824Z",
+      "passos": [
+        {
+          "descricao": "Cálculos populacionais de D15",
+          "status": "Aprovado",
+          "observado": {
+            "media": "5.0000",
+            "mediana": "5.0000",
+            "moda": "5.0000",
+            "variancia": "0.0000",
+            "desvioPadrao": "0.0000"
+          }
+        },
+        {
+          "descricao": "Cálculos amostrais de D15",
+          "status": "Aprovado",
+          "observado": {
+            "exibido": {
+              "media": "5.0000",
+              "mediana": "5.0000",
+              "moda": "5.0000",
+              "variancia": "0.0000",
+              "desvioPadrao": "0.0000"
+            },
+            "bruto": {
+              "media": 5,
+              "mediana": 5,
+              "moda": [
+                5
+              ],
+              "variancia": 0,
+              "desvioPadrao": 0
+            }
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.830Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-27",
+      "titulo": "Cálculos com um único valor (N = 1)",
+      "requisitos": "RF06",
+      "prioridade": "Alta",
+      "massa_de_dados": "D17",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "(AT-06) Populacional: média, mediana e moda 42, σ² e σ 0,0000. Amostral: s² e s \"indisponível\"; sem NaN/Infinity.",
+      "resultado_obtido": "pop: media 42.0000, mediana 42.0000, moda Amodal, variancia 0.0000, desvioPadrao 0.0000 | amo: variancia 0.0000, desvioPadrao 0.0000",
+      "status": "Reprovado",
+      "defeito": "DEF-05",
+      "evidencia": "evidencias/CT-FUN-27/execucao-api-2026-12-08T18-48-13-832Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "Divergências: Populacional moda: esperado 42.0000, exibido Amodal; Amostral variancia: esperado indisponivel (hipotese AT-06), exibido 0.0000; Amostral desvioPadrao: esperado indisponivel (hipotese AT-06), exibido 0.0000. Esperado segundo a hipótese AT-06 (variância amostral com N = 1 \"indisponível\"). Com um único valor a moda é 42 (há uma moda, não \"sem moda\").",
+      "inicio": "2026-12-08T18:48:13.832Z",
+      "passos": [
+        {
+          "descricao": "Cálculos populacionais de D17",
+          "status": "Reprovado",
+          "observado": {
+            "media": "42.0000",
+            "mediana": "42.0000",
+            "moda": "Amodal",
+            "variancia": "0.0000",
+            "desvioPadrao": "0.0000"
+          }
+        },
+        {
+          "descricao": "Cálculos amostrais de D17",
+          "status": "Reprovado",
+          "observado": {
+            "exibido": {
+              "media": "42.0000",
+              "mediana": "42.0000",
+              "moda": "Amodal",
+              "variancia": "0.0000",
+              "desvioPadrao": "0.0000"
+            },
+            "bruto": {
+              "media": 42,
+              "mediana": 42,
+              "moda": "Amodal",
+              "variancia": 0,
+              "desvioPadrao": 0
+            }
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.837Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-05",
+          "titulo": "Medidas incorretas com um único valor (N = 1)",
+          "severidade": "S1 – Crítica",
+          "requisitos": "RF06",
+          "descricao": "Com D17 = 42 a moda aparece como \"Amodal\" (esperado 42), e a variância e o desvio padrão amostrais aparecem como 0,0000 em vez de \"indisponível\" (hipótese AT-06). Resultado estatístico incorreto sem aviso.",
+          "reproducao": "Inserir 42, calcular populacional e amostral.",
+          "local": "backend/src/patterns/strategy/dados-*/…nao-agrupado.js (moda só quando maxFreq > 1; variância = 0 quando n = 1)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-28",
+      "titulo": "Estabilidade numérica com valores grandes (D16)",
+      "requisitos": "RF06; RNF04",
+      "prioridade": "Alta",
+      "massa_de_dados": "D16",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Média 1.000.000.010,0000; σ² 22,5000; σ 4,7434; s² 30,0000; s 5,4772.",
+      "resultado_obtido": "pop: media 1000000010.0000, variancia 22.5000, desvioPadrao 4.7434 | amo: variancia 30.0000, desvioPadrao 5.4772",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-28/execucao-api-2026-12-08T18-48-13-839Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.839Z",
+      "passos": [
+        {
+          "descricao": "Cálculos populacionais de D16",
+          "status": "Aprovado",
+          "observado": {
+            "media": "1000000010.0000",
+            "mediana": "1000000010.0000",
+            "moda": "Amodal",
+            "variancia": "22.5000",
+            "desvioPadrao": "4.7434"
+          }
+        },
+        {
+          "descricao": "Cálculos amostrais de D16",
+          "status": "Aprovado",
+          "observado": {
+            "exibido": {
+              "media": "1000000010.0000",
+              "mediana": "1000000010.0000",
+              "moda": "Amodal",
+              "variancia": "30.0000",
+              "desvioPadrao": "5.4772"
+            },
+            "bruto": {
+              "media": 1000000010,
+              "mediana": 1000000010,
+              "moda": "Amodal",
+              "variancia": 30,
+              "desvioPadrao": 5.4772
+            }
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.843Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-29",
+      "titulo": "Cálculos com valores negativos e decimais (D12)",
+      "requisitos": "RF06",
+      "prioridade": "Média",
+      "massa_de_dados": "D12",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Média 3,3000; mediana 2,2500; sem moda; σ² 24,5850; σ 4,9583; s 5,5436.",
+      "resultado_obtido": "pop: media 3.3000, mediana 2.2500, moda Amodal, variancia 24.5850, desvioPadrao 4.9583 | amo: desvioPadrao 5.5436",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-29/execucao-api-2026-12-08T18-48-13-845Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.845Z",
+      "passos": [
+        {
+          "descricao": "Cálculos populacionais de D12",
+          "status": "Aprovado",
+          "observado": {
+            "media": "3.3000",
+            "mediana": "2.2500",
+            "moda": "Amodal",
+            "variancia": "24.5850",
+            "desvioPadrao": "4.9583"
+          }
+        },
+        {
+          "descricao": "Cálculos amostrais de D12",
+          "status": "Aprovado",
+          "observado": {
+            "exibido": {
+              "media": "3.3000",
+              "mediana": "2.2500",
+              "moda": "Amodal",
+              "variancia": "30.7312",
+              "desvioPadrao": "5.5436"
+            },
+            "bruto": {
+              "media": 3.3,
+              "mediana": 2.25,
+              "moda": "Amodal",
+              "variancia": 30.7312,
+              "desvioPadrao": 5.5436
+            }
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.850Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-30",
+      "titulo": "Precisão de 4 casas e arredondamento (para cima e para baixo)",
+      "requisitos": "RF06; RNF04",
+      "prioridade": "Alta",
+      "massa_de_dados": "D11; D01",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "D11: s 3,1623 e σ 2,8284; D01: s² 4,5714; todos com ao menos 4 casas.",
+      "resultado_obtido": "D11 s = 3.1623, σ = 2.8284; D01 s² = 4.5714",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-30/execucao-api-2026-12-08T18-48-13-852Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.852Z",
+      "passos": [
+        {
+          "descricao": "D11: desvio padrão amostral 3,1623 (arredonda para cima)",
+          "status": "Aprovado",
+          "observado": "3.1623"
+        },
+        {
+          "descricao": "D11: desvio padrão populacional 2,8284 (mantém)",
+          "status": "Aprovado",
+          "observado": "2.8284"
+        },
+        {
+          "descricao": "D01: variância amostral 4,5714",
+          "status": "Aprovado",
+          "observado": "4.5714"
+        },
+        {
+          "descricao": "Todos com ao menos 4 casas",
+          "status": "Aprovado",
+          "observado": "formatDecimal → toFixed(4)"
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.861Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-31",
+      "titulo": "Arredondamento em caso de empate (NBR 5891)",
+      "requisitos": "RF06; RNF04",
+      "prioridade": "Média",
+      "massa_de_dados": "D12",
+      "nivel": "API (mesmo código e requisições do app)",
+      "resultado_esperado": "Variância amostral de D12 exibida como 30,7312 (NBR 5891).",
+      "resultado_obtido": "s² exibida 30.7312 (valor devolvido pela API 30.7312)",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-31/execucao-api-2026-12-08T18-48-13-865Z.json",
+      "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+      "observacoes": "O código usa toFixed(4) (sem regra de empate da NBR 5891). O resultado depende da representação binária do número; verificar com outros empates no Ciclo 4.",
+      "inicio": "2026-12-08T18:48:13.865Z",
+      "passos": [
+        {
+          "descricao": "Variância amostral de D12 exibida como 30,7312 (NBR 5891, empate → par)",
+          "status": "Aprovado",
+          "observado": {
+            "exibido": "30.7312",
+            "bruto": 30.7312
+          }
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.868Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-32",
+      "titulo": "Fórmula exibida para cada resultado",
+      "requisitos": "RF07",
+      "prioridade": "Alta",
+      "massa_de_dados": "D01",
+      "nivel": "Inspeção de código-fonte",
+      "resultado_esperado": "Média, mediana, moda, variância e desvio padrão com fórmula acessível e legível.",
+      "resultado_obtido": "Fórmulas presentes: média, variância; ausentes: mediana, moda, desvio padrão",
+      "status": "Reprovado",
+      "defeito": "DEF-06",
+      "evidencia": "evidencias/CT-FUN-32/execucao-api-2026-12-08T18-48-13-870Z.json",
+      "divergencia": "Caso de interface verificado por inspeção do código, sem dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.870Z",
+      "passos": [
+        {
+          "descricao": "Fórmula exibida para média",
+          "status": "Aprovado",
+          "observado": "presente"
+        },
+        {
+          "descricao": "Fórmula exibida para mediana",
+          "status": "Reprovado",
+          "observado": "ausente"
+        },
+        {
+          "descricao": "Fórmula exibida para moda",
+          "status": "Reprovado",
+          "observado": "ausente"
+        },
+        {
+          "descricao": "Fórmula exibida para variância",
+          "status": "Aprovado",
+          "observado": "presente"
+        },
+        {
+          "descricao": "Fórmula exibida para desvio padrão",
+          "status": "Reprovado",
+          "observado": "ausente"
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.870Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-06",
+          "titulo": "Mediana, moda e desvio padrão exibidos sem fórmula",
+          "severidade": "S3 – Média",
+          "requisitos": "RF07",
+          "descricao": "As telas de resultado mostram fórmulas só para média e variância; mediana, moda e desvio padrão aparecem sem fórmula.",
+          "reproducao": "Carregar D01 → Calculadora → Não agrupados → Dados populacionais.",
+          "local": "frontend/src/screens/Calculos/ResultadoPopulacional.screen.jsx e ResultadoAmostral.screen.jsx"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-33",
+      "titulo": "Coerência entre a fórmula exibida e o cálculo aplicado",
+      "requisitos": "RF07; RF06",
+      "prioridade": "Alta",
+      "massa_de_dados": "D11",
+      "nivel": "API + inspeção de código-fonte",
+      "resultado_esperado": "Fórmula populacional com divisor N → 8,0000; amostral com n − 1 → 10,0000; iguais aos exibidos.",
+      "resultado_obtido": "σ² = 8.0000 (divisor N); s² = 10.0000 (divisor n − 1)",
+      "status": "Aprovado",
+      "defeito": "",
+      "evidencia": "evidencias/CT-FUN-33/execucao-api-2026-12-08T18-48-13-870Z.json",
+      "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.870Z",
+      "passos": [
+        {
+          "descricao": "Fórmula populacional σ² = ∑(xᵢ − μ)²/N → 40/5 = 8,0000 = exibido",
+          "status": "Aprovado",
+          "observado": "8.0000"
+        },
+        {
+          "descricao": "Fórmula amostral s² = ∑(xᵢ − X̄)²/(n − 1) → 40/4 = 10,0000 = exibido",
+          "status": "Aprovado",
+          "observado": "10.0000"
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.876Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": []
+    },
+    {
+      "caso": "CT-FUN-34",
+      "titulo": "Fluxo principal em Android 11 (versão mínima)",
+      "requisitos": "RNF06; RF02; RF06",
+      "prioridade": "Alta",
+      "massa_de_dados": "D02",
+      "nivel": "Não executável sem dispositivo",
+      "resultado_esperado": "Instalação e execução sem falhas em Android 11; média 50,5000 e σ² 833,2500.",
+      "resultado_obtido": "Não executado: requer o dispositivo DV-01 (Android 11) para instalar e executar o app.",
+      "status": "Bloqueado",
+      "defeito": "DEF-01",
+      "evidencia": "evidencias/CT-FUN-34/execucao-api-2026-12-08T18-48-13-878Z.json",
+      "divergencia": "Exige instalar o app em dispositivo físico (DV-01, DV-02, DV-04, DV-05), indisponível nesta execução.",
+      "observacoes": "Mesmo com o dispositivo, o passo 3 seria bloqueado: o servidor recusa o D02 (HTTP 422, DEF-01).",
+      "inicio": "2026-12-08T18:48:13.878Z",
+      "passos": [
+        {
+          "descricao": "Parte servidor do passo 3: importar D02",
+          "status": "Reprovado",
+          "observado": "422 Valor inválido encontrado: 'valores'."
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.880Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-01",
+          "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RF03, RN01",
+          "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+          "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+          "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-35",
+      "titulo": "Fluxo principal em iOS 15 (versão mínima)",
+      "requisitos": "RNF06; RF02; RF06",
+      "prioridade": "Alta",
+      "massa_de_dados": "D02",
+      "nivel": "Não executável sem dispositivo",
+      "resultado_esperado": "Instalação e execução sem falhas em iOS 15; resultados iguais aos do CT-FUN-34.",
+      "resultado_obtido": "Não executado: requer o dispositivo DV-04 (iOS 15) para instalar e executar o app.",
+      "status": "Bloqueado",
+      "defeito": "DEF-01",
+      "evidencia": "evidencias/CT-FUN-35/execucao-api-2026-12-08T18-48-13-880Z.json",
+      "divergencia": "Exige instalar o app em dispositivo físico (DV-01, DV-02, DV-04, DV-05), indisponível nesta execução.",
+      "observacoes": "Mesmo com o dispositivo, o passo 3 seria bloqueado: o servidor recusa o D02 (HTTP 422, DEF-01). Além disso, o app exige iOS 15.1 (DEF-07), então não instala em iOS 15.0.",
+      "inicio": "2026-12-08T18:48:13.880Z",
+      "passos": [
+        {
+          "descricao": "Parte servidor do passo 3: importar D02",
+          "status": "Reprovado",
+          "observado": "422 Valor inválido encontrado: 'valores'."
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.883Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-01",
+          "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RF03, RN01",
+          "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+          "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+          "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-36",
+      "titulo": "Fluxo principal nas versões mais recentes de Android e iOS",
+      "requisitos": "RNF06; RF02; RF06",
+      "prioridade": "Média",
+      "massa_de_dados": "D02",
+      "nivel": "Não executável sem dispositivo",
+      "resultado_esperado": "Resultados iguais aos do CT-FUN-34; seletor de arquivos e permissões sem falhas.",
+      "resultado_obtido": "Não executado: requer o dispositivo DV-02 e DV-05 (versões recentes) para instalar e executar o app.",
+      "status": "Bloqueado",
+      "defeito": "DEF-01",
+      "evidencia": "evidencias/CT-FUN-36/execucao-api-2026-12-08T18-48-13-883Z.json",
+      "divergencia": "Exige instalar o app em dispositivo físico (DV-01, DV-02, DV-04, DV-05), indisponível nesta execução.",
+      "observacoes": "Mesmo com o dispositivo, o passo 3 seria bloqueado: o servidor recusa o D02 (HTTP 422, DEF-01).",
+      "inicio": "2026-12-08T18:48:13.883Z",
+      "passos": [
+        {
+          "descricao": "Parte servidor do passo 3: importar D02",
+          "status": "Reprovado",
+          "observado": "422 Valor inválido encontrado: 'valores'."
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.885Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-01",
+          "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+          "severidade": "S2 – Alta",
+          "requisitos": "RF02, RF03, RN01",
+          "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+          "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+          "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+        }
+      ]
+    },
+    {
+      "caso": "CT-FUN-37",
+      "titulo": "Inspeção dos requisitos mínimos de sistema operacional",
+      "requisitos": "RNF06",
+      "prioridade": "Média",
+      "massa_de_dados": "build.gradle; Podfile",
+      "nivel": "Inspeção de código-fonte",
+      "resultado_esperado": "minSdkVersion 30; deployment target iOS 15.0; instalação em Android 10 bloqueada.",
+      "resultado_obtido": "minSdk 24; iOS 15.1; projeto Expo gerenciado (sem pastas android/ios: true); valores não sobrescritos no app.json: true",
+      "status": "Reprovado",
+      "defeito": "DEF-07",
+      "evidencia": "evidencias/CT-FUN-37/execucao-api-2026-12-08T18-48-13-885Z.json",
+      "divergencia": "Caso de interface verificado por inspeção do código, sem dispositivo.",
+      "observacoes": "",
+      "inicio": "2026-12-08T18:48:13.885Z",
+      "passos": [
+        {
+          "descricao": "minSdkVersion = 30 (Android 11)",
+          "status": "Reprovado",
+          "observado": "minSdk efetivo 24 (Android 7.0), padrão do Expo SDK 54.0.35; app.json não define expo-build-properties"
+        },
+        {
+          "descricao": "Deployment target iOS = 15.0",
+          "status": "Reprovado",
+          "observado": "deployment target efetivo 15.1, padrão do React Native"
+        },
+        {
+          "descricao": "Instalação em Android 10 bloqueada",
+          "status": "Reprovado",
+          "observado": "Não executado (sem dispositivo). Com minSdk 24 a instalação em Android 10 (API 29) seria permitida."
+        }
+      ],
+      "fim": "2026-12-08T18:48:13.885Z",
+      "ambiente": {
+        "api": "http://localhost:3999/api",
+        "commit_repositorio": "8289705",
+        "node": "v24.19.0",
+        "plataforma": "linux x64"
+      },
+      "defeito_detalhe": [
+        {
+          "id": "DEF-07",
+          "titulo": "Versões mínimas de SO diferentes do RNF06",
+          "severidade": "S2 – Alta",
+          "requisitos": "RNF06",
+          "descricao": "O projeto Expo não declara mínimos; valem os padrões do Expo SDK 54 / React Native 0.81: minSdk 24 (Android 7) e iOS 15.1. Android 7–10 são aceitos e iPhones com iOS 15.0 não instalam o app.",
+          "reproducao": "Ver frontend/app.json (sem expo-build-properties) e node_modules/react-native (minSdk 24; min_ios_version_supported 15.1).",
+          "local": "frontend/app.json"
+        }
+      ]
+    }
+  ]
+}

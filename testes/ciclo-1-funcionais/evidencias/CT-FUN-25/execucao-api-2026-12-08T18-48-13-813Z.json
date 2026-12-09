@@ -1,0 +1,48 @@
+{
+  "caso": "CT-FUN-25",
+  "titulo": "Moda em conjuntos multimodais e amodais",
+  "requisitos": "RF06",
+  "prioridade": "Média",
+  "massa_de_dados": "D13; D14",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "(AT-03) D13: modas 2 e 3, média e mediana 2,5000. D14: sem moda, média e mediana 3,0000.",
+  "resultado_obtido": "D13: moda 2.0000, 3.0000, média 2.5000, mediana 2.5000 | D14: moda Amodal, média 3.0000, mediana 3.0000",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-25/execucao-api-2026-12-08T18-48-13-813Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.813Z",
+  "passos": [
+    {
+      "descricao": "D13: moda, média e mediana",
+      "status": "Aprovado",
+      "observado": {
+        "media": "2.5000",
+        "mediana": "2.5000",
+        "moda": "2.0000, 3.0000",
+        "variancia": "0.9167",
+        "desvioPadrao": "0.9574"
+      }
+    },
+    {
+      "descricao": "D14: moda, média e mediana",
+      "status": "Aprovado",
+      "observado": {
+        "media": "3.0000",
+        "mediana": "3.0000",
+        "moda": "Amodal",
+        "variancia": "2.0000",
+        "desvioPadrao": "1.4142"
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.821Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

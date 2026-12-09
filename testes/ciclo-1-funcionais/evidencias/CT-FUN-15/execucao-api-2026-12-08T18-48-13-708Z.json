@@ -1,0 +1,49 @@
+{
+  "caso": "CT-FUN-15",
+  "titulo": "Amostra com 25% do dataset",
+  "requisitos": "RF04; RN03",
+  "prioridade": "Alta",
+  "massa_de_dados": "D02",
+  "nivel": "API + inspeção de código-fonte",
+  "resultado_esperado": "Amostra com exatamente 25 valores, todos entre 1 e 100.",
+  "resultado_obtido": "A tela diz \"amostra de 25 elementos\", mas os cálculos usam n = 100 (o dataset inteiro); D02 carregado por inserção manual (o upload de D02 falha: 422)",
+  "status": "Reprovado",
+  "defeito": "DEF-02",
+  "evidencia": "evidencias/CT-FUN-15/execucao-api-2026-12-08T18-48-13-708Z.json",
+  "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.708Z",
+  "passos": [
+    {
+      "descricao": "Acionar a extração: existe ação que extrai e exibe a amostra",
+      "status": "Reprovado",
+      "observado": "Não há rota de amostragem no backend nem tela que exiba os valores sorteados; o interruptor \"amostra\" só troca o divisor para n − 1."
+    },
+    {
+      "descricao": "Amostra com exatamente 25 valores",
+      "status": "Reprovado",
+      "observado": {
+        "n_usado_no_calculo": 100,
+        "texto_na_tela": "amostra de 25 elementos"
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.716Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": [
+    {
+      "id": "DEF-02",
+      "titulo": "Amostragem aleatória simples (RF04) não implementada",
+      "severidade": "S1 – Crítica",
+      "requisitos": "RF04, RN03, RF06",
+      "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+      "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+      "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+    }
+  ]
+}

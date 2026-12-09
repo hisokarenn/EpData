@@ -1,0 +1,115 @@
+{
+  "caso": "CT-FUN-19",
+  "titulo": "Uniformidade da seleção (teste estatístico)",
+  "requisitos": [
+    "RF04",
+    "RN03"
+  ],
+  "inicio": "2026-12-09T00:05:23.998Z",
+  "fim": "2026-12-09T00:05:25.901Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "rota_amostra": "(nenhuma: usa /calcular com isAmostra=true)",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "passos": [
+    {
+      "descricao": "Pré-condição: servidor de staging ativo e dataset D18 (N = 10) criado",
+      "status": "Aprovado",
+      "observado": {
+        "servidor": {
+          "url": "http://localhost:3999/api",
+          "status": 200
+        },
+        "dataset": "3041379c-11cb-405b-ac43-14113691f25f",
+        "valores": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "erro": null
+    },
+    {
+      "descricao": "Passos 1 a 3: 1.000 extrações, contagem por elemento e comparação com 300 ± 4σ",
+      "status": "Reprovado",
+      "observado": {
+        "extracoes": 1000,
+        "esperado_por_elemento": 300,
+        "sigma": 14.49,
+        "intervalo": [
+          242,
+          358
+        ],
+        "distribuicao_de_n": {
+          "10": 1000
+        },
+        "contagens": {
+          "1": 1000,
+          "2": 1000,
+          "3": 1000,
+          "4": 1000,
+          "5": 1000,
+          "6": 1000,
+          "7": 1000,
+          "8": 1000,
+          "9": 1000,
+          "10": 1000
+        },
+        "elementos_fora_do_intervalo": [
+          {
+            "elemento": 1,
+            "contagem": 1000
+          },
+          {
+            "elemento": 2,
+            "contagem": 1000
+          },
+          {
+            "elemento": 3,
+            "contagem": 1000
+          },
+          {
+            "elemento": 4,
+            "contagem": 1000
+          },
+          {
+            "elemento": 5,
+            "contagem": 1000
+          },
+          {
+            "elemento": 6,
+            "contagem": 1000
+          },
+          {
+            "elemento": 7,
+            "contagem": 1000
+          },
+          {
+            "elemento": 8,
+            "contagem": 1000
+          },
+          {
+            "elemento": 9,
+            "contagem": 1000
+          },
+          {
+            "elemento": 10,
+            "contagem": 1000
+          }
+        ]
+      },
+      "erro": "Contagens fora de [242, 358] (indício de viés): 1→1000, 2→1000, 3→1000, 4→1000, 5→1000, 6→1000, 7→1000, 8→1000, 9→1000, 10→1000. Tamanhos de amostra observados: {\"10\":1000} (esperado n = 3)."
+    }
+  ],
+  "status": "Reprovado"
+}

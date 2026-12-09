@@ -1,0 +1,17 @@
+{
+  "name": "epdata-testes-ciclo1-automacao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Casos automatizados do Ciclo 1 (CT-FUN-16 e CT-FUN-19) – EPD-PRJ-001",
+  "type": "commonjs",
+  "scripts": {
+    "massa": "python3 gerar_massa_de_dados.py",
+    "test": "jest",
+    "test:ct-fun-16": "jest CT-FUN-16",
+    "test:ct-fun-19": "jest CT-FUN-19"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0"
+  }
+}

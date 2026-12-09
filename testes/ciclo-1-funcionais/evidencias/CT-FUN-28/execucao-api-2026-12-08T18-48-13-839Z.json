@@ -1,0 +1,57 @@
+{
+  "caso": "CT-FUN-28",
+  "titulo": "Estabilidade numérica com valores grandes (D16)",
+  "requisitos": "RF06; RNF04",
+  "prioridade": "Alta",
+  "massa_de_dados": "D16",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "Média 1.000.000.010,0000; σ² 22,5000; σ 4,7434; s² 30,0000; s 5,4772.",
+  "resultado_obtido": "pop: media 1000000010.0000, variancia 22.5000, desvioPadrao 4.7434 | amo: variancia 30.0000, desvioPadrao 5.4772",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-28/execucao-api-2026-12-08T18-48-13-839Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.839Z",
+  "passos": [
+    {
+      "descricao": "Cálculos populacionais de D16",
+      "status": "Aprovado",
+      "observado": {
+        "media": "1000000010.0000",
+        "mediana": "1000000010.0000",
+        "moda": "Amodal",
+        "variancia": "22.5000",
+        "desvioPadrao": "4.7434"
+      }
+    },
+    {
+      "descricao": "Cálculos amostrais de D16",
+      "status": "Aprovado",
+      "observado": {
+        "exibido": {
+          "media": "1000000010.0000",
+          "mediana": "1000000010.0000",
+          "moda": "Amodal",
+          "variancia": "30.0000",
+          "desvioPadrao": "5.4772"
+        },
+        "bruto": {
+          "media": 1000000010,
+          "mediana": 1000000010,
+          "moda": "Amodal",
+          "variancia": 30,
+          "desvioPadrao": 5.4772
+        }
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.843Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

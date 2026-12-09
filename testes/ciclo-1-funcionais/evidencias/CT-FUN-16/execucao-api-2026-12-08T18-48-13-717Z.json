@@ -1,0 +1,60 @@
+{
+  "caso": "CT-FUN-16",
+  "titulo": "Amostra sem reposição (nenhum registro repetido)",
+  "requisitos": "RF04; RN03",
+  "prioridade": "Alta",
+  "massa_de_dados": "D02; D01",
+  "nivel": "Automático (Jest, PT-03)",
+  "resultado_esperado": "Nenhuma amostra de D02 com valor repetido; em D01 nenhum valor acima da sua frequência no dataset.",
+  "resultado_obtido": "Amostra 1 de D02: esperado 25 valores distintos (n = ⌈0,25 × 100⌉); obtido n = 100 com 100 distintos (fonte: POST /datasets/{id}/calcular (isAmostra=true)). | D01 (N = 8): esperado n = 2 e nenhum valor acima da sua frequência no dataset; obtido n = {\"8\":500} e 0 violação(ões) de frequência.",
+  "status": "Reprovado",
+  "defeito": "DEF-02",
+  "evidencia": "evidencias/CT-FUN-16/execucao-api-2026-12-08T18-48-13-717Z.json; evidencias/CT-FUN-16/execucao-2026-12-08T18-48-12-530Z.json; resultados/automacao/junit-ciclo1.xml; resultados/automacao/console-jest.txt",
+  "divergencia": "Nenhuma: caso automático, executado como projetado (Jest contra o servidor).",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.717Z",
+  "passos": [
+    {
+      "descricao": "Pré-condição: servidor de staging ativo e datasets D02 e D01 criados",
+      "status": "Aprovado",
+      "observado": {
+        "servidor": {
+          "url": "http://localhost:3999/api",
+          "status": 200
+        },
+        "datasets": {
+          "D02": "a101199c-f593-43ab-b855-47dddf7ce0b4",
+          "D01": "a231e9ed-9a50-4923-96ac-de2ec0698b87"
+        }
+      }
+    },
+    {
+      "descricao": "Passo 1: com D02, extrair 20 amostras e conferir 25 valores distintos em cada",
+      "status": "Reprovado",
+      "observado": "Amostra 1 de D02: esperado 25 valores distintos (n = ⌈0,25 × 100⌉); obtido n = 100 com 100 distintos (fonte: POST /datasets/{id}/calcular (isAmostra=true))."
+    },
+    {
+      "descricao": "Passos 2 e 3: com D01, extrair 500 amostras e comparar frequências com o dataset",
+      "status": "Reprovado",
+      "observado": "D01 (N = 8): esperado n = 2 e nenhum valor acima da sua frequência no dataset; obtido n = {\"8\":500} e 0 violação(ões) de frequência."
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.718Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": [
+    {
+      "id": "DEF-02",
+      "titulo": "Amostragem aleatória simples (RF04) não implementada",
+      "severidade": "S1 – Crítica",
+      "requisitos": "RF04, RN03, RF06",
+      "descricao": "Não existe extração de amostra. O interruptor \"amostra\" só troca o divisor da variância para n − 1 e calcula sobre o dataset inteiro, enquanto a tela informa \"Calculando sobre uma amostra de 25 elementos\". É um resultado estatístico incorreto sem aviso (critério S1).",
+      "reproducao": "Carregar D02 (N = 100), ligar \"amostra\" e calcular → n = 100 em todas as extrações, sempre com os mesmos valores.",
+      "local": "backend/src/controllers/dataset.controller.js (calculateStatistics) e backend/src/routes/dataset.routes.js (sem rota de amostragem)"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "caso": "CT-FUN-13",
+  "titulo": "Arquivo com coluna de identificação em texto e colunas numéricas",
+  "requisitos": "RF02; RN01; RN02",
+  "prioridade": "Média",
+  "massa_de_dados": "D09",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "(AT-04) Coluna de texto ignorada; arquivo aceito; usuário escolhe \"idade\" ou \"nota\".",
+  "resultado_obtido": "HTTP 422: Base de dados não tratada detectada. Valor inválido encontrado: 'id'. O sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos.",
+  "status": "Reprovado",
+  "defeito": "DEF-01, DEF-08",
+  "evidencia": "evidencias/CT-FUN-13/execucao-api-2026-12-08T18-48-13-695Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.695Z",
+  "passos": [
+    {
+      "descricao": "Importar D09: arquivo aceito (coluna id ignorada)",
+      "status": "Reprovado",
+      "observado": {
+        "arquivo": "D09.csv",
+        "http": 422,
+        "mensagem": "Base de dados não tratada detectada.\nValor inválido encontrado: 'id'.\nO sistema aceita apenas datasets previamente tratados contendo exclusivamente valores numéricos."
+      }
+    },
+    {
+      "descricao": "Sistema oferece escolha entre \"idade\" e \"nota\"",
+      "status": "Reprovado",
+      "observado": "O backend grava todos os valores numa coluna única (headers = [col_0]); não há escolha de coluna."
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.697Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": [
+    {
+      "id": "DEF-01",
+      "titulo": "Importação rejeita CSV/XLSX com linha de cabeçalho",
+      "severidade": "S2 – Alta",
+      "requisitos": "RF02, RF03, RN01",
+      "descricao": "O leitor de arquivos trata a 1ª linha (nome da coluna) como dado e rejeita o arquivo inteiro com \"Valor inválido encontrado: 'valores'\". Arquivos válidos (D02, D03) não podem ser importados, e nos arquivos inválidos a mensagem cita o cabeçalho, não o problema real.",
+      "reproducao": "Importar massa-de-dados/D02.csv (cabeçalho \"valores\" + 1..100) → HTTP 422. Sem a linha de cabeçalho o mesmo arquivo é aceito com N = 100.",
+      "local": "backend/src/services/dataset.service.js (validateAndProcessCSV: csvParser com headers:false e laço sobre todas as linhas do XLSX)"
+    },
+    {
+      "id": "DEF-08",
+      "titulo": "Arquivo com várias colunas: sem escolha de coluna e colunas misturadas",
+      "severidade": "S2 – Alta",
+      "requisitos": "RF02, RN01, RN02",
+      "descricao": "O D09 é rejeitado por causa da coluna de texto \"id\", e não há como escolher \"idade\" ou \"nota\" (hipótese AT-04). Isolando a causa no CT-FUN-14: sem cabeçalho, o D10a é aceito como uma lista única [3.5, 10, 4.25, 20, 6, 30], misturando x e y. O D10b (decimal com vírgula e \";\") é rejeitado.",
+      "reproducao": "Importar D09.csv → 422 \"Valor inválido encontrado: 'id'\".",
+      "local": "backend/src/services/dataset.service.js (todas as colunas achatadas em headers = [col_0])"
+    }
+  ]
+}

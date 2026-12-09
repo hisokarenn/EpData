@@ -1,0 +1,70 @@
+{
+  "caso": "CT-FUN-03",
+  "titulo": "Rejeição de entrada manual não numérica",
+  "requisitos": "RF01; RN01",
+  "prioridade": "Alta",
+  "massa_de_dados": "abc; 12a; 3..5; --7",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "Cada entrada (abc, 12a, 3..5, --7) rejeitada com mensagem; nenhum dataset criado; app não trava.",
+  "resultado_obtido": "As 4 entradas rejeitadas no app (\"A inserção aceita apenas números inteiros e decimais. Certif...\") e na API (400); datasets 0→0",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-03/execucao-api-2026-12-08T18-48-13-616Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.616Z",
+  "passos": [
+    {
+      "descricao": "Entrada \"abc\" rejeitada com mensagem",
+      "status": "Aprovado",
+      "observado": {
+        "entrada": "abc",
+        "app": "A inserção aceita apenas números inteiros e decimais. Certifique-se de usar espaços ou quebras de linha para separá-los e ponto para decimais (Ex: 10.5).",
+        "api_direta": "400 O valor 'abc' não é um número válido."
+      }
+    },
+    {
+      "descricao": "Entrada \"12a\" rejeitada com mensagem",
+      "status": "Aprovado",
+      "observado": {
+        "entrada": "12a",
+        "app": "A inserção aceita apenas números inteiros e decimais. Certifique-se de usar espaços ou quebras de linha para separá-los e ponto para decimais (Ex: 10.5).",
+        "api_direta": "400 O valor '12a' não é um número válido."
+      }
+    },
+    {
+      "descricao": "Entrada \"3..5\" rejeitada com mensagem",
+      "status": "Aprovado",
+      "observado": {
+        "entrada": "3..5",
+        "app": "A inserção aceita apenas números inteiros e decimais. Certifique-se de usar espaços ou quebras de linha para separá-los e ponto para decimais (Ex: 10.5).",
+        "api_direta": "400 O valor '3..5' não é um número válido."
+      }
+    },
+    {
+      "descricao": "Entrada \"--7\" rejeitada com mensagem",
+      "status": "Aprovado",
+      "observado": {
+        "entrada": "--7",
+        "app": "A inserção aceita apenas números inteiros e decimais. Certifique-se de usar espaços ou quebras de linha para separá-los e ponto para decimais (Ex: 10.5).",
+        "api_direta": "400 O valor '--7' não é um número válido."
+      }
+    },
+    {
+      "descricao": "Nenhum dataset criado",
+      "status": "Aprovado",
+      "observado": {
+        "antes": 0,
+        "depois": 0
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.625Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

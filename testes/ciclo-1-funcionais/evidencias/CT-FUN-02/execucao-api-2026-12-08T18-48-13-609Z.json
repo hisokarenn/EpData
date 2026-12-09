@@ -1,0 +1,54 @@
+{
+  "caso": "CT-FUN-02",
+  "titulo": "Inserção manual com valores decimais e negativos",
+  "requisitos": "RF01; RN01",
+  "prioridade": "Média",
+  "massa_de_dados": "D12",
+  "nivel": "API (mesmo código e requisições do app)",
+  "resultado_esperado": "Dataset aceito com N = 5; sinais e casas decimais preservados.",
+  "resultado_obtido": "N = 5; lista [-3.5,0,2.25,10,7.75]",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-02/execucao-api-2026-12-08T18-48-13-609Z.json",
+  "divergencia": "Passos executados por script em vez de toque na tela: a entrada passa pela mesma função de parse do app, as requisições são as mesmas que o app envia e o valor comparado é o que a tela exibe (formatDecimal). A interface não foi vista no dispositivo.",
+  "observacoes": "Digitado com ponto decimal, como a tela orienta (\"Use PONTO para decimais\").",
+  "inicio": "2026-12-08T18:48:13.609Z",
+  "passos": [
+    {
+      "descricao": "Informar −3.5 0 2.25 10 7.75 e confirmar",
+      "status": "Aprovado",
+      "observado": {
+        "rejeitadoNoApp": false,
+        "http": 201,
+        "corpo": {
+          "id": "9f2956a9-8bd0-419a-8cc5-71ec3f8117f9",
+          "nome": "CT-FUN-02 D12",
+          "label": "CT-FUN-02 D12",
+          "linhas": 5,
+          "totalElementos": 5,
+          "colunas": 1
+        },
+        "id": "9f2956a9-8bd0-419a-8cc5-71ec3f8117f9"
+      }
+    },
+    {
+      "descricao": "Sinais e casas decimais preservados",
+      "status": "Aprovado",
+      "observado": [
+        -3.5,
+        0,
+        2.25,
+        10,
+        7.75
+      ]
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.613Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

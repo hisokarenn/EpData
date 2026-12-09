@@ -1,0 +1,63 @@
+{
+  "caso": "CT-FUN-04",
+  "titulo": "Inserção manual sem nenhum valor",
+  "requisitos": "RF01; RN01",
+  "prioridade": "Alta",
+  "massa_de_dados": "vazio; espaços",
+  "nivel": "API + inspeção de código-fonte",
+  "resultado_esperado": "Confirmação bloqueada ou rejeitada com mensagem; nenhum dataset criado; cálculo e amostragem desabilitados.",
+  "resultado_obtido": "Mensagem: \"Por favor, digite ou cole os dados antes de salvar.\"; API: 400 \"A lista de valores não pode estar vazia.\"",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-04/execucao-api-2026-12-08T18-48-13-625Z.json",
+  "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.625Z",
+  "passos": [
+    {
+      "descricao": "Campo vazio: confirmação rejeitada com mensagem",
+      "status": "Aprovado",
+      "observado": {
+        "rejeitadoNoApp": true,
+        "mensagem": "Por favor, digite ou cole os dados antes de salvar."
+      }
+    },
+    {
+      "descricao": "Só espaços: confirmação rejeitada com mensagem",
+      "status": "Aprovado",
+      "observado": {
+        "rejeitadoNoApp": true,
+        "mensagem": "Por favor, digite ou cole os dados antes de salvar."
+      }
+    },
+    {
+      "descricao": "API também recusa lista vazia",
+      "status": "Aprovado",
+      "observado": {
+        "status": 400,
+        "corpo": {
+          "error": true,
+          "message": "A lista de valores não pode estar vazia."
+        }
+      }
+    },
+    {
+      "descricao": "Sem dataset, Calculadora mostra \"Nenhum dataset ativo\" (cálculo/amostragem desabilitados)",
+      "status": "Aprovado",
+      "observado": "Calculadora.screen.jsx: handleCalcular"
+    },
+    {
+      "descricao": "Nenhum dataset criado",
+      "status": "Aprovado",
+      "observado": 0
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.630Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

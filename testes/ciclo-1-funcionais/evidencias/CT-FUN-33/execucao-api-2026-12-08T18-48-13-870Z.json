@@ -1,0 +1,36 @@
+{
+  "caso": "CT-FUN-33",
+  "titulo": "Coerência entre a fórmula exibida e o cálculo aplicado",
+  "requisitos": "RF07; RF06",
+  "prioridade": "Alta",
+  "massa_de_dados": "D11",
+  "nivel": "API + inspeção de código-fonte",
+  "resultado_esperado": "Fórmula populacional com divisor N → 8,0000; amostral com n − 1 → 10,0000; iguais aos exibidos.",
+  "resultado_obtido": "σ² = 8.0000 (divisor N); s² = 10.0000 (divisor n − 1)",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-33/execucao-api-2026-12-08T18-48-13-870Z.json",
+  "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+  "observacoes": "",
+  "inicio": "2026-12-08T18:48:13.870Z",
+  "passos": [
+    {
+      "descricao": "Fórmula populacional σ² = ∑(xᵢ − μ)²/N → 40/5 = 8,0000 = exibido",
+      "status": "Aprovado",
+      "observado": "8.0000"
+    },
+    {
+      "descricao": "Fórmula amostral s² = ∑(xᵢ − X̄)²/(n − 1) → 40/4 = 10,0000 = exibido",
+      "status": "Aprovado",
+      "observado": "10.0000"
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.876Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}

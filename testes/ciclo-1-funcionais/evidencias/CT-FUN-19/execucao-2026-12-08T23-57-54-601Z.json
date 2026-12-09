@@ -1,0 +1,26 @@
+{
+  "caso": "CT-FUN-19",
+  "titulo": "Uniformidade da seleção (teste estatístico)",
+  "requisitos": [
+    "RF04",
+    "RN03"
+  ],
+  "inicio": "2026-12-08T23:57:54.601Z",
+  "fim": "2026-12-08T23:57:54.626Z",
+  "ambiente": {
+    "api": "http://localhost:3000/api",
+    "rota_amostra": "(nenhuma: usa /calcular com isAmostra=true)",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "passos": [
+    {
+      "descricao": "Pré-condição: servidor de staging ativo e dataset D18 (N = 10) criado",
+      "status": "Bloqueado",
+      "observado": null,
+      "erro": "BLOQUEADO: servidor indisponivel em http://localhost:3000/api (ECONNREFUSED)"
+    }
+  ],
+  "status": "Bloqueado"
+}

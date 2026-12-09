@@ -1,0 +1,42 @@
+{
+  "caso": "CT-FUN-20",
+  "titulo": "Extração de amostra sem dataset carregado",
+  "requisitos": "RF04",
+  "prioridade": "Média",
+  "massa_de_dados": "—",
+  "nivel": "API + inspeção de código-fonte",
+  "resultado_esperado": "Ação desabilitada ou pedido de carregamento de dados; sem erro técnico; app não trava.",
+  "resultado_obtido": "Modal \"Nenhum dataset ativo\" com botão para a Home; API 404 \"Dataset não encontrado.\"",
+  "status": "Aprovado",
+  "defeito": "",
+  "evidencia": "evidencias/CT-FUN-20/execucao-api-2026-12-08T18-48-13-791Z.json",
+  "divergencia": "Parte por API (como acima) e parte por inspeção do código da tela, pois não houve dispositivo para observar a interface.",
+  "observacoes": "O interruptor de amostra continua clicável sem dataset, mas nenhum cálculo é disparado. Confirmar visualmente no dispositivo.",
+  "inicio": "2026-12-08T18:48:13.791Z",
+  "passos": [
+    {
+      "descricao": "Sem dataset, a Calculadora exibe \"Nenhum dataset ativo\" e pede o carregamento",
+      "status": "Aprovado",
+      "observado": "Calculadora.screen.jsx"
+    },
+    {
+      "descricao": "Servidor responde sem erro técnico para dataset inexistente",
+      "status": "Aprovado",
+      "observado": {
+        "status": 404,
+        "corpo": {
+          "error": true,
+          "message": "Dataset não encontrado."
+        }
+      }
+    }
+  ],
+  "fim": "2026-12-08T18:48:13.793Z",
+  "ambiente": {
+    "api": "http://localhost:3999/api",
+    "commit_repositorio": "8289705",
+    "node": "v24.19.0",
+    "plataforma": "linux x64"
+  },
+  "defeito_detalhe": []
+}
