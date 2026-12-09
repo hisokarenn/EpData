@@ -123,8 +123,8 @@ CAPTURAS = {
         ('ct27', 'Screenshot_20261208_190054_Expo Go.jpg', '11LY6jsVVmeGIvSsGFAsWH816IlSWzscv', 'População, D17 (N = 1): μ 42.0000; Mo Amodal (esperado 42); Md 42.0000; σ² 0.0000; σ 0.0000'),
     ],
     'CT-FUN-28': [
-        ('ct28', 'Screenshot_20261208_190341_Expo Go.jpg', '14-BGWcD9bUZpGsHcKtMuEkz0HtJH3Ut2', 'População, D16 (N = 4): μ e Md 1000000010.000…; Mo Amodal; σ² 22.5000; σ 4.7434'),
-        ('ct28', 'Screenshot_20261208_190408_Expo Go.jpg', '1l188P5S_IgA7jOJJxnMEq2QlRCe7lz_J', 'Amostra, D16 (n = 4): X̄ e Md 1000000010.000…; s² 30.0000; s 5.4772'),
+        ('ct28', 'Screenshot_20261208_190341_Expo Go.jpg', '14-BGWcD9bUZpGsHcKtMuEkz0HtJH3Ut2', 'População, D16 (N = 4): μ e Md 1000000010.0000 (o último 0 quebra para a linha de baixo); Mo Amodal; σ² 22.5000; σ 4.7434'),
+        ('ct28', 'Screenshot_20261208_190408_Expo Go.jpg', '1l188P5S_IgA7jOJJxnMEq2QlRCe7lz_J', 'Amostra, D16 (n = 4): X̄ e Md 1000000010.0000; s² 30.0000; s 5.4772'),
     ],
     'CT-FUN-29': [
         ('ct29', 'Screenshot_20261208_190524_Expo Go.jpg', '1MEBCjRIcCEaMdtsL_LyaF2ONORvlW0HI', 'População, D12 (N = 5): μ 3.3000; Mo Amodal; Md 2.2500; σ² 24.5850; σ 4.9583'),
@@ -180,7 +180,7 @@ CEL = {
     'CT-FUN-25': ('Aprovado', 'D13: modas 2.0000 e 3.0000, média e mediana 2.5000. D14: moda "Amodal", média e mediana 3.0000.', ''),
     'CT-FUN-26': ('Aprovado', 'D15: média, mediana e moda 5.0000; σ² e σ 0.0000; sem erro.', ''),
     'CT-FUN-27': ('Reprovado', 'D17 (N = 1): média e mediana 42.0000, moda "Amodal" (esperado 42), σ² e σ 0.0000. Com a amostragem ligada a tela mostra "amostra de 0 elementos".', ''),
-    'CT-FUN-28': ('Aprovado', 'D16 populacional: média e mediana 1000000010.000…, σ² 22.5000, σ 4.7434; amostral: s² 30.0000, s 5.4772.', ''),
+    'CT-FUN-28': ('Aprovado', 'D16 populacional: média e mediana 1000000010.0000, σ² 22.5000, σ 4.7434; amostral: s² 30.0000, s 5.4772.', ''),
     'CT-FUN-29': ('Aprovado', 'D12 populacional (N = 5): média 3.3000; mediana 2.2500; moda "Amodal"; σ² 24.5850; σ 4.9583; amostral s 5.5436.', ''),
     'CT-FUN-30': ('Aprovado', 'D11: s 3.1623 e σ 2.8284; D01: s² 4.5714; todos com 4 casas.', ''),
     'CT-FUN-31': ('Aprovado', 'D12 amostral: s² 30.7312 (NBR 5891).', ''),
@@ -258,7 +258,7 @@ def main():
         if caso in ('CT-FUN-10', 'CT-FUN-11'):
             obs.append('Divergência: o arquivo da massa tem a linha de cabeçalho "valores", que o app rejeita (DEF-01); o caso foi executado com essa linha removida, para verificar a validação dos valores inválidos (RN02).')
         if caso == 'CT-FUN-28':
-            obs.append('O texto extraído da captura mostra "1000000010.000" para média e mediana; conferir na imagem se a 4ª casa está quebrada para a linha seguinte. A API devolve 1000000010.0000.')
+            obs.append('Na tela, o último dígito de 1000000010.0000 quebra para a linha de baixo no cartão da média e da mediana. O valor está completo e correto; é só uma observação visual, sem defeito registrado.')
         if caso in ('CT-FUN-16', 'CT-FUN-19'):
             obs.append('Executado no terminal contra o backend local (http://localhost:3999/api); captura do terminal no Drive.')
         linha = dict(r)

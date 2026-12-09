@@ -11,6 +11,7 @@
     "test:ct-fun-19": "jest CT-FUN-19"
   },
   "devDependencies": {
+    "docx": "^9.16.2",
     "jest": "^29.7.0",
     "jest-junit": "^16.0.0"
   }

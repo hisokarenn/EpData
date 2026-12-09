@@ -148,7 +148,7 @@ Um caso que cobre mais de um requisito é contado em cada um deles. O registro c
 | CT-FUN-25 | RF06 | Média | Aprovado | D13: modas 2 e 3, média e mediana 2.5000; D14: "Amodal", 3.0000 | 2 capturas (ct25) | — |
 | CT-FUN-26 | RF06 | Média | Aprovado | Média, mediana e moda 5.0000; dispersões 0.0000 | ct26 | — |
 | CT-FUN-27 | RF06 | Alta | Reprovado | Moda "Amodal" (esperado 42); σ² 0.0000; amostra de 0 elementos | ct27 | DEF-05, DEF-03 |
-| CT-FUN-28 | RF06, RNF04 | Alta | Aprovado | Média 1000000010.000…; σ² 22.5000; σ 4.7434; s² 30.0000; s 5.4772 | 2 capturas (ct28) | — |
+| CT-FUN-28 | RF06, RNF04 | Alta | Aprovado | Média 1000000010.0000; σ² 22.5000; σ 4.7434; s² 30.0000; s 5.4772 | 2 capturas (ct28) | — |
 | CT-FUN-29 | RF06 | Média | Aprovado | 3.3000; 2.2500; "Amodal"; 24.5850; 4.9583; s 5.5436 | ct29 + ct31 | — |
 | CT-FUN-30 | RF06, RNF04 | Alta | Aprovado | s 3.1623; σ 2.8284; s² 4.5714 | 3 capturas (ct30) | — |
 | CT-FUN-31 | RF06, RNF04 | Média | Aprovado | s² = 30.7312 | ct31 | — |
@@ -200,7 +200,7 @@ A severidade segue o Quadro 11 do EPD-PT-001. Os oito defeitos estão na situaç
 | Casos sem captura de tela | 14, 15, 18, 20, 21, 24 (e 10, 11 sem o cabeçalho) | O resultado vem do registro da testadora. Nos 14, 15, 18 e 24 ele coincide com a execução complementar pela API e com telas capturadas em outros casos: a mensagem de amostra no CT-FUN-17 e a rejeição pelo cabeçalho nos CT-FUN-06 e 07. |
 | Capturas salvas na pasta de outro caso | 09–13 | As capturas de D04, D05, D06, D07a e D09 estão nas pastas ct08, ct09, ct10 e ct12 do Drive. O índice de evidências associa cada uma ao caso correto pelo conteúdo da tela e pela ordem dos horários. |
 | Entrada do CT-FUN-02 diferente do D12 | 02 | A captura do ct02 mostra 6 itens (−3.5, 0, 2, 2.25, 10, 7.75), porque foi digitado um "2" a mais. Sinais e decimais foram preservados. O D12 exato, com N = 5, aparece no CT-FUN-29 e na execução pela API. O status Aprovado foi mantido. |
-| Leitura da captura do CT-FUN-28 | 28 | O texto extraído da captura mostra média e mediana como "1000000010.000…", possivelmente porque o número quebra de linha na tela. A API devolve 1000000010.0000. Recomenda-se confirmar na imagem que a 4ª casa aparece; se não aparecer, registrar um defeito S4 de exibição. |
+| Exibição de números longos | 28 | Na tela, média e mediana aparecem como 1000000010.0000, com o último "0" quebrado para a linha de baixo. O valor está completo e correto, então o caso foi aprovado. A quebra de linha fica como observação de usabilidade para o Ciclo 2. |
 | CT-FUN-37, passo 3 (instalar em Android 10) | 37 | Não executado por falta de aparelho. Os passos 1 e 2 já reprovam o caso. Os mínimos de SO foram lidos dos padrões do Expo SDK 54 e do React Native 0.81, porque o projeto Expo gerenciado não tem `build.gradle` nem `Podfile`. |
 | Jest sem Supertest | 16, 19 | Os scripts usam `fetch` contra o servidor em execução, que é o mesmo cenário do "servidor de staging" previsto. O relatório JUnit fica em `resultados/automacao/junit-ciclo1.xml`. |
 | CT-FUN-24 sem planilha de referência | 24 | Como o sistema não exibe a amostra, não havia 25 valores para copiar para a planilha. O caso reprovou no passo 1. |
