@@ -1,0 +1,69 @@
+
+{
+    "info": {
+        "name": "EpData - CT-INT-03",
+        "description": "Verificacao dos dados XLSX importados pelo aplicativo - RF02 e RF06",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3001/api"
+        },
+        {
+            "key": "datasetId",
+            "value": "082bd461-b10c-4448-9d48-19ebb0616eb6"
+        }
+    ],
+    "item": [
+        {
+            "name": "CT-INT-03 - Conferencia dos dados XLSX",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/datasets"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const body = pm.response.json();",
+                            "const dataset = body.datasets.find(d => d.id === pm.variables.get('datasetId'));",
+                            "",
+                            "pm.test('HTTP 200', function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});",
+                            "",
+                            "pm.test('Consulta realizada com sucesso', function () {",
+                            "    pm.expect(body.success).to.eql(true);",
+                            "});",
+                            "",
+                            "pm.test('Dataset importado localizado', function () {",
+                            "    pm.expect(dataset).to.be.an('object');",
+                            "});",
+                            "",
+                            "pm.test('Formato XLSX confirmado', function () {",
+                            "    pm.expect(dataset.source_type).to.eql('XLSX');",
+                            "});",
+                            "",
+                            "pm.test('Quantidade de linhas igual a 100', function () {",
+                            "    pm.expect(dataset.row_count).to.eql(100);",
+                            "});",
+                            "",
+                            "pm.test('Quantidade de colunas igual a 1', function () {",
+                            "    pm.expect(dataset.col_count).to.eql(1);",
+                            "});",
+                            "",
+                            "pm.test('Todos os 100 valores importados corretamente', function () {",
+                            "    const valores = JSON.parse(dataset.raw_data);",
+                            "    const esperado = Array.from({length: 100}, (_, i) => [i + 1]);",
+                            "    pm.expect(valores).to.deep.equal(esperado);",
+                            "});"
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,1415 @@
+{
+  "info": {
+    "name": "EpData - CT-INT-02",
+    "description": "Validacao no servidor - RF03, RN01, RN02 - massas adaptadas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "D04 - Estado inicial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('idsAntes');",
+              "",
+              "pm.test('Consulta inicial HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Estado inicial registrado', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const ids = body.datasets.map(d => d.id).sort();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        'idsAntes', JSON.stringify(ids)",
+              "    );",
+              "",
+              "    console.log('Datasets antes:', ids.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D04 - Upload invalido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D04.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Arquivo rejeitado com HTTP 4xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "});",
+              "",
+              "pm.test('Resposta contem mensagem de erro', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.message).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "console.log('HTTP:', pm.response.code);",
+              "console.log('Tempo:', pm.response.responseTime, 'ms');",
+              "console.log('Resposta:', pm.response.text());",
+              "",
+              "pm.test('Motivo da rejeicao corresponde ao cenario', function () {",
+              "    const body = pm.response.json();",
+              "    const mensagem = body.message;",
+              "",
+              "    pm.expect(mensagem).to.be.a('string');",
+              "",
+              "    const bloqueioCabecalho =",
+              "        /encontrado:\\s*['\"](?:valores|nome|cidade)['\"]/i;",
+              "",
+              "    pm.expect(",
+              "        bloqueioCabecalho.test(mensagem),",
+              "        'Validacao especifica impedida pelo cabecalho'",
+              "    ).to.eql(false);",
+              "",
+              "    const motivoEsperado = new RegExp(",
+              "        \"vazi|ausen|nulo|null\", 'i'",
+              "    );",
+              "",
+              "    pm.expect(mensagem).to.match(motivoEsperado);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D04 - Estado final",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta final HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Nenhum dataset criado ou removido', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const estadoInicial =",
+              "        pm.collectionVariables.get('idsAntes');",
+              "",
+              "    pm.expect(estadoInicial).to.be.a('string');",
+              "",
+              "    const antes = JSON.parse(estadoInicial);",
+              "    const depois = body.datasets.map(d => d.id).sort();",
+              "",
+              "    console.log('Datasets antes:', antes.length);",
+              "    console.log('Datasets depois:', depois.length);",
+              "",
+              "    pm.expect(depois).to.deep.equal(antes);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D05 - Estado inicial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('idsAntes');",
+              "",
+              "pm.test('Consulta inicial HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Estado inicial registrado', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const ids = body.datasets.map(d => d.id).sort();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        'idsAntes', JSON.stringify(ids)",
+              "    );",
+              "",
+              "    console.log('Datasets antes:', ids.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D05 - Upload invalido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D05.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Arquivo rejeitado com HTTP 4xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "});",
+              "",
+              "pm.test('Resposta contem mensagem de erro', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.message).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "console.log('HTTP:', pm.response.code);",
+              "console.log('Tempo:', pm.response.responseTime, 'ms');",
+              "console.log('Resposta:', pm.response.text());",
+              "",
+              "pm.test('Motivo da rejeicao corresponde ao cenario', function () {",
+              "    const body = pm.response.json();",
+              "    const mensagem = body.message;",
+              "",
+              "    pm.expect(mensagem).to.be.a('string');",
+              "",
+              "    const bloqueioCabecalho =",
+              "        /encontrado:\\s*['\"](?:valores|nome|cidade)['\"]/i;",
+              "",
+              "    pm.expect(",
+              "        bloqueioCabecalho.test(mensagem),",
+              "        'Validacao especifica impedida pelo cabecalho'",
+              "    ).to.eql(false);",
+              "",
+              "    const motivoEsperado = new RegExp(",
+              "        \"\\\\bNaN\\\\b|\\\\bnull\\\\b|\\\\bNA\\\\b\", 'i'",
+              "    );",
+              "",
+              "    pm.expect(mensagem).to.match(motivoEsperado);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D05 - Estado final",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta final HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Nenhum dataset criado ou removido', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const estadoInicial =",
+              "        pm.collectionVariables.get('idsAntes');",
+              "",
+              "    pm.expect(estadoInicial).to.be.a('string');",
+              "",
+              "    const antes = JSON.parse(estadoInicial);",
+              "    const depois = body.datasets.map(d => d.id).sort();",
+              "",
+              "    console.log('Datasets antes:', antes.length);",
+              "    console.log('Datasets depois:', depois.length);",
+              "",
+              "    pm.expect(depois).to.deep.equal(antes);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D06 - Estado inicial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('idsAntes');",
+              "",
+              "pm.test('Consulta inicial HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Estado inicial registrado', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const ids = body.datasets.map(d => d.id).sort();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        'idsAntes', JSON.stringify(ids)",
+              "    );",
+              "",
+              "    console.log('Datasets antes:', ids.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D06 - Upload invalido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D06.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Arquivo rejeitado com HTTP 4xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "});",
+              "",
+              "pm.test('Resposta contem mensagem de erro', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.message).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "console.log('HTTP:', pm.response.code);",
+              "console.log('Tempo:', pm.response.responseTime, 'ms');",
+              "console.log('Resposta:', pm.response.text());",
+              "",
+              "pm.test('Motivo da rejeicao corresponde ao cenario', function () {",
+              "    const body = pm.response.json();",
+              "    const mensagem = body.message;",
+              "",
+              "    pm.expect(mensagem).to.be.a('string');",
+              "",
+              "    const bloqueioCabecalho =",
+              "        /encontrado:\\s*['\"](?:valores|nome|cidade)['\"]/i;",
+              "",
+              "    pm.expect(",
+              "        bloqueioCabecalho.test(mensagem),",
+              "        'Validacao especifica impedida pelo cabecalho'",
+              "    ).to.eql(false);",
+              "",
+              "    const motivoEsperado = new RegExp(",
+              "        \"\\\\b12a\\\\b|\\\\babc\\\\b|\\\\b1O0\\\\b\", 'i'",
+              "    );",
+              "",
+              "    pm.expect(mensagem).to.match(motivoEsperado);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D06 - Estado final",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta final HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Nenhum dataset criado ou removido', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const estadoInicial =",
+              "        pm.collectionVariables.get('idsAntes');",
+              "",
+              "    pm.expect(estadoInicial).to.be.a('string');",
+              "",
+              "    const antes = JSON.parse(estadoInicial);",
+              "    const depois = body.datasets.map(d => d.id).sort();",
+              "",
+              "    console.log('Datasets antes:', antes.length);",
+              "    console.log('Datasets depois:', depois.length);",
+              "",
+              "    pm.expect(depois).to.deep.equal(antes);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D07a - Estado inicial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('idsAntes');",
+              "",
+              "pm.test('Consulta inicial HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Estado inicial registrado', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const ids = body.datasets.map(d => d.id).sort();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        'idsAntes', JSON.stringify(ids)",
+              "    );",
+              "",
+              "    console.log('Datasets antes:', ids.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D07a - Upload invalido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D07a.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Arquivo rejeitado com HTTP 4xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "});",
+              "",
+              "pm.test('Resposta contem mensagem de erro', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.message).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "console.log('HTTP:', pm.response.code);",
+              "console.log('Tempo:', pm.response.responseTime, 'ms');",
+              "console.log('Resposta:', pm.response.text());",
+              "",
+              "pm.test('Motivo da rejeicao corresponde ao cenario', function () {",
+              "    const body = pm.response.json();",
+              "    const mensagem = body.message;",
+              "",
+              "    pm.expect(mensagem).to.be.a('string');",
+              "",
+              "    const bloqueioCabecalho =",
+              "        /encontrado:\\s*['\"](?:valores|nome|cidade)['\"]/i;",
+              "",
+              "    pm.expect(",
+              "        bloqueioCabecalho.test(mensagem),",
+              "        'Validacao especifica impedida pelo cabecalho'",
+              "    ).to.eql(false);",
+              "",
+              "    const motivoEsperado = new RegExp(",
+              "        \"num\\u00e9rico|inv\\u00e1lido\", 'i'",
+              "    );",
+              "",
+              "    pm.expect(mensagem).to.match(motivoEsperado);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D07a - Estado final",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta final HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Nenhum dataset criado ou removido', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const estadoInicial =",
+              "        pm.collectionVariables.get('idsAntes');",
+              "",
+              "    pm.expect(estadoInicial).to.be.a('string');",
+              "",
+              "    const antes = JSON.parse(estadoInicial);",
+              "    const depois = body.datasets.map(d => d.id).sort();",
+              "",
+              "    console.log('Datasets antes:', antes.length);",
+              "    console.log('Datasets depois:', depois.length);",
+              "",
+              "    pm.expect(depois).to.deep.equal(antes);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D07b - Estado inicial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('idsAntes');",
+              "",
+              "pm.test('Consulta inicial HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Estado inicial registrado', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const ids = body.datasets.map(d => d.id).sort();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        'idsAntes', JSON.stringify(ids)",
+              "    );",
+              "",
+              "    console.log('Datasets antes:', ids.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D07b - Upload invalido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D07b.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Arquivo rejeitado com HTTP 4xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "});",
+              "",
+              "pm.test('Resposta contem mensagem de erro', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.message).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "console.log('HTTP:', pm.response.code);",
+              "console.log('Tempo:', pm.response.responseTime, 'ms');",
+              "console.log('Resposta:', pm.response.text());",
+              "",
+              "pm.test('Motivo da rejeicao corresponde ao cenario', function () {",
+              "    const body = pm.response.json();",
+              "    const mensagem = body.message;",
+              "",
+              "    pm.expect(mensagem).to.be.a('string');",
+              "",
+              "    const bloqueioCabecalho =",
+              "        /encontrado:\\s*['\"](?:valores|nome|cidade)['\"]/i;",
+              "",
+              "    pm.expect(",
+              "        bloqueioCabecalho.test(mensagem),",
+              "        'Validacao especifica impedida pelo cabecalho'",
+              "    ).to.eql(false);",
+              "",
+              "    const motivoEsperado = new RegExp(",
+              "        \"vazi|insuficient|n\\u00e3o possui dados\", 'i'",
+              "    );",
+              "",
+              "    pm.expect(mensagem).to.match(motivoEsperado);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D07b - Estado final",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta final HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Nenhum dataset criado ou removido', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const estadoInicial =",
+              "        pm.collectionVariables.get('idsAntes');",
+              "",
+              "    pm.expect(estadoInicial).to.be.a('string');",
+              "",
+              "    const antes = JSON.parse(estadoInicial);",
+              "    const depois = body.datasets.map(d => d.id).sort();",
+              "",
+              "    console.log('Datasets antes:', antes.length);",
+              "    console.log('Datasets depois:', depois.length);",
+              "",
+              "    pm.expect(depois).to.deep.equal(antes);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D07c - Estado inicial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('idsAntes');",
+              "",
+              "pm.test('Consulta inicial HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Estado inicial registrado', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const ids = body.datasets.map(d => d.id).sort();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        'idsAntes', JSON.stringify(ids)",
+              "    );",
+              "",
+              "    console.log('Datasets antes:', ids.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D07c - Upload invalido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D07c.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Arquivo rejeitado com HTTP 4xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "});",
+              "",
+              "pm.test('Resposta contem mensagem de erro', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.message).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "console.log('HTTP:', pm.response.code);",
+              "console.log('Tempo:', pm.response.responseTime, 'ms');",
+              "console.log('Resposta:', pm.response.text());",
+              "",
+              "pm.test('Motivo da rejeicao corresponde ao cenario', function () {",
+              "    const body = pm.response.json();",
+              "    const mensagem = body.message;",
+              "",
+              "    pm.expect(mensagem).to.be.a('string');",
+              "",
+              "    const bloqueioCabecalho =",
+              "        /encontrado:\\s*['\"](?:valores|nome|cidade)['\"]/i;",
+              "",
+              "    pm.expect(",
+              "        bloqueioCabecalho.test(mensagem),",
+              "        'Validacao especifica impedida pelo cabecalho'",
+              "    ).to.eql(false);",
+              "",
+              "    const motivoEsperado = new RegExp(",
+              "        \"vazi|insuficient|n\\u00e3o possui dados\", 'i'",
+              "    );",
+              "",
+              "    pm.expect(mensagem).to.match(motivoEsperado);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D07c - Estado final",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta final HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Nenhum dataset criado ou removido', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const estadoInicial =",
+              "        pm.collectionVariables.get('idsAntes');",
+              "",
+              "    pm.expect(estadoInicial).to.be.a('string');",
+              "",
+              "    const antes = JSON.parse(estadoInicial);",
+              "    const depois = body.datasets.map(d => d.id).sort();",
+              "",
+              "    console.log('Datasets antes:', antes.length);",
+              "    console.log('Datasets depois:', depois.length);",
+              "",
+              "    pm.expect(depois).to.deep.equal(antes);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08a - Estado inicial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('idsAntes');",
+              "",
+              "pm.test('Consulta inicial HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Estado inicial registrado', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const ids = body.datasets.map(d => d.id).sort();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        'idsAntes', JSON.stringify(ids)",
+              "    );",
+              "",
+              "    console.log('Datasets antes:', ids.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08a - Upload invalido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D08a.txt"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Arquivo rejeitado com HTTP 4xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "});",
+              "",
+              "pm.test('Resposta contem mensagem de erro', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.message).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "console.log('HTTP:', pm.response.code);",
+              "console.log('Tempo:', pm.response.responseTime, 'ms');",
+              "console.log('Resposta:', pm.response.text());",
+              "",
+              "pm.test('Motivo da rejeicao corresponde ao cenario', function () {",
+              "    const body = pm.response.json();",
+              "    const mensagem = body.message;",
+              "",
+              "    pm.expect(mensagem).to.be.a('string');",
+              "",
+              "    const bloqueioCabecalho =",
+              "        /encontrado:\\s*['\"](?:valores|nome|cidade)['\"]/i;",
+              "",
+              "    pm.expect(",
+              "        bloqueioCabecalho.test(mensagem),",
+              "        'Validacao especifica impedida pelo cabecalho'",
+              "    ).to.eql(false);",
+              "",
+              "    const motivoEsperado = new RegExp(",
+              "        \"formato|extens\\u00e3o\", 'i'",
+              "    );",
+              "",
+              "    pm.expect(mensagem).to.match(motivoEsperado);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08a - Estado final",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta final HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Nenhum dataset criado ou removido', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const estadoInicial =",
+              "        pm.collectionVariables.get('idsAntes');",
+              "",
+              "    pm.expect(estadoInicial).to.be.a('string');",
+              "",
+              "    const antes = JSON.parse(estadoInicial);",
+              "    const depois = body.datasets.map(d => d.id).sort();",
+              "",
+              "    console.log('Datasets antes:', antes.length);",
+              "    console.log('Datasets depois:', depois.length);",
+              "",
+              "    pm.expect(depois).to.deep.equal(antes);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08b - Estado inicial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('idsAntes');",
+              "",
+              "pm.test('Consulta inicial HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Estado inicial registrado', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const ids = body.datasets.map(d => d.id).sort();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        'idsAntes', JSON.stringify(ids)",
+              "    );",
+              "",
+              "    console.log('Datasets antes:', ids.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08b - Upload invalido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D08b.pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Arquivo rejeitado com HTTP 4xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "});",
+              "",
+              "pm.test('Resposta contem mensagem de erro', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.message).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "console.log('HTTP:', pm.response.code);",
+              "console.log('Tempo:', pm.response.responseTime, 'ms');",
+              "console.log('Resposta:', pm.response.text());",
+              "",
+              "pm.test('Motivo da rejeicao corresponde ao cenario', function () {",
+              "    const body = pm.response.json();",
+              "    const mensagem = body.message;",
+              "",
+              "    pm.expect(mensagem).to.be.a('string');",
+              "",
+              "    const bloqueioCabecalho =",
+              "        /encontrado:\\s*['\"](?:valores|nome|cidade)['\"]/i;",
+              "",
+              "    pm.expect(",
+              "        bloqueioCabecalho.test(mensagem),",
+              "        'Validacao especifica impedida pelo cabecalho'",
+              "    ).to.eql(false);",
+              "",
+              "    const motivoEsperado = new RegExp(",
+              "        \"formato|extens\\u00e3o\", 'i'",
+              "    );",
+              "",
+              "    pm.expect(mensagem).to.match(motivoEsperado);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08b - Estado final",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta final HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Nenhum dataset criado ou removido', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const estadoInicial =",
+              "        pm.collectionVariables.get('idsAntes');",
+              "",
+              "    pm.expect(estadoInicial).to.be.a('string');",
+              "",
+              "    const antes = JSON.parse(estadoInicial);",
+              "    const depois = body.datasets.map(d => d.id).sort();",
+              "",
+              "    console.log('Datasets antes:', antes.length);",
+              "    console.log('Datasets depois:', depois.length);",
+              "",
+              "    pm.expect(depois).to.deep.equal(antes);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08c - Estado inicial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('idsAntes');",
+              "",
+              "pm.test('Consulta inicial HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Estado inicial registrado', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const ids = body.datasets.map(d => d.id).sort();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        'idsAntes', JSON.stringify(ids)",
+              "    );",
+              "",
+              "    console.log('Datasets antes:', ids.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08c - Upload invalido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D08c.xls"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Arquivo rejeitado com HTTP 4xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "});",
+              "",
+              "pm.test('Resposta contem mensagem de erro', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.message).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "console.log('HTTP:', pm.response.code);",
+              "console.log('Tempo:', pm.response.responseTime, 'ms');",
+              "console.log('Resposta:', pm.response.text());",
+              "",
+              "pm.test('Motivo da rejeicao corresponde ao cenario', function () {",
+              "    const body = pm.response.json();",
+              "    const mensagem = body.message;",
+              "",
+              "    pm.expect(mensagem).to.be.a('string');",
+              "",
+              "    const bloqueioCabecalho =",
+              "        /encontrado:\\s*['\"](?:valores|nome|cidade)['\"]/i;",
+              "",
+              "    pm.expect(",
+              "        bloqueioCabecalho.test(mensagem),",
+              "        'Validacao especifica impedida pelo cabecalho'",
+              "    ).to.eql(false);",
+              "",
+              "    const motivoEsperado = new RegExp(",
+              "        \"formato|extens\\u00e3o\", 'i'",
+              "    );",
+              "",
+              "    pm.expect(mensagem).to.match(motivoEsperado);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08c - Estado final",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta final HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Nenhum dataset criado ou removido', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const estadoInicial =",
+              "        pm.collectionVariables.get('idsAntes');",
+              "",
+              "    pm.expect(estadoInicial).to.be.a('string');",
+              "",
+              "    const antes = JSON.parse(estadoInicial);",
+              "    const depois = body.datasets.map(d => d.id).sort();",
+              "",
+              "    console.log('Datasets antes:', antes.length);",
+              "    console.log('Datasets depois:', depois.length);",
+              "",
+              "    pm.expect(depois).to.deep.equal(antes);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08d - Estado inicial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('idsAntes');",
+              "",
+              "pm.test('Consulta inicial HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Estado inicial registrado', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const ids = body.datasets.map(d => d.id).sort();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        'idsAntes', JSON.stringify(ids)",
+              "    );",
+              "",
+              "    console.log('Datasets antes:', ids.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08d - Upload invalido",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D08d.json"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Arquivo rejeitado com HTTP 4xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(400, 499);",
+              "});",
+              "",
+              "pm.test('Resposta contem mensagem de erro', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.message).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "console.log('HTTP:', pm.response.code);",
+              "console.log('Tempo:', pm.response.responseTime, 'ms');",
+              "console.log('Resposta:', pm.response.text());",
+              "",
+              "pm.test('Motivo da rejeicao corresponde ao cenario', function () {",
+              "    const body = pm.response.json();",
+              "    const mensagem = body.message;",
+              "",
+              "    pm.expect(mensagem).to.be.a('string');",
+              "",
+              "    const bloqueioCabecalho =",
+              "        /encontrado:\\s*['\"](?:valores|nome|cidade)['\"]/i;",
+              "",
+              "    pm.expect(",
+              "        bloqueioCabecalho.test(mensagem),",
+              "        'Validacao especifica impedida pelo cabecalho'",
+              "    ).to.eql(false);",
+              "",
+              "    const motivoEsperado = new RegExp(",
+              "        \"formato|extens\\u00e3o\", 'i'",
+              "    );",
+              "",
+              "    pm.expect(mensagem).to.match(motivoEsperado);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D08d - Estado final",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta final HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Nenhum dataset criado ou removido', function () {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.datasets).to.be.an('array');",
+              "",
+              "    const estadoInicial =",
+              "        pm.collectionVariables.get('idsAntes');",
+              "",
+              "    pm.expect(estadoInicial).to.be.a('string');",
+              "",
+              "    const antes = JSON.parse(estadoInicial);",
+              "    const depois = body.datasets.map(d => d.id).sort();",
+              "",
+              "    console.log('Datasets antes:', antes.length);",
+              "    console.log('Datasets depois:', depois.length);",
+              "",
+              "    pm.expect(depois).to.deep.equal(antes);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="EpData - CT-INT-02" tests="30" time="0.123">
+  <testsuite name="D04 - Estado inicial" id="a1e8c92c-fca8-4804-bf95-c468296463c4" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.029">
+    <testcase name="Consulta inicial HTTP 200" time="0.029" classname="D04EstadoInicial"/>
+    <testcase name="Estado inicial registrado" time="0.029" classname="D04EstadoInicial"/>
+  </testsuite>
+  <testsuite name="D04 - Upload invalido" id="e0c435f2-ee49-47a0-ba3f-d3b4354b273b" timestamp="2026-12-09T01:22:54.130Z" tests="3" failures="2" errors="0" time="0.018">
+    <testcase name="Arquivo rejeitado com HTTP 4xx" time="0.018" classname="D04UploadInvalido">
+      <failure type="AssertionFailure" message="expected 200 to be within 400..499">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 6c31d461-dfbc-49da-8524-ff3632ce6eb7.]]>
+        <![CDATA[Collection name: EpData - CT-INT-02.]]>
+        <![CDATA[Request name: D04 - Upload invalido.]]>
+        <![CDATA[Test description: Arquivo rejeitado com HTTP 4xx.]]>
+        <![CDATA[Error message: expected 200 to be within 400..499.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to be within 400..499
+   at Object.eval sandbox-script.js:1:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="Resposta contem mensagem de erro" time="0.018" classname="D04UploadInvalido"/>
+    <testcase name="Motivo da rejeicao corresponde ao cenario" time="0.018" classname="D04UploadInvalido">
+      <failure type="AssertionFailure" message="expected 'Arquivo importado com sucesso.' to match /vazi|ausen|nulo|null/i">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 6c31d461-dfbc-49da-8524-ff3632ce6eb7.]]>
+        <![CDATA[Collection name: EpData - CT-INT-02.]]>
+        <![CDATA[Request name: D04 - Upload invalido.]]>
+        <![CDATA[Test description: Motivo da rejeicao corresponde ao cenario.]]>
+        <![CDATA[Error message: expected 'Arquivo importado com sucesso.' to match /vazi|ausen|nulo|null/i.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'Arquivo importado com sucesso.' to match /vazi|ausen|nulo|null/i
+   at Object.eval sandbox-script.js:3:2).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="D04 - Estado final" id="a5ea52fc-a0a3-4eeb-a49e-bbbc0a74f6da" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="1" errors="0" time="0.003">
+    <testcase name="Consulta final HTTP 200" time="0.003" classname="D04EstadoFinal"/>
+    <testcase name="Nenhum dataset criado ou removido" time="0.003" classname="D04EstadoFinal">
+      <failure type="AssertionFailure" message="expected [ …(4) ] to deeply equal [ …(3) ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 6c31d461-dfbc-49da-8524-ff3632ce6eb7.]]>
+        <![CDATA[Collection name: EpData - CT-INT-02.]]>
+        <![CDATA[Request name: D04 - Estado final.]]>
+        <![CDATA[Test description: Nenhum dataset criado ou removido.]]>
+        <![CDATA[Error message: expected [ …(4) ] to deeply equal [ …(3) ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ …(4) ] to deeply equal [ …(3) ]
+   at Object.eval sandbox-script.js:2:3).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="D05 - Estado inicial" id="3fa96b22-b205-44f3-9ca4-9900f2ff8c52" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta inicial HTTP 200" time="0.002" classname="D05EstadoInicial"/>
+    <testcase name="Estado inicial registrado" time="0.002" classname="D05EstadoInicial"/>
+  </testsuite>
+  <testsuite name="D05 - Upload invalido" id="4d6868fe-bd84-4de3-bae7-13d6eac19004" timestamp="2026-12-09T01:22:54.130Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Arquivo rejeitado com HTTP 4xx" time="0.003" classname="D05UploadInvalido"/>
+    <testcase name="Resposta contem mensagem de erro" time="0.003" classname="D05UploadInvalido"/>
+    <testcase name="Motivo da rejeicao corresponde ao cenario" time="0.003" classname="D05UploadInvalido"/>
+  </testsuite>
+  <testsuite name="D05 - Estado final" id="321fc979-d1aa-4cad-8246-c5d5a4b615f6" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta final HTTP 200" time="0.002" classname="D05EstadoFinal"/>
+    <testcase name="Nenhum dataset criado ou removido" time="0.002" classname="D05EstadoFinal"/>
+  </testsuite>
+  <testsuite name="D06 - Estado inicial" id="2c6fe5a3-4285-448f-88c5-18e6e5fc0f25" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Consulta inicial HTTP 200" time="0.003" classname="D06EstadoInicial"/>
+    <testcase name="Estado inicial registrado" time="0.003" classname="D06EstadoInicial"/>
+  </testsuite>
+  <testsuite name="D06 - Upload invalido" id="afd2bc38-7c94-47b9-a585-cc2ef6ce4a2a" timestamp="2026-12-09T01:22:54.130Z" tests="3" failures="0" errors="0" time="0.005">
+    <testcase name="Arquivo rejeitado com HTTP 4xx" time="0.005" classname="D06UploadInvalido"/>
+    <testcase name="Resposta contem mensagem de erro" time="0.005" classname="D06UploadInvalido"/>
+    <testcase name="Motivo da rejeicao corresponde ao cenario" time="0.005" classname="D06UploadInvalido"/>
+  </testsuite>
+  <testsuite name="D06 - Estado final" id="e5473fa3-9276-4266-bb03-c56986d3df52" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Consulta final HTTP 200" time="0.003" classname="D06EstadoFinal"/>
+    <testcase name="Nenhum dataset criado ou removido" time="0.003" classname="D06EstadoFinal"/>
+  </testsuite>
+  <testsuite name="D07a - Estado inicial" id="0adcd2e3-8843-4989-8790-2095ebe629ba" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Consulta inicial HTTP 200" time="0.004" classname="D07AEstadoInicial"/>
+    <testcase name="Estado inicial registrado" time="0.004" classname="D07AEstadoInicial"/>
+  </testsuite>
+  <testsuite name="D07a - Upload invalido" id="cca11704-e3d4-49ec-aee7-f9355698190a" timestamp="2026-12-09T01:22:54.130Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Arquivo rejeitado com HTTP 4xx" time="0.004" classname="D07AUploadInvalido"/>
+    <testcase name="Resposta contem mensagem de erro" time="0.004" classname="D07AUploadInvalido"/>
+    <testcase name="Motivo da rejeicao corresponde ao cenario" time="0.004" classname="D07AUploadInvalido"/>
+  </testsuite>
+  <testsuite name="D07a - Estado final" id="465a4d3e-c4c2-48c0-909b-fc90be1db822" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta final HTTP 200" time="0.002" classname="D07AEstadoFinal"/>
+    <testcase name="Nenhum dataset criado ou removido" time="0.002" classname="D07AEstadoFinal"/>
+  </testsuite>
+  <testsuite name="D07b - Estado inicial" id="c99ed55a-e568-4749-8d8c-2c687584f279" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta inicial HTTP 200" time="0.002" classname="D07BEstadoInicial"/>
+    <testcase name="Estado inicial registrado" time="0.002" classname="D07BEstadoInicial"/>
+  </testsuite>
+  <testsuite name="D07b - Upload invalido" id="b64b1a84-5609-47d6-a226-07b62e346059" timestamp="2026-12-09T01:22:54.130Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Arquivo rejeitado com HTTP 4xx" time="0.003" classname="D07BUploadInvalido"/>
+    <testcase name="Resposta contem mensagem de erro" time="0.003" classname="D07BUploadInvalido"/>
+    <testcase name="Motivo da rejeicao corresponde ao cenario" time="0.003" classname="D07BUploadInvalido"/>
+  </testsuite>
+  <testsuite name="D07b - Estado final" id="f4d0e92a-8a90-4998-b4f9-0d9ec285f5f8" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta final HTTP 200" time="0.002" classname="D07BEstadoFinal"/>
+    <testcase name="Nenhum dataset criado ou removido" time="0.002" classname="D07BEstadoFinal"/>
+  </testsuite>
+  <testsuite name="D07c - Estado inicial" id="5fadb726-8796-4f13-b2a0-5e9274fb035e" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta inicial HTTP 200" time="0.002" classname="D07CEstadoInicial"/>
+    <testcase name="Estado inicial registrado" time="0.002" classname="D07CEstadoInicial"/>
+  </testsuite>
+  <testsuite name="D07c - Upload invalido" id="fc9665a6-97bf-40b3-8747-af49b62c5b4d" timestamp="2026-12-09T01:22:54.130Z" tests="3" failures="1" errors="0" time="0.003">
+    <testcase name="Arquivo rejeitado com HTTP 4xx" time="0.003" classname="D07CUploadInvalido"/>
+    <testcase name="Resposta contem mensagem de erro" time="0.003" classname="D07CUploadInvalido"/>
+    <testcase name="Motivo da rejeicao corresponde ao cenario" time="0.003" classname="D07CUploadInvalido">
+      <failure type="AssertionFailure" message="Validacao especifica impedida pelo cabecalho: expected true to deeply equal false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 6c31d461-dfbc-49da-8524-ff3632ce6eb7.]]>
+        <![CDATA[Collection name: EpData - CT-INT-02.]]>
+        <![CDATA[Request name: D07c - Upload invalido.]]>
+        <![CDATA[Test description: Motivo da rejeicao corresponde ao cenario.]]>
+        <![CDATA[Error message: Validacao especifica impedida pelo cabecalho: expected true to deeply equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: Validacao especifica impedida pelo cabecalho: expected true to deeply equal false
+   at Object.eval sandbox-script.js:3:17).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="D07c - Estado final" id="125188fd-1b91-4e89-88b4-177c9348426e" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta final HTTP 200" time="0.002" classname="D07CEstadoFinal"/>
+    <testcase name="Nenhum dataset criado ou removido" time="0.002" classname="D07CEstadoFinal"/>
+  </testsuite>
+  <testsuite name="D08a - Estado inicial" id="c4cd8e2d-2954-4d21-ba20-de143814cdc4" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta inicial HTTP 200" time="0.002" classname="D08AEstadoInicial"/>
+    <testcase name="Estado inicial registrado" time="0.002" classname="D08AEstadoInicial"/>
+  </testsuite>
+  <testsuite name="D08a - Upload invalido" id="8b36fbff-a32e-4b70-bf30-b2430c95de38" timestamp="2026-12-09T01:22:54.130Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Arquivo rejeitado com HTTP 4xx" time="0.002" classname="D08AUploadInvalido"/>
+    <testcase name="Resposta contem mensagem de erro" time="0.002" classname="D08AUploadInvalido"/>
+    <testcase name="Motivo da rejeicao corresponde ao cenario" time="0.002" classname="D08AUploadInvalido"/>
+  </testsuite>
+  <testsuite name="D08a - Estado final" id="c6837294-8dc4-4a48-9daa-26f885e1c160" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta final HTTP 200" time="0.002" classname="D08AEstadoFinal"/>
+    <testcase name="Nenhum dataset criado ou removido" time="0.002" classname="D08AEstadoFinal"/>
+  </testsuite>
+  <testsuite name="D08b - Estado inicial" id="2381d467-f7e4-46bc-9a55-39d50c1ac3b9" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta inicial HTTP 200" time="0.002" classname="D08BEstadoInicial"/>
+    <testcase name="Estado inicial registrado" time="0.002" classname="D08BEstadoInicial"/>
+  </testsuite>
+  <testsuite name="D08b - Upload invalido" id="1a3608d4-85b4-46f9-97a0-0f8b85b8ae9b" timestamp="2026-12-09T01:22:54.130Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Arquivo rejeitado com HTTP 4xx" time="0.002" classname="D08BUploadInvalido"/>
+    <testcase name="Resposta contem mensagem de erro" time="0.002" classname="D08BUploadInvalido"/>
+    <testcase name="Motivo da rejeicao corresponde ao cenario" time="0.002" classname="D08BUploadInvalido"/>
+  </testsuite>
+  <testsuite name="D08b - Estado final" id="ecde6090-5b83-4a19-9d5e-59f0cc933a18" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Consulta final HTTP 200" time="0.006" classname="D08BEstadoFinal"/>
+    <testcase name="Nenhum dataset criado ou removido" time="0.006" classname="D08BEstadoFinal"/>
+  </testsuite>
+  <testsuite name="D08c - Estado inicial" id="77e1021a-af58-4477-8722-e646122e74a9" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Consulta inicial HTTP 200" time="0.003" classname="D08CEstadoInicial"/>
+    <testcase name="Estado inicial registrado" time="0.003" classname="D08CEstadoInicial"/>
+  </testsuite>
+  <testsuite name="D08c - Upload invalido" id="510d037d-38e0-42fd-ac36-3f129ee4ba88" timestamp="2026-12-09T01:22:54.130Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Arquivo rejeitado com HTTP 4xx" time="0.004" classname="D08CUploadInvalido"/>
+    <testcase name="Resposta contem mensagem de erro" time="0.004" classname="D08CUploadInvalido"/>
+    <testcase name="Motivo da rejeicao corresponde ao cenario" time="0.004" classname="D08CUploadInvalido"/>
+  </testsuite>
+  <testsuite name="D08c - Estado final" id="ed25a680-1cd1-4c77-a846-9c1853f55368" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta final HTTP 200" time="0.002" classname="D08CEstadoFinal"/>
+    <testcase name="Nenhum dataset criado ou removido" time="0.002" classname="D08CEstadoFinal"/>
+  </testsuite>
+  <testsuite name="D08d - Estado inicial" id="09cac8f2-685a-4fb1-ab3d-84d4aaee7caa" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta inicial HTTP 200" time="0.002" classname="D08DEstadoInicial"/>
+    <testcase name="Estado inicial registrado" time="0.002" classname="D08DEstadoInicial"/>
+  </testsuite>
+  <testsuite name="D08d - Upload invalido" id="003054b6-7f51-47fa-8555-261c841ca8d0" timestamp="2026-12-09T01:22:54.130Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Arquivo rejeitado com HTTP 4xx" time="0.002" classname="D08DUploadInvalido"/>
+    <testcase name="Resposta contem mensagem de erro" time="0.002" classname="D08DUploadInvalido"/>
+    <testcase name="Motivo da rejeicao corresponde ao cenario" time="0.002" classname="D08DUploadInvalido"/>
+  </testsuite>
+  <testsuite name="D08d - Estado final" id="39f97491-f27a-4ff9-a933-5fd700421163" timestamp="2026-12-09T01:22:54.130Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Consulta final HTTP 200" time="0.002" classname="D08DEstadoFinal"/>
+    <testcase name="Nenhum dataset criado ou removido" time="0.002" classname="D08DEstadoFinal"/>
+  </testsuite>
+</testsuites>

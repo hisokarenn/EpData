@@ -1,0 +1,14 @@
+2026-12-09T10:39:32-04:00
+=== DATASETS ANTES DO UPLOAD ===
+id                                    label                             source_type  row_count
+------------------------------------  --------------------------------  -----------  ---------
+1420a759-c8c8-410f-bddb-63379c58a29f  file-1796800810606-421292260.csv  CSV          8        
+229fa028-fcfd-45da-9ee3-53e2a6f5df2a  file-1796823436287-387498643.csv  CSV          100      
+76f6d7e8-c81d-4c70-b322-528282d7c88b  file-1796779178542-891104311.csv  CSV          97       
+8bbfaeb3-d37e-46b1-8391-c25e3f2d0652  file-1796820550560-346446453.csv  CSV          100      
+c89f7510-46b2-4dba-a513-064d2a0ef27e  file-1796779374204-964611568.csv  CSV          97       
+e6f5df26-5773-4a58-8760-1e6da1f02c47  Teste CT-INT-08                   MANUAL       8        
+eb81b221-066b-4944-ac2d-e71e69d9f96a  file-1796822594154-552107525.csv  CSV          100      
+f960fb5d-9ea5-4025-84ff-076d283f775b  file-1796777008686-647051977.csv  CSV          97       
+=== ARQUIVOS TEMPORARIOS ===
+    17178   3528 -rw-rw-r--   1 gustavo-pena gustavo-pena  3610145 dez  9 02:31 backend/tmp/uploads/file-1796797889463-639122370.csv

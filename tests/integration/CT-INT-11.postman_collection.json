@@ -1,0 +1,178 @@
+{
+    "info": {
+        "name": "CT-INT-11 - Limite de 5 MB",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Importar D19",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "url": "http://localhost:3001/api/datasets/upload",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "file",
+                            "type": "file",
+                            "src": "tests/fixtures/D19.csv"
+                        }
+                    ]
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const body = pm.response.json();",
+                            "",
+                            "pm.test(\"D19 aceito - HTTP 200\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});",
+                            "",
+                            "pm.test(\"D19 importado com sucesso\", function () {",
+                            "    pm.expect(body.success).to.eql(true);",
+                            "});",
+                            "",
+                            "pm.test(\"D19 possui 1700000 valores\", function () {",
+                            "    pm.expect(body.datasetSummary.totalElementos)",
+                            "        .to.eql(1700000);",
+                            "});",
+                            "",
+                            "pm.test(\"Dataset D19 criado\", function () {",
+                            "    pm.expect(body.datasetSummary.id)",
+                            "        .to.be.a(\"string\");",
+                            "});",
+                            "",
+                            "pm.collectionVariables.set(",
+                            "    \"datasetId\", body.datasetSummary.id",
+                            ");"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Calcular D19",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "http://localhost:3001/api/datasets/{{datasetId}}/calcular",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"strategyType\": \"NAO_AGRUPADOS\", \"isAmostra\": false}"
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const body = pm.response.json();",
+                            "",
+                            "pm.test(\"Calculo D19 - HTTP 200\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});",
+                            "",
+                            "pm.test(\"Total de elementos correto\", function () {",
+                            "    pm.expect(body.dadosGerais.totalElementos)",
+                            "        .to.eql(1700000);",
+                            "});",
+                            "",
+                            "pm.test(\"Media correta\", function () {",
+                            "    pm.expect(body.dadosGerais.media)",
+                            "        .to.be.closeTo(50.5, 0.0001);",
+                            "});",
+                            "",
+                            "pm.test(\"Variancia populacional correta\", function () {",
+                            "    pm.expect(body.dadosGerais.variancia)",
+                            "        .to.be.closeTo(833.25, 0.0001);",
+                            "});",
+                            "",
+                            "console.log(\"Tempo de calculo:\", pm.response.responseTime);"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Importar D20 acima do limite",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "url": "http://localhost:3001/api/datasets/upload",
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "file",
+                            "type": "file",
+                            "src": "tests/fixtures/D20.csv"
+                        }
+                    ]
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const body = pm.response.json();",
+                            "",
+                            "pm.test(\"D20 rejeitado - HTTP 400\", function () {",
+                            "    pm.response.to.have.status(400);",
+                            "});",
+                            "",
+                            "pm.test(\"Mensagem clara sobre limite do arquivo\", function () {",
+                            "    pm.expect(body.message).to.match(/5\\s*MB/i);",
+                            "});",
+                            "",
+                            "pm.test(\"D20 nao foi importado\", function () {",
+                            "    pm.expect(body.datasetSummary).to.be.undefined;",
+                            "    pm.expect(body.success).not.to.eql(true);",
+                            "});",
+                            "",
+                            "console.log(\"Mensagem D20:\", body.message);"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Verificar disponibilidade do servidor",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": "http://localhost:3001/api/datasets/{{datasetId}}"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Servidor continua disponivel\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});",
+                            "",
+                            "pm.test(\"Dataset D19 permanece acessivel\", function () {",
+                            "    const body = pm.response.json();",
+                            "    pm.expect(body.dataset.rowCount).to.eql(1700000);",
+                            "});"
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

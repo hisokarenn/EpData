@@ -1,0 +1,68 @@
+{
+    "info": {
+        "name": "EpData - CT-INT-04",
+        "description": "Verificacao dos dados inseridos manualmente - RF01 e RF06",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3001/api"
+        },
+        {
+            "key": "datasetId",
+            "value": "f553c30e-929a-4fb7-8ba8-26ffb89d443e"
+        }
+    ],
+    "item": [
+        {
+            "name": "CT-INT-04 - Conferencia dos dados manuais",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/datasets"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const body = pm.response.json();",
+                            "const dataset = body.datasets.find(d => d.id === pm.variables.get('datasetId'));",
+                            "",
+                            "pm.test('HTTP 200', function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});",
+                            "",
+                            "pm.test('Consulta realizada com sucesso', function () {",
+                            "    pm.expect(body.success).to.eql(true);",
+                            "});",
+                            "",
+                            "pm.test('Dataset manual localizado', function () {",
+                            "    pm.expect(dataset).to.be.an('object');",
+                            "});",
+                            "",
+                            "pm.test('Tipo de entrada MANUAL confirmado', function () {",
+                            "    pm.expect(dataset.source_type).to.eql('MANUAL');",
+                            "});",
+                            "",
+                            "pm.test('Quantidade de linhas igual a 8', function () {",
+                            "    pm.expect(dataset.row_count).to.eql(8);",
+                            "});",
+                            "",
+                            "pm.test('Quantidade de colunas igual a 1', function () {",
+                            "    pm.expect(dataset.col_count).to.eql(1);",
+                            "});",
+                            "",
+                            "pm.test('Todos os 8 valores recebidos corretamente', function () {",
+                            "    const valores = JSON.parse(dataset.raw_data);",
+                            "    const esperado = [[2],[4],[4],[4],[5],[5],[7],[9]];",
+                            "    pm.expect(valores).to.deep.equal(esperado);",
+                            "});"
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

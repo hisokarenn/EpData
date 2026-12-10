@@ -1,0 +1,85 @@
+{
+    "info": {
+        "name": "EpData - CT-INT-05",
+        "description": "Verificacao da amostragem no servidor - RF04, RN03 e RF06",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3001/api"
+        },
+        {
+            "key": "datasetId",
+            "value": "127fe906-a1cf-4469-bb3f-1b582a01111f"
+        },
+        {
+            "key": "strategyType",
+            "value": "NAO_AGRUPADOS"
+        }
+    ],
+    "item": [
+        {
+            "name": "CT-INT-05 - Calculo amostral",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/datasets/{{datasetId}}/calcular",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"strategyType\":\"{{strategyType}}\",\"isAmostra\":true}"
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test('HTTP 200', function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});",
+                            "",
+                            "const body = pm.response.json();",
+                            "const dados = body.dadosGerais || {};",
+                            "",
+                            "pm.test('Calculo realizado com sucesso', function () {",
+                            "    pm.expect(body.success).to.eql(true);",
+                            "});",
+                            "",
+                            "pm.test('Tipo de calculo amostral confirmado', function () {",
+                            "    pm.expect(body.tipoDados).to.eql('Amostral (Dados Brutos)');",
+                            "});",
+                            "",
+                            "pm.test('Quantidade amostral disponibilizada', function () {",
+                            "    pm.expect(dados.totalElementos).to.be.a('number');",
+                            "});",
+                            "",
+                            "pm.test('Amostra possui exatamente 25 valores', function () {",
+                            "    pm.expect(dados.totalElementos).to.eql(25);",
+                            "});",
+                            "",
+                            "pm.test('Soma das frequencias igual a 25', function () {",
+                            "    const total = body.tabelaFrequencias.reduce((soma, item) => soma + item.fi, 0);",
+                            "    pm.expect(total).to.eql(25);",
+                            "});",
+                            "",
+                            "console.log('Populacao:', 100);",
+                            "console.log('Amostra esperada:', 25);",
+                            "console.log('Quantidade retornada:', dados.totalElementos);",
+                            "console.log('Media:', dados.media);",
+                            "console.log('Mediana:', dados.mediana);",
+                            "console.log('Variancia:', dados.variancia);",
+                            "console.log('Desvio padrao:', dados.desvioPadrao);"
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

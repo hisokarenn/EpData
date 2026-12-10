@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="EpData - CT-INT-05" tests="1" time="0.033">
+  <testsuite name="CT-INT-05 - Calculo amostral" id="86d3c176-a9e8-4c45-839f-1f4b42932d61" timestamp="2026-12-09T05:24:44.047Z" tests="3" failures="2" errors="0" time="0.033">
+    <testcase name="HTTP 200" time="0.033" classname="CtInt05CalculoAmostral"/>
+    <testcase name="Quantidade amostral disponibilizada" time="0.033" classname="CtInt05CalculoAmostral">
+      <failure type="AssertionFailure" message="expected undefined to be a number">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 1b9a53bd-bc81-4314-911c-025a3bd0f4e0.]]>
+        <![CDATA[Collection name: EpData - CT-INT-05.]]>
+        <![CDATA[Request name: CT-INT-05 - Calculo amostral.]]>
+        <![CDATA[Test description: Quantidade amostral disponibilizada.]]>
+        <![CDATA[Error message: expected undefined to be a number.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to be a number
+   at Object.eval sandbox-script.js:2:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="Amostra possui exatamente 25 valores" time="0.033" classname="CtInt05CalculoAmostral">
+      <failure type="AssertionFailure" message="expected undefined to deeply equal 25">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 1b9a53bd-bc81-4314-911c-025a3bd0f4e0.]]>
+        <![CDATA[Collection name: EpData - CT-INT-05.]]>
+        <![CDATA[Request name: CT-INT-05 - Calculo amostral.]]>
+        <![CDATA[Test description: Amostra possui exatamente 25 valores.]]>
+        <![CDATA[Error message: expected undefined to deeply equal 25.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to deeply equal 25
+   at Object.eval sandbox-script.js:3:1).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

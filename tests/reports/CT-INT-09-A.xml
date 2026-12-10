@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="CT-INT-09 - Isolamento entre sessoes" tests="4" time="0.075">
+  <testsuite name="Cliente A / A - Importar D02" id="8e2e0da4-830b-432e-b755-15f279087eee" timestamp="2026-12-09T13:23:14.115Z" tests="3" failures="0" errors="0" time="0.064">
+    <testcase name="Upload HTTP 200" time="0.064" classname="ClienteAAImportarD02"/>
+    <testcase name="D02 possui 100 valores" time="0.064" classname="ClienteAAImportarD02"/>
+    <testcase name="Dataset criado" time="0.064" classname="ClienteAAImportarD02"/>
+  </testsuite>
+  <testsuite name="Cliente A / A - Recuperar dataset" id="b70f77dd-f82f-4ba0-b4a5-c613e6f079ab" timestamp="2026-12-09T13:23:14.115Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Cliente A pode recuperar D02" time="0.004" classname="ClienteAARecuperarDataset"/>
+  </testsuite>
+  <testsuite name="Cliente A / A - Calcular populacao" id="f0297aaa-3856-4a94-a0d6-f8d6b00698ae" timestamp="2026-12-09T13:23:14.115Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Cliente A pode calcular D02" time="0.003" classname="ClienteAACalcularPopulacao"/>
+  </testsuite>
+  <testsuite name="Cliente A / A - Solicitar amostra" id="523c4cb1-4546-485f-87ea-0a876b206120" timestamp="2026-12-09T13:23:14.115Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Cliente A pode calcular D02" time="0.004" classname="ClienteAASolicitarAmostra"/>
+  </testsuite>
+</testsuites>

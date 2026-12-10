@@ -1,0 +1,4 @@
+2026-12-09T12:57:53-04:00
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                     
+LISTEN 0      511          0.0.0.0:3001      0.0.0.0:*    users:(("node-MainThread",pid=16192,fd=24))
+    PID                  STARTED CMD

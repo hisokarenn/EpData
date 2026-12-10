@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="EpData - CT-INT-05" tests="1" time="0.031">
+  <testsuite name="CT-INT-05 - Calculo amostral" id="9ca0053b-a024-4352-8349-de3b9f205ffd" timestamp="2026-12-09T05:26:58.733Z" tests="6" failures="2" errors="0" time="0.031">
+    <testcase name="HTTP 200" time="0.031" classname="CtInt05CalculoAmostral"/>
+    <testcase name="Calculo realizado com sucesso" time="0.031" classname="CtInt05CalculoAmostral"/>
+    <testcase name="Tipo de calculo amostral confirmado" time="0.031" classname="CtInt05CalculoAmostral"/>
+    <testcase name="Quantidade amostral disponibilizada" time="0.031" classname="CtInt05CalculoAmostral"/>
+    <testcase name="Amostra possui exatamente 25 valores" time="0.031" classname="CtInt05CalculoAmostral">
+      <failure type="AssertionFailure" message="expected 100 to deeply equal 25">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2097c17a-700a-4731-9fc0-b0ed45ffa7aa.]]>
+        <![CDATA[Collection name: EpData - CT-INT-05.]]>
+        <![CDATA[Request name: CT-INT-05 - Calculo amostral.]]>
+        <![CDATA[Test description: Amostra possui exatamente 25 valores.]]>
+        <![CDATA[Error message: expected 100 to deeply equal 25.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 100 to deeply equal 25
+   at Object.eval sandbox-script.js:5:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="Soma das frequencias igual a 25" time="0.031" classname="CtInt05CalculoAmostral">
+      <failure type="AssertionFailure" message="expected 100 to deeply equal 25">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 2097c17a-700a-4731-9fc0-b0ed45ffa7aa.]]>
+        <![CDATA[Collection name: EpData - CT-INT-05.]]>
+        <![CDATA[Request name: CT-INT-05 - Calculo amostral.]]>
+        <![CDATA[Test description: Soma das frequencias igual a 25.]]>
+        <![CDATA[Error message: expected 100 to deeply equal 25.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 100 to deeply equal 25
+   at Object.eval sandbox-script.js:6:1).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

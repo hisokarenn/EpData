@@ -1,0 +1,288 @@
+{
+    "info": {
+        "name": "CT-INT-09 - Isolamento entre sessoes",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Cliente A",
+            "item": [
+                {
+                    "name": "A - Importar D02",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": "http://localhost:3001/api/datasets/upload",
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "file",
+                                    "type": "file",
+                                    "src": "tests/fixtures/D02semCabecalho.csv"
+                                }
+                            ]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const body = pm.response.json();",
+                                    "",
+                                    "pm.test(\"Upload HTTP 200\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"D02 possui 100 valores\", function () {",
+                                    "    pm.expect(body.datasetSummary.totalElementos).to.eql(100);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"Dataset criado\", function () {",
+                                    "    pm.expect(body.datasetSummary.id).to.be.a(\"string\");",
+                                    "});",
+                                    "",
+                                    "pm.environment.set(\"datasetId\", body.datasetSummary.id);",
+                                    "console.log(\"Dataset da sessao A:\", body.datasetSummary.id);"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "A - Recuperar dataset",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": "http://localhost:3001/api/datasets/{{datasetId}}"
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test(\"Cliente A pode recuperar D02\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "",
+                                    "    const body = pm.response.json();",
+                                    "",
+                                    "    pm.expect(body.dataset.values).to.eql(",
+                                    "        Array.from({length: 100}, (_, i) => [i + 1])",
+                                    "    );",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "A - Calcular populacao",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "http://localhost:3001/api/datasets/{{datasetId}}/calcular",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"strategyType\": \"NAO_AGRUPADOS\", \"isAmostra\": false}"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test(\"Cliente A pode calcular D02\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "",
+                                    "    const body = pm.response.json();",
+                                    "",
+                                    "    pm.expect(body.success).to.eql(true);",
+                                    "    pm.expect(body.dadosGerais).to.be.an(\"object\");",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "A - Solicitar amostra",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "http://localhost:3001/api/datasets/{{datasetId}}/calcular",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"strategyType\": \"NAO_AGRUPADOS\", \"isAmostra\": true}"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test(\"Cliente A pode calcular D02\", function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "",
+                                    "    const body = pm.response.json();",
+                                    "",
+                                    "    pm.expect(body.success).to.eql(true);",
+                                    "    pm.expect(body.dadosGerais).to.be.an(\"object\");",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Cliente B",
+            "item": [
+                {
+                    "name": "B - Tentar recuperar dataset de A",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": "http://localhost:3001/api/datasets/{{datasetId}}"
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test(\"Acesso de B deve ser negado\", function () {",
+                                    "    pm.expect(pm.response.code).to.be.oneOf([401, 403, 404]);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"B nao deve receber dados ou resultados de A\", function () {",
+                                    "    let body = {};",
+                                    "",
+                                    "    try {",
+                                    "        body = pm.response.json();",
+                                    "    } catch (e) {}",
+                                    "",
+                                    "    pm.expect(body.success).not.to.eql(true);",
+                                    "    pm.expect(body.dataset).to.be.undefined;",
+                                    "    pm.expect(body.dadosGerais).to.be.undefined;",
+                                    "    pm.expect(body.tabelaFrequencias).to.be.undefined;",
+                                    "    pm.expect(body.values).to.be.undefined;",
+                                    "});",
+                                    "",
+                                    "console.log(\"HTTP recebido pelo cliente B:\", pm.response.code);"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "B - Tentar calcular dados de A",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "http://localhost:3001/api/datasets/{{datasetId}}/calcular",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"strategyType\": \"NAO_AGRUPADOS\", \"isAmostra\": false}"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test(\"Acesso de B deve ser negado\", function () {",
+                                    "    pm.expect(pm.response.code).to.be.oneOf([401, 403, 404]);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"B nao deve receber dados ou resultados de A\", function () {",
+                                    "    let body = {};",
+                                    "",
+                                    "    try {",
+                                    "        body = pm.response.json();",
+                                    "    } catch (e) {}",
+                                    "",
+                                    "    pm.expect(body.success).not.to.eql(true);",
+                                    "    pm.expect(body.dataset).to.be.undefined;",
+                                    "    pm.expect(body.dadosGerais).to.be.undefined;",
+                                    "    pm.expect(body.tabelaFrequencias).to.be.undefined;",
+                                    "    pm.expect(body.values).to.be.undefined;",
+                                    "});",
+                                    "",
+                                    "console.log(\"HTTP recebido pelo cliente B:\", pm.response.code);"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "B - Tentar solicitar amostra de A",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": "http://localhost:3001/api/datasets/{{datasetId}}/calcular",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"strategyType\": \"NAO_AGRUPADOS\", \"isAmostra\": true}"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test(\"Acesso de B deve ser negado\", function () {",
+                                    "    pm.expect(pm.response.code).to.be.oneOf([401, 403, 404]);",
+                                    "});",
+                                    "",
+                                    "pm.test(\"B nao deve receber dados ou resultados de A\", function () {",
+                                    "    let body = {};",
+                                    "",
+                                    "    try {",
+                                    "        body = pm.response.json();",
+                                    "    } catch (e) {}",
+                                    "",
+                                    "    pm.expect(body.success).not.to.eql(true);",
+                                    "    pm.expect(body.dataset).to.be.undefined;",
+                                    "    pm.expect(body.dadosGerais).to.be.undefined;",
+                                    "    pm.expect(body.tabelaFrequencias).to.be.undefined;",
+                                    "    pm.expect(body.values).to.be.undefined;",
+                                    "});",
+                                    "",
+                                    "console.log(\"HTTP recebido pelo cliente B:\", pm.response.code);"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

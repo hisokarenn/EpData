@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="CT-INT-11 - Limite de 5 MB" tests="4" time="2.938">
+  <testsuite name="Importar D19" id="81b3e891-36f9-4f05-a62c-78f04e610310" timestamp="2026-12-09T16:36:25.852Z" tests="4" failures="0" errors="0" time="1.561">
+    <testcase name="D19 aceito - HTTP 200" time="1.561" classname="ImportarD19"/>
+    <testcase name="D19 importado com sucesso" time="1.561" classname="ImportarD19"/>
+    <testcase name="D19 possui 1700000 valores" time="1.561" classname="ImportarD19"/>
+    <testcase name="Dataset D19 criado" time="1.561" classname="ImportarD19"/>
+  </testsuite>
+  <testsuite name="Calcular D19" id="4ccbdb74-98fd-4f10-bf7d-74d9d545c41c" timestamp="2026-12-09T16:36:25.852Z" tests="4" failures="0" errors="0" time="1.021">
+    <testcase name="Calculo D19 - HTTP 200" time="1.021" classname="CalcularD19"/>
+    <testcase name="Total de elementos correto" time="1.021" classname="CalcularD19"/>
+    <testcase name="Media correta" time="1.021" classname="CalcularD19"/>
+    <testcase name="Variancia populacional correta" time="1.021" classname="CalcularD19"/>
+  </testsuite>
+  <testsuite name="Importar D20 acima do limite" id="65547cfc-04d0-469b-9786-4426305a2e56" timestamp="2026-12-09T16:36:25.852Z" tests="3" failures="0" errors="0" time="0.019">
+    <testcase name="D20 rejeitado - HTTP 400" time="0.019" classname="ImportarD20AcimaDoLimite"/>
+    <testcase name="Mensagem clara sobre limite do arquivo" time="0.019" classname="ImportarD20AcimaDoLimite"/>
+    <testcase name="D20 nao foi importado" time="0.019" classname="ImportarD20AcimaDoLimite"/>
+  </testsuite>
+  <testsuite name="Verificar disponibilidade do servidor" id="d26addf1-c668-490d-b6bf-915bdf626598" timestamp="2026-12-09T16:36:25.852Z" tests="2" failures="0" errors="0" time="0.337">
+    <testcase name="Servidor continua disponivel" time="0.337" classname="VerificarDisponibilidadeDoServidor"/>
+    <testcase name="Dataset D19 permanece acessivel" time="0.337" classname="VerificarDisponibilidadeDoServidor"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="EpData - CT-INT-03" tests="1" time="0.032">
+  <testsuite name="CT-INT-03 - Conferencia dos dados XLSX" id="7e7c8132-40a2-4e68-8122-28ce153b9da9" timestamp="2026-12-09T02:16:31.251Z" tests="7" failures="0" errors="0" time="0.032">
+    <testcase name="HTTP 200" time="0.032" classname="CtInt03ConferenciaDosDadosXlsx"/>
+    <testcase name="Consulta realizada com sucesso" time="0.032" classname="CtInt03ConferenciaDosDadosXlsx"/>
+    <testcase name="Dataset importado localizado" time="0.032" classname="CtInt03ConferenciaDosDadosXlsx"/>
+    <testcase name="Formato XLSX confirmado" time="0.032" classname="CtInt03ConferenciaDosDadosXlsx"/>
+    <testcase name="Quantidade de linhas igual a 100" time="0.032" classname="CtInt03ConferenciaDosDadosXlsx"/>
+    <testcase name="Quantidade de colunas igual a 1" time="0.032" classname="CtInt03ConferenciaDosDadosXlsx"/>
+    <testcase name="Todos os 100 valores importados corretamente" time="0.032" classname="CtInt03ConferenciaDosDadosXlsx"/>
+  </testsuite>
+</testsuites>

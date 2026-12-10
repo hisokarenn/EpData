@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="EpData - CT-INT-04" tests="1" time="0.029">
+  <testsuite name="CT-INT-04 - Conferencia dos dados manuais" id="6ea914c1-c18c-4232-99df-990438275fb9" timestamp="2026-12-09T04:13:33.267Z" tests="7" failures="0" errors="0" time="0.029">
+    <testcase name="HTTP 200" time="0.029" classname="CtInt04ConferenciaDosDadosManuais"/>
+    <testcase name="Consulta realizada com sucesso" time="0.029" classname="CtInt04ConferenciaDosDadosManuais"/>
+    <testcase name="Dataset manual localizado" time="0.029" classname="CtInt04ConferenciaDosDadosManuais"/>
+    <testcase name="Tipo de entrada MANUAL confirmado" time="0.029" classname="CtInt04ConferenciaDosDadosManuais"/>
+    <testcase name="Quantidade de linhas igual a 8" time="0.029" classname="CtInt04ConferenciaDosDadosManuais"/>
+    <testcase name="Quantidade de colunas igual a 1" time="0.029" classname="CtInt04ConferenciaDosDadosManuais"/>
+    <testcase name="Todos os 8 valores recebidos corretamente" time="0.029" classname="CtInt04ConferenciaDosDadosManuais"/>
+  </testsuite>
+</testsuites>

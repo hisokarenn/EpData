@@ -1,0 +1,10 @@
+2026-12-09T08:47:00-04:00
+=== DATASET MANUAL APOS ENCERRAMENTO ===
+id                                    label            source_type  row_count  raw_data                         
+------------------------------------  ---------------  -----------  ---------  ---------------------------------
+e6f5df26-5773-4a58-8760-1e6da1f02c47  Teste CT-INT-08  MANUAL       8          [[2],[4],[4],[4],[5],[5],[7],[9]]
+=== CONSULTA API ===
+{"success":true,"dataset":{"id":"e6f5df26-5773-4a58-8760-1e6da1f02c47","label":"Teste CT-INT-08","sourceType":"MANUAL","rowCount":8,"colCount":1,"values":[[2],[4],[4],[4],[5],[5],[7],[9]]}}
+HTTP: 200
+=== ARQUIVOS TEMPORARIOS ===
+    17178   3528 -rw-rw-r--   1 gustavo-pena gustavo-pena  3610145 dez  9 02:31 backend/tmp/uploads/file-1796797889463-639122370.csv

@@ -1,0 +1,114 @@
+
+{
+  "info": {
+    "name": "EpData - CT-INT-01",
+    "description": "Contrato da API de upload com arquivo valido - RF02",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001/api"
+    },
+    {
+      "key": "datasetId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "CT-INT-01 - Upload do D02",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/datasets/upload",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "tests/fixtures/D02.csv"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let body = {};",
+              "pm.collectionVariables.unset('datasetId');",
+              "",
+              "pm.test('CT-INT-01 - Status HTTP 2xx', function () {",
+              "    pm.expect(pm.response.code).to.be.within(200, 299);",
+              "});",
+              "",
+              "pm.test('CT-INT-01 - Resposta inferior a 2000 ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test('CT-INT-01 - Corpo JSON valido', function () {",
+              "    body = pm.response.json();",
+              "    pm.expect(body).to.be.an('object');",
+              "});",
+              "",
+              "pm.test('CT-INT-01 - Contrato da resposta', function () {",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    pm.expect(body.datasetSummary).to.be.an('object');",
+              "    pm.expect(body.datasetSummary.id).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "pm.test('CT-INT-01 - Quantidade de valores igual a 100', function () {",
+              "    pm.expect(body.datasetSummary).to.be.an('object');",
+              "    pm.expect(body.datasetSummary.totalElementos).to.eql(100);",
+              "    pm.expect(body.datasetSummary.linhas).to.eql(100);",
+              "});",
+              "",
+              "console.log('Status HTTP:', pm.response.code);",
+              "console.log('Tempo de resposta:', pm.response.responseTime, 'ms');",
+              "console.log('Corpo:', pm.response.text());",
+              "",
+              "if (pm.response.code >= 200 && pm.response.code < 300 && body.datasetSummary && body.datasetSummary.id) {",
+              "    pm.collectionVariables.set('datasetId', body.datasetSummary.id);",
+              "} else {",
+              "    console.log('Consulta dos valores bloqueada: upload sem sucesso ou sem ID.');",
+              "    pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT-INT-01 - Conferencia dos valores importados",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/datasets/{{datasetId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CT-INT-01 - Consulta HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('CT-INT-01 - Todos os 100 valores estao corretos', function () {",
+              "    const body = pm.response.json();",
+              "    const expected = Array.from({length: 100}, (_, i) => [i + 1]);",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.dataset.rowCount).to.eql(100);",
+              "    pm.expect(body.dataset.values).to.deep.equal(expected);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

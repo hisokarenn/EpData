@@ -1,0 +1,100 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: tests/integration/CT-INT-12.k6.js
+        output: json (tests/reports/CT-INT-12.json)
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 4m40s max duration (incl. graceful stop):
+              * uploads_simultaneos: 1 iterations for each of 2 VUs (maxDuration: 4m10s, gracefulStop: 30s)
+
+
+running (0m01.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+uploads_simultaneos   [   0% ] 2 VUs  0m01.0s/4m10s  0/2 iters, 1 per VU
+
+running (0m02.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+uploads_simultaneos   [   0% ] 2 VUs  0m02.0s/4m10s  0/2 iters, 1 per VU
+
+running (0m03.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+uploads_simultaneos   [   0% ] 2 VUs  0m03.0s/4m10s  0/2 iters, 1 per VU
+
+running (0m04.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+uploads_simultaneos   [   0% ] 2 VUs  0m04.0s/4m10s  0/2 iters, 1 per VU
+
+running (0m05.0s), 1/2 VUs, 1 complete and 0 interrupted iterations
+uploads_simultaneos   [  50% ] 2 VUs  0m05.0s/4m10s  1/2 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    erros_5xx
+    ✓ 'count==0' count=0
+
+    sessoes_concluidas
+    ✓ 'count==2' count=2
+
+    tempo_total_sessao
+    ✓ 'max<=120000' max=5.17s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 20      3.862549/s
+    checks_succeeded...: 100.00% 20 out of 20
+    checks_failed......: 0.00%   0 out of 20
+
+    ✓ A - Upload HTTP 200
+    ✓ A - Importacao bem-sucedida
+    ✓ A - Total de 1700000 valores
+    ✓ A - Dataset criado
+    ✓ B - Upload HTTP 200
+    ✓ B - Importacao bem-sucedida
+    ✓ B - Total de 1700000 valores
+    ✓ B - Dataset criado
+    ✓ A - Calculo HTTP 200
+    ✓ A - Calculo bem-sucedido
+    ✓ A - Total de elementos correto
+    ✓ A - Media correta
+    ✓ A - Variancia correta
+    ✓ A - Tempo total ate 120s
+    ✓ B - Calculo HTTP 200
+    ✓ B - Calculo bem-sucedido
+    ✓ B - Total de elementos correto
+    ✓ B - Media correta
+    ✓ B - Variancia correta
+    ✓ B - Tempo total ate 120s
+
+    CUSTOM
+    erros_5xx......................: 0      0/s
+    sessoes_concluidas.............: 2      0.386255/s
+    tempo_total_sessao.............: avg=4.58s min=3.99s med=4.58s max=5.17s p(90)=5.06s p(95)=5.11s
+
+    HTTP
+    http_req_duration..............: avg=2.28s min=1.22s med=2.48s max=2.96s p(90)=2.9s  p(95)=2.93s
+      { expected_response:true }...: avg=2.28s min=1.22s med=2.48s max=2.96s p(90)=2.9s  p(95)=2.93s
+    http_req_failed................: 0.00%  0 out of 4
+    http_reqs......................: 4      0.77251/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.58s min=3.99s med=4.58s max=5.17s p(90)=5.05s p(95)=5.11s
+    iterations.....................: 2      0.386255/s
+    vus............................: 1      min=1      max=2
+    vus_max........................: 2      min=2      max=2
+
+    NETWORK
+    data_received..................: 11 kB  2.1 kB/s
+    data_sent......................: 9.9 MB 1.9 MB/s
+
+
+
+
+running (0m05.2s), 0/2 VUs, 2 complete and 0 interrupted iterations
+uploads_simultaneos ✓ [ 100% ] 2 VUs  0m05.2s/4m10s  2/2 iters, 1 per VU

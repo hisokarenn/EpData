@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="EpData - CT-INT-01" tests="1" time="0.039">
+  <testsuite name="CT-INT-01 - Upload do D02" id="5a0d7323-42f5-4085-b691-e74288a9187e" timestamp="2026-12-08T22:01:42.499Z" tests="5" failures="3" errors="0" time="0.039">
+    <testcase name="CT-INT-01 - Status HTTP 2xx" time="0.039" classname="CtInt01UploadDoD02">
+      <failure type="AssertionFailure" message="expected 422 to be within 200..299">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 7d6035db-7eda-4d98-a973-60da1db233fa.]]>
+        <![CDATA[Collection name: EpData - CT-INT-01.]]>
+        <![CDATA[Request name: CT-INT-01 - Upload do D02.]]>
+        <![CDATA[Test description: CT-INT-01 - Status HTTP 2xx.]]>
+        <![CDATA[Error message: expected 422 to be within 200..299.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 422 to be within 200..299
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="CT-INT-01 - Resposta inferior a 2000 ms" time="0.039" classname="CtInt01UploadDoD02"/>
+    <testcase name="CT-INT-01 - Corpo JSON valido" time="0.039" classname="CtInt01UploadDoD02"/>
+    <testcase name="CT-INT-01 - Contrato da resposta" time="0.039" classname="CtInt01UploadDoD02">
+      <failure type="AssertionFailure" message="expected undefined to deeply equal true">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 7d6035db-7eda-4d98-a973-60da1db233fa.]]>
+        <![CDATA[Collection name: EpData - CT-INT-01.]]>
+        <![CDATA[Request name: CT-INT-01 - Upload do D02.]]>
+        <![CDATA[Test description: CT-INT-01 - Contrato da resposta.]]>
+        <![CDATA[Error message: expected undefined to deeply equal true.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to deeply equal true
+   at Object.eval sandbox-script.js:4:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="CT-INT-01 - Quantidade de valores igual a 100" time="0.039" classname="CtInt01UploadDoD02">
+      <failure type="AssertionFailure" message="expected undefined to be an object">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 7d6035db-7eda-4d98-a973-60da1db233fa.]]>
+        <![CDATA[Collection name: EpData - CT-INT-01.]]>
+        <![CDATA[Request name: CT-INT-01 - Upload do D02.]]>
+        <![CDATA[Test description: CT-INT-01 - Quantidade de valores igual a 100.]]>
+        <![CDATA[Error message: expected undefined to be an object.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to be an object
+   at Object.eval sandbox-script.js:5:1).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

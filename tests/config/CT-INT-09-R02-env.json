@@ -1,0 +1,14 @@
+{
+  "id": "56de1b53-df02-485b-b952-e9311fcef9e7",
+  "values": [
+    {
+      "type": "any",
+      "value": "229fa028-fcfd-45da-9ee3-53e2a6f5df2a",
+      "key": "datasetId"
+    }
+  ],
+  "name": "environment",
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-12-09T13:37:16.389Z",
+  "_postman_exported_using": "Newman/6.2.3"
+}

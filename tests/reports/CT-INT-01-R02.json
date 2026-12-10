@@ -1,0 +1,1526 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "5a0d7323-42f5-4085-b691-e74288a9187e",
+        "name": "CT-INT-01 - Upload do D02",
+        "request": {
+          "url": {
+            "path": [
+              "datasets",
+              "upload"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "POST",
+          "body": {
+            "mode": "formdata",
+            "formdata": [
+              {
+                "key": "file",
+                "type": "file",
+                "src": "tests/fixtures/D02.csv"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+              "type": "text/javascript",
+              "exec": [
+                "let body = {};",
+                "pm.collectionVariables.unset('datasetId');",
+                "",
+                "pm.test('CT-INT-01 - Status HTTP 2xx', function () {",
+                "    pm.expect(pm.response.code).to.be.within(200, 299);",
+                "});",
+                "",
+                "pm.test('CT-INT-01 - Resposta inferior a 2000 ms', function () {",
+                "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                "});",
+                "",
+                "pm.test('CT-INT-01 - Corpo JSON valido', function () {",
+                "    body = pm.response.json();",
+                "    pm.expect(body).to.be.an('object');",
+                "});",
+                "",
+                "pm.test('CT-INT-01 - Contrato da resposta', function () {",
+                "    pm.expect(body.success).to.eql(true);",
+                "    pm.expect(body.message).to.be.a('string');",
+                "    pm.expect(body.datasetSummary).to.be.an('object');",
+                "    pm.expect(body.datasetSummary.id).to.be.a('string').and.not.empty;",
+                "});",
+                "",
+                "pm.test('CT-INT-01 - Quantidade de valores igual a 100', function () {",
+                "    pm.expect(body.datasetSummary).to.be.an('object');",
+                "    pm.expect(body.datasetSummary.totalElementos).to.eql(100);",
+                "    pm.expect(body.datasetSummary.linhas).to.eql(100);",
+                "});",
+                "",
+                "console.log('Status HTTP:', pm.response.code);",
+                "console.log('Tempo de resposta:', pm.response.responseTime, 'ms');",
+                "console.log('Corpo:', pm.response.text());",
+                "",
+                "if (pm.response.code >= 200 && pm.response.code < 300 && body.datasetSummary && body.datasetSummary.id) {",
+                "    pm.collectionVariables.set('datasetId', body.datasetSummary.id);",
+                "} else {",
+                "    console.log('Consulta dos valores bloqueada: upload sem sucesso ou sem ID.');",
+                "    pm.execution.setNextRequest(null);",
+                "}"
+              ],
+              "_lastExecutionId": "dbce4865-8609-498a-a703-cc1054d3e21b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "f5469e64-e85c-468f-8540-a1db01ae6b9b",
+        "name": "CT-INT-01 - Conferencia dos valores importados",
+        "request": {
+          "url": {
+            "path": [
+              "datasets",
+              "{{datasetId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "dad995b2-1f14-45e3-82f4-2131ea2f5ad0",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('CT-INT-01 - Consulta HTTP 200', function () {",
+                "    pm.response.to.have.status(200);",
+                "});",
+                "",
+                "pm.test('CT-INT-01 - Todos os 100 valores estao corretos', function () {",
+                "    const body = pm.response.json();",
+                "    const expected = Array.from({length: 100}, (_, i) => [i + 1]);",
+                "    pm.expect(body.success).to.eql(true);",
+                "    pm.expect(body.dataset.rowCount).to.eql(100);",
+                "    pm.expect(body.dataset.values).to.deep.equal(expected);",
+                "});"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://localhost:3001/api",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "datasetId"
+      }
+    ],
+    "info": {
+      "_postman_id": "7d6035db-7eda-4d98-a973-60da1db233fa",
+      "name": "EpData - CT-INT-01",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Contrato da API de upload com arquivo valido - RF02",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "72997646-f973-4a34-9178-b46aaffbb80e",
+    "values": []
+  },
+  "globals": {
+    "id": "78f2213a-5ffd-42c3-8fe4-b30f7abbcd5a",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 5,
+        "pending": 0,
+        "failed": 3
+      },
+      "testScripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 39,
+      "responseMin": 39,
+      "responseMax": 39,
+      "responseSd": 0,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796767302499,
+      "completed": 1796767302582
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 2,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "35061659-a6a7-428e-b8ff-0ff537aed936",
+          "httpRequestId": "306a36a5-a096-44f7-9959-8d2c7bd9499c"
+        },
+        "item": {
+          "id": "5a0d7323-42f5-4085-b691-e74288a9187e",
+          "name": "CT-INT-01 - Upload do D02",
+          "request": {
+            "url": {
+              "path": [
+                "datasets",
+                "upload"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "tests/fixtures/D02.csv"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {};",
+                  "pm.collectionVariables.unset('datasetId');",
+                  "",
+                  "pm.test('CT-INT-01 - Status HTTP 2xx', function () {",
+                  "    pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Resposta inferior a 2000 ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Corpo JSON valido', function () {",
+                  "    body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('object');",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Contrato da resposta', function () {",
+                  "    pm.expect(body.success).to.eql(true);",
+                  "    pm.expect(body.message).to.be.a('string');",
+                  "    pm.expect(body.datasetSummary).to.be.an('object');",
+                  "    pm.expect(body.datasetSummary.id).to.be.a('string').and.not.empty;",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Quantidade de valores igual a 100', function () {",
+                  "    pm.expect(body.datasetSummary).to.be.an('object');",
+                  "    pm.expect(body.datasetSummary.totalElementos).to.eql(100);",
+                  "    pm.expect(body.datasetSummary.linhas).to.eql(100);",
+                  "});",
+                  "",
+                  "console.log('Status HTTP:', pm.response.code);",
+                  "console.log('Tempo de resposta:', pm.response.responseTime, 'ms');",
+                  "console.log('Corpo:', pm.response.text());",
+                  "",
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && body.datasetSummary && body.datasetSummary.id) {",
+                  "    pm.collectionVariables.set('datasetId', body.datasetSummary.id);",
+                  "} else {",
+                  "    console.log('Consulta dos valores bloqueada: upload sem sucesso ou sem ID.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ],
+                "_lastExecutionId": "dbce4865-8609-498a-a703-cc1054d3e21b"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3001",
+            "path": [
+              "api",
+              "datasets",
+              "upload"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "01f1febb-b5e9-4e77-b380-82bd81e4dd01",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "502",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "formdata",
+            "formdata": [
+              {
+                "key": "file",
+                "type": "file",
+                "src": "tests/fixtures/D02.csv"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "76393638-146b-4e23-8d46-13c5d86bb4f4",
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Resource-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Origin-Agent-Cluster",
+              "value": "?1"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-DNS-Prefetch-Control",
+              "value": "off"
+            },
+            {
+              "key": "X-Download-Options",
+              "value": "noopen"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "X-Permitted-Cross-Domain-Policies",
+              "value": "none"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "203"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"cb-zzn4pWc06jdL1SgwHj6T4ylM40g\""
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 08 Dec 2026 22:01:42 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              66,
+              97,
+              115,
+              101,
+              32,
+              100,
+              101,
+              32,
+              100,
+              97,
+              100,
+              111,
+              115,
+              32,
+              110,
+              195,
+              163,
+              111,
+              32,
+              116,
+              114,
+              97,
+              116,
+              97,
+              100,
+              97,
+              32,
+              100,
+              101,
+              116,
+              101,
+              99,
+              116,
+              97,
+              100,
+              97,
+              46,
+              92,
+              110,
+              86,
+              97,
+              108,
+              111,
+              114,
+              32,
+              105,
+              110,
+              118,
+              195,
+              161,
+              108,
+              105,
+              100,
+              111,
+              32,
+              101,
+              110,
+              99,
+              111,
+              110,
+              116,
+              114,
+              97,
+              100,
+              111,
+              58,
+              32,
+              39,
+              118,
+              97,
+              108,
+              111,
+              114,
+              101,
+              115,
+              39,
+              46,
+              92,
+              110,
+              79,
+              32,
+              115,
+              105,
+              115,
+              116,
+              101,
+              109,
+              97,
+              32,
+              97,
+              99,
+              101,
+              105,
+              116,
+              97,
+              32,
+              97,
+              112,
+              101,
+              110,
+              97,
+              115,
+              32,
+              100,
+              97,
+              116,
+              97,
+              115,
+              101,
+              116,
+              115,
+              32,
+              112,
+              114,
+              101,
+              118,
+              105,
+              97,
+              109,
+              101,
+              110,
+              116,
+              101,
+              32,
+              116,
+              114,
+              97,
+              116,
+              97,
+              100,
+              111,
+              115,
+              32,
+              99,
+              111,
+              110,
+              116,
+              101,
+              110,
+              100,
+              111,
+              32,
+              101,
+              120,
+              99,
+              108,
+              117,
+              115,
+              105,
+              118,
+              97,
+              109,
+              101,
+              110,
+              116,
+              101,
+              32,
+              118,
+              97,
+              108,
+              111,
+              114,
+              101,
+              115,
+              32,
+              110,
+              117,
+              109,
+              195,
+              169,
+              114,
+              105,
+              99,
+              111,
+              115,
+              46,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 39,
+          "responseSize": 203
+        },
+        "id": "5a0d7323-42f5-4085-b691-e74288a9187e",
+        "assertions": [
+          {
+            "assertion": "CT-INT-01 - Status HTTP 2xx",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "CT-INT-01 - Status HTTP 2xx",
+              "message": "expected 422 to be within 200..299",
+              "stack": "AssertionError: expected 422 to be within 200..299\n   at Object.eval sandbox-script.js:1:1)"
+            }
+          },
+          {
+            "assertion": "CT-INT-01 - Resposta inferior a 2000 ms",
+            "skipped": false
+          },
+          {
+            "assertion": "CT-INT-01 - Corpo JSON valido",
+            "skipped": false
+          },
+          {
+            "assertion": "CT-INT-01 - Contrato da resposta",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 3,
+              "test": "CT-INT-01 - Contrato da resposta",
+              "message": "expected undefined to deeply equal true",
+              "stack": "AssertionError: expected undefined to deeply equal true\n   at Object.eval sandbox-script.js:4:1)"
+            }
+          },
+          {
+            "assertion": "CT-INT-01 - Quantidade de valores igual a 100",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 4,
+              "test": "CT-INT-01 - Quantidade de valores igual a 100",
+              "message": "expected undefined to be an object",
+              "stack": "AssertionError: expected undefined to be an object\n   at Object.eval sandbox-script.js:5:1)"
+            }
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 203
+    },
+    "failures": [
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "CT-INT-01 - Status HTTP 2xx",
+          "message": "expected 422 to be within 200..299",
+          "stack": "AssertionError: expected 422 to be within 200..299\n   at Object.eval sandbox-script.js:1:1)",
+          "checksum": "e5aedc4b1a8535ab302a149c78e38f3f",
+          "id": "6855eec3-61b0-45c9-a2aa-cc94268f8bf1",
+          "timestamp": 1796767302569,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 1,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:0 in test-script",
+        "source": {
+          "id": "5a0d7323-42f5-4085-b691-e74288a9187e",
+          "name": "CT-INT-01 - Upload do D02",
+          "request": {
+            "url": {
+              "path": [
+                "datasets",
+                "upload"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "tests/fixtures/D02.csv"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {};",
+                  "pm.collectionVariables.unset('datasetId');",
+                  "",
+                  "pm.test('CT-INT-01 - Status HTTP 2xx', function () {",
+                  "    pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Resposta inferior a 2000 ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Corpo JSON valido', function () {",
+                  "    body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('object');",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Contrato da resposta', function () {",
+                  "    pm.expect(body.success).to.eql(true);",
+                  "    pm.expect(body.message).to.be.a('string');",
+                  "    pm.expect(body.datasetSummary).to.be.an('object');",
+                  "    pm.expect(body.datasetSummary.id).to.be.a('string').and.not.empty;",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Quantidade de valores igual a 100', function () {",
+                  "    pm.expect(body.datasetSummary).to.be.an('object');",
+                  "    pm.expect(body.datasetSummary.totalElementos).to.eql(100);",
+                  "    pm.expect(body.datasetSummary.linhas).to.eql(100);",
+                  "});",
+                  "",
+                  "console.log('Status HTTP:', pm.response.code);",
+                  "console.log('Tempo de resposta:', pm.response.responseTime, 'ms');",
+                  "console.log('Corpo:', pm.response.text());",
+                  "",
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && body.datasetSummary && body.datasetSummary.id) {",
+                  "    pm.collectionVariables.set('datasetId', body.datasetSummary.id);",
+                  "} else {",
+                  "    console.log('Consulta dos valores bloqueada: upload sem sucesso ou sem ID.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ],
+                "_lastExecutionId": "dbce4865-8609-498a-a703-cc1054d3e21b"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "5a0d7323-42f5-4085-b691-e74288a9187e",
+              "name": "CT-INT-01 - Upload do D02",
+              "request": {
+                "url": {
+                  "path": [
+                    "datasets",
+                    "upload"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "tests/fixtures/D02.csv"
+                    }
+                  ]
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let body = {};",
+                      "pm.collectionVariables.unset('datasetId');",
+                      "",
+                      "pm.test('CT-INT-01 - Status HTTP 2xx', function () {",
+                      "    pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Resposta inferior a 2000 ms', function () {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Corpo JSON valido', function () {",
+                      "    body = pm.response.json();",
+                      "    pm.expect(body).to.be.an('object');",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Contrato da resposta', function () {",
+                      "    pm.expect(body.success).to.eql(true);",
+                      "    pm.expect(body.message).to.be.a('string');",
+                      "    pm.expect(body.datasetSummary).to.be.an('object');",
+                      "    pm.expect(body.datasetSummary.id).to.be.a('string').and.not.empty;",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Quantidade de valores igual a 100', function () {",
+                      "    pm.expect(body.datasetSummary).to.be.an('object');",
+                      "    pm.expect(body.datasetSummary.totalElementos).to.eql(100);",
+                      "    pm.expect(body.datasetSummary.linhas).to.eql(100);",
+                      "});",
+                      "",
+                      "console.log('Status HTTP:', pm.response.code);",
+                      "console.log('Tempo de resposta:', pm.response.responseTime, 'ms');",
+                      "console.log('Corpo:', pm.response.text());",
+                      "",
+                      "if (pm.response.code >= 200 && pm.response.code < 300 && body.datasetSummary && body.datasetSummary.id) {",
+                      "    pm.collectionVariables.set('datasetId', body.datasetSummary.id);",
+                      "} else {",
+                      "    console.log('Consulta dos valores bloqueada: upload sem sucesso ou sem ID.');",
+                      "    pm.execution.setNextRequest(null);",
+                      "}"
+                    ],
+                    "_lastExecutionId": "dbce4865-8609-498a-a703-cc1054d3e21b"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "f5469e64-e85c-468f-8540-a1db01ae6b9b",
+              "name": "CT-INT-01 - Conferencia dos valores importados",
+              "request": {
+                "url": {
+                  "path": [
+                    "datasets",
+                    "{{datasetId}}"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "dad995b2-1f14-45e3-82f4-2131ea2f5ad0",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('CT-INT-01 - Consulta HTTP 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Todos os 100 valores estao corretos', function () {",
+                      "    const body = pm.response.json();",
+                      "    const expected = Array.from({length: 100}, (_, i) => [i + 1]);",
+                      "    pm.expect(body.success).to.eql(true);",
+                      "    pm.expect(body.dataset.rowCount).to.eql(100);",
+                      "    pm.expect(body.dataset.values).to.deep.equal(expected);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [],
+          "variable": [
+            {
+              "type": "any",
+              "value": "http://localhost:3001/api",
+              "key": "baseUrl"
+            },
+            {
+              "type": "any",
+              "value": "",
+              "key": "datasetId"
+            }
+          ],
+          "info": {
+            "_postman_id": "7d6035db-7eda-4d98-a973-60da1db233fa",
+            "name": "EpData - CT-INT-01",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "description": {
+              "content": "Contrato da API de upload com arquivo valido - RF02",
+              "type": "text/plain"
+            }
+          }
+        },
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 2,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "35061659-a6a7-428e-b8ff-0ff537aed936",
+          "httpRequestId": "306a36a5-a096-44f7-9959-8d2c7bd9499c",
+          "scriptId": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+          "execution": "dbce4865-8609-498a-a703-cc1054d3e21b"
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 3,
+          "test": "CT-INT-01 - Contrato da resposta",
+          "message": "expected undefined to deeply equal true",
+          "stack": "AssertionError: expected undefined to deeply equal true\n   at Object.eval sandbox-script.js:4:1)",
+          "checksum": "e4a6ae1bef553f631b62a70366086f95",
+          "id": "406b3000-3f25-482b-b65c-ea5755fb42f0",
+          "timestamp": 1796767302572,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 4,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 1,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:3 in test-script",
+        "source": {
+          "id": "5a0d7323-42f5-4085-b691-e74288a9187e",
+          "name": "CT-INT-01 - Upload do D02",
+          "request": {
+            "url": {
+              "path": [
+                "datasets",
+                "upload"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "tests/fixtures/D02.csv"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {};",
+                  "pm.collectionVariables.unset('datasetId');",
+                  "",
+                  "pm.test('CT-INT-01 - Status HTTP 2xx', function () {",
+                  "    pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Resposta inferior a 2000 ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Corpo JSON valido', function () {",
+                  "    body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('object');",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Contrato da resposta', function () {",
+                  "    pm.expect(body.success).to.eql(true);",
+                  "    pm.expect(body.message).to.be.a('string');",
+                  "    pm.expect(body.datasetSummary).to.be.an('object');",
+                  "    pm.expect(body.datasetSummary.id).to.be.a('string').and.not.empty;",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Quantidade de valores igual a 100', function () {",
+                  "    pm.expect(body.datasetSummary).to.be.an('object');",
+                  "    pm.expect(body.datasetSummary.totalElementos).to.eql(100);",
+                  "    pm.expect(body.datasetSummary.linhas).to.eql(100);",
+                  "});",
+                  "",
+                  "console.log('Status HTTP:', pm.response.code);",
+                  "console.log('Tempo de resposta:', pm.response.responseTime, 'ms');",
+                  "console.log('Corpo:', pm.response.text());",
+                  "",
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && body.datasetSummary && body.datasetSummary.id) {",
+                  "    pm.collectionVariables.set('datasetId', body.datasetSummary.id);",
+                  "} else {",
+                  "    console.log('Consulta dos valores bloqueada: upload sem sucesso ou sem ID.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ],
+                "_lastExecutionId": "dbce4865-8609-498a-a703-cc1054d3e21b"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "5a0d7323-42f5-4085-b691-e74288a9187e",
+              "name": "CT-INT-01 - Upload do D02",
+              "request": {
+                "url": {
+                  "path": [
+                    "datasets",
+                    "upload"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "tests/fixtures/D02.csv"
+                    }
+                  ]
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let body = {};",
+                      "pm.collectionVariables.unset('datasetId');",
+                      "",
+                      "pm.test('CT-INT-01 - Status HTTP 2xx', function () {",
+                      "    pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Resposta inferior a 2000 ms', function () {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Corpo JSON valido', function () {",
+                      "    body = pm.response.json();",
+                      "    pm.expect(body).to.be.an('object');",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Contrato da resposta', function () {",
+                      "    pm.expect(body.success).to.eql(true);",
+                      "    pm.expect(body.message).to.be.a('string');",
+                      "    pm.expect(body.datasetSummary).to.be.an('object');",
+                      "    pm.expect(body.datasetSummary.id).to.be.a('string').and.not.empty;",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Quantidade de valores igual a 100', function () {",
+                      "    pm.expect(body.datasetSummary).to.be.an('object');",
+                      "    pm.expect(body.datasetSummary.totalElementos).to.eql(100);",
+                      "    pm.expect(body.datasetSummary.linhas).to.eql(100);",
+                      "});",
+                      "",
+                      "console.log('Status HTTP:', pm.response.code);",
+                      "console.log('Tempo de resposta:', pm.response.responseTime, 'ms');",
+                      "console.log('Corpo:', pm.response.text());",
+                      "",
+                      "if (pm.response.code >= 200 && pm.response.code < 300 && body.datasetSummary && body.datasetSummary.id) {",
+                      "    pm.collectionVariables.set('datasetId', body.datasetSummary.id);",
+                      "} else {",
+                      "    console.log('Consulta dos valores bloqueada: upload sem sucesso ou sem ID.');",
+                      "    pm.execution.setNextRequest(null);",
+                      "}"
+                    ],
+                    "_lastExecutionId": "dbce4865-8609-498a-a703-cc1054d3e21b"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "f5469e64-e85c-468f-8540-a1db01ae6b9b",
+              "name": "CT-INT-01 - Conferencia dos valores importados",
+              "request": {
+                "url": {
+                  "path": [
+                    "datasets",
+                    "{{datasetId}}"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "dad995b2-1f14-45e3-82f4-2131ea2f5ad0",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('CT-INT-01 - Consulta HTTP 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Todos os 100 valores estao corretos', function () {",
+                      "    const body = pm.response.json();",
+                      "    const expected = Array.from({length: 100}, (_, i) => [i + 1]);",
+                      "    pm.expect(body.success).to.eql(true);",
+                      "    pm.expect(body.dataset.rowCount).to.eql(100);",
+                      "    pm.expect(body.dataset.values).to.deep.equal(expected);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [],
+          "variable": [
+            {
+              "type": "any",
+              "value": "http://localhost:3001/api",
+              "key": "baseUrl"
+            },
+            {
+              "type": "any",
+              "value": "",
+              "key": "datasetId"
+            }
+          ],
+          "info": {
+            "_postman_id": "7d6035db-7eda-4d98-a973-60da1db233fa",
+            "name": "EpData - CT-INT-01",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "description": {
+              "content": "Contrato da API de upload com arquivo valido - RF02",
+              "type": "text/plain"
+            }
+          }
+        },
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 2,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "35061659-a6a7-428e-b8ff-0ff537aed936",
+          "httpRequestId": "306a36a5-a096-44f7-9959-8d2c7bd9499c",
+          "scriptId": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+          "execution": "dbce4865-8609-498a-a703-cc1054d3e21b"
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 4,
+          "test": "CT-INT-01 - Quantidade de valores igual a 100",
+          "message": "expected undefined to be an object",
+          "stack": "AssertionError: expected undefined to be an object\n   at Object.eval sandbox-script.js:5:1)",
+          "checksum": "1fcd40f876822072eb10c8f70ddf6230",
+          "id": "6f4bb4ef-69b4-4961-9126-76d31ebf3b85",
+          "timestamp": 1796767302573,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 5,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 1,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:4 in test-script",
+        "source": {
+          "id": "5a0d7323-42f5-4085-b691-e74288a9187e",
+          "name": "CT-INT-01 - Upload do D02",
+          "request": {
+            "url": {
+              "path": [
+                "datasets",
+                "upload"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "tests/fixtures/D02.csv"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {};",
+                  "pm.collectionVariables.unset('datasetId');",
+                  "",
+                  "pm.test('CT-INT-01 - Status HTTP 2xx', function () {",
+                  "    pm.expect(pm.response.code).to.be.within(200, 299);",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Resposta inferior a 2000 ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Corpo JSON valido', function () {",
+                  "    body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('object');",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Contrato da resposta', function () {",
+                  "    pm.expect(body.success).to.eql(true);",
+                  "    pm.expect(body.message).to.be.a('string');",
+                  "    pm.expect(body.datasetSummary).to.be.an('object');",
+                  "    pm.expect(body.datasetSummary.id).to.be.a('string').and.not.empty;",
+                  "});",
+                  "",
+                  "pm.test('CT-INT-01 - Quantidade de valores igual a 100', function () {",
+                  "    pm.expect(body.datasetSummary).to.be.an('object');",
+                  "    pm.expect(body.datasetSummary.totalElementos).to.eql(100);",
+                  "    pm.expect(body.datasetSummary.linhas).to.eql(100);",
+                  "});",
+                  "",
+                  "console.log('Status HTTP:', pm.response.code);",
+                  "console.log('Tempo de resposta:', pm.response.responseTime, 'ms');",
+                  "console.log('Corpo:', pm.response.text());",
+                  "",
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && body.datasetSummary && body.datasetSummary.id) {",
+                  "    pm.collectionVariables.set('datasetId', body.datasetSummary.id);",
+                  "} else {",
+                  "    console.log('Consulta dos valores bloqueada: upload sem sucesso ou sem ID.');",
+                  "    pm.execution.setNextRequest(null);",
+                  "}"
+                ],
+                "_lastExecutionId": "dbce4865-8609-498a-a703-cc1054d3e21b"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "5a0d7323-42f5-4085-b691-e74288a9187e",
+              "name": "CT-INT-01 - Upload do D02",
+              "request": {
+                "url": {
+                  "path": [
+                    "datasets",
+                    "upload"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "tests/fixtures/D02.csv"
+                    }
+                  ]
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+                    "type": "text/javascript",
+                    "exec": [
+                      "let body = {};",
+                      "pm.collectionVariables.unset('datasetId');",
+                      "",
+                      "pm.test('CT-INT-01 - Status HTTP 2xx', function () {",
+                      "    pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Resposta inferior a 2000 ms', function () {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Corpo JSON valido', function () {",
+                      "    body = pm.response.json();",
+                      "    pm.expect(body).to.be.an('object');",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Contrato da resposta', function () {",
+                      "    pm.expect(body.success).to.eql(true);",
+                      "    pm.expect(body.message).to.be.a('string');",
+                      "    pm.expect(body.datasetSummary).to.be.an('object');",
+                      "    pm.expect(body.datasetSummary.id).to.be.a('string').and.not.empty;",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Quantidade de valores igual a 100', function () {",
+                      "    pm.expect(body.datasetSummary).to.be.an('object');",
+                      "    pm.expect(body.datasetSummary.totalElementos).to.eql(100);",
+                      "    pm.expect(body.datasetSummary.linhas).to.eql(100);",
+                      "});",
+                      "",
+                      "console.log('Status HTTP:', pm.response.code);",
+                      "console.log('Tempo de resposta:', pm.response.responseTime, 'ms');",
+                      "console.log('Corpo:', pm.response.text());",
+                      "",
+                      "if (pm.response.code >= 200 && pm.response.code < 300 && body.datasetSummary && body.datasetSummary.id) {",
+                      "    pm.collectionVariables.set('datasetId', body.datasetSummary.id);",
+                      "} else {",
+                      "    console.log('Consulta dos valores bloqueada: upload sem sucesso ou sem ID.');",
+                      "    pm.execution.setNextRequest(null);",
+                      "}"
+                    ],
+                    "_lastExecutionId": "dbce4865-8609-498a-a703-cc1054d3e21b"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "f5469e64-e85c-468f-8540-a1db01ae6b9b",
+              "name": "CT-INT-01 - Conferencia dos valores importados",
+              "request": {
+                "url": {
+                  "path": [
+                    "datasets",
+                    "{{datasetId}}"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "dad995b2-1f14-45e3-82f4-2131ea2f5ad0",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('CT-INT-01 - Consulta HTTP 200', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test('CT-INT-01 - Todos os 100 valores estao corretos', function () {",
+                      "    const body = pm.response.json();",
+                      "    const expected = Array.from({length: 100}, (_, i) => [i + 1]);",
+                      "    pm.expect(body.success).to.eql(true);",
+                      "    pm.expect(body.dataset.rowCount).to.eql(100);",
+                      "    pm.expect(body.dataset.values).to.deep.equal(expected);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [],
+          "variable": [
+            {
+              "type": "any",
+              "value": "http://localhost:3001/api",
+              "key": "baseUrl"
+            },
+            {
+              "type": "any",
+              "value": "",
+              "key": "datasetId"
+            }
+          ],
+          "info": {
+            "_postman_id": "7d6035db-7eda-4d98-a973-60da1db233fa",
+            "name": "EpData - CT-INT-01",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "description": {
+              "content": "Contrato da API de upload com arquivo valido - RF02",
+              "type": "text/plain"
+            }
+          }
+        },
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 2,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "35061659-a6a7-428e-b8ff-0ff537aed936",
+          "httpRequestId": "306a36a5-a096-44f7-9959-8d2c7bd9499c",
+          "scriptId": "9f3fd57c-b005-41a4-a8b0-571e9507abf9",
+          "execution": "dbce4865-8609-498a-a703-cc1054d3e21b"
+        }
+      }
+    ],
+    "error": null
+  }
+}
